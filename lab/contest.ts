@@ -5,7 +5,7 @@
  *  - crowd   : four specialists, each knowing one corner of Bittensor
  *  - informed: one tool that starts with everything all four specialists know (the ceiling for a single searcher)
  *  - bugs are drawn by seed, only after all entries are locked, from places any side's entries reach.
- *  node contest.ts search <side> <miner>   |   node contest.ts score <part> <parts> <bugs> */
+ *  node contest.ts search <side> <miner>   |   feel <part> <parts>   |   score <part> <parts> <bugs> */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -51,8 +51,15 @@ function search(side: keyof typeof SIDES, miner: number): void {
   const entries = choose(pool, ENTRIES / miners)
   fs.writeFileSync(path.join(out, `${side}-${miner}.json`), JSON.stringify({ side, miner, budget, places: got.size, entries })); console.log(`${side} ${miner}: locked ${entries.length} entries, ${secs()}`)
 }
+/** Which places would change a number during each locked entry (exact; see withDifferences). Saves scoring from playing lists that cannot catch a bug. */
+function feel(part: number, parts: number): void {
+  const files = Object.entries(SIDES).flatMap(([side, m]) => Array.from({ length: m }, (_, i) => `${side}-${i}`))
+  let k = 0
+  for (const f of files) (JSON.parse(fs.readFileSync(path.join(out, f + '.json'), 'utf8')).entries as Entry[]).forEach((e, i) => { const to = path.join(out, 'felt', `${f}-${i}.json`); if (k++ % parts === part && !fs.existsSync(to)) { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, JSON.stringify([...hideout.felt(world, e.list)])) } })
+  console.log('felt done', secs())
+}
 function score(part: number, parts: number, bugs: number): void {
-  const sides = Object.entries(SIDES).map(([side, m]) => ({ side, entries: Array.from({ length: m }, (_, i) => (JSON.parse(fs.readFileSync(path.join(out, `${side}-${i}.json`), 'utf8')).entries as Entry[]).map((e) => ({ ...e, miner: i, set: new Set(e.seen), real: undefined as Map<string, string> | undefined }))).flat() }))
+  const sides = Object.entries(SIDES).map(([side, m]) => ({ side, entries: Array.from({ length: m }, (_, i) => (JSON.parse(fs.readFileSync(path.join(out, `${side}-${i}.json`), 'utf8')).entries as Entry[]).map((e, j) => ({ ...e, miner: i, set: new Set<number>(JSON.parse(fs.readFileSync(path.join(out, 'felt', `${side}-${i}-${j}.json`), 'utf8'))), real: undefined as Map<string, string> | undefined }))).flat() }))
   const reach = [...new Set(sides.flatMap((s) => s.entries.flatMap((e) => e.seen)))].sort((x, y) => x - y), r = rng(BUG_SEED), drawn = new Set<number>()
   while (drawn.size < Math.min(bugs, reach.length)) drawn.add(reach[r(reach.length)]!)
   const file = path.join(out, `score-${part}.jsonl`); if (!fs.existsSync(file)) fs.writeFileSync(file, '')
@@ -70,4 +77,5 @@ function score(part: number, parts: number, bugs: number): void {
   }
 }
 if (mode === 'search') search(a as keyof typeof SIDES, Number(b))
+else if (mode === 'feel') feel(Number(a), Number(b))
 else if (mode === 'score') score(Number(a), Number(b), Number(n))

@@ -17,7 +17,7 @@ Miners send short lists of ordinary money actions; validators play them on a pri
 1. **Open.** The round names the chain release, the starting world and the closing block. It also names the future public random number (drand round) that will choose the hidden bugs.
 2. **Commit.** A miner puts the hash of its lists on chain before the close. Nobody can see or copy them.
 3. **Reveal.** After the close, miners hand the lists to validators, who check them against the hash.
-4. **Hide.** The random number now exists. It shuffles every hiding place in the money code. Validators walk that order and hide one small bug at each place some list reaches, up to the round's quota.
+4. **Hide.** The random number now exists. It shuffles every hiding place in the money code. Validators walk that order and hide one small bug at each place where it would change at least one number during some list, up to the round's quota. One play per list settles that for every place at once, exactly, so validators never waste time on bugs a list cannot catch.
 5. **Play.** Each list runs on the real code and on the broken copies. A bug counts as caught when the books stop adding up, somebody ends up with different money, or the chain stops.
 6. **Pay.** Each hidden bug pays once, to the earliest committed list that catches it, and only if the public collection of old lists does not already catch it.
 7. **Keep.** Lists that earned something join the public collection, which any developer can run against the next release.

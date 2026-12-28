@@ -104,7 +104,7 @@ export function plant(b: Bytes, s: Site): Bytes {
 
 type Insert = readonly [at: number, code: readonly number[]]
 /** Rebuild the code with extra instructions slipped in between existing ones. */
-function weave(b: Bytes, inserts: Map<number, Insert[]>): Bytes {
+function weave(b: Bytes, inserts: Map<number, Insert[]>, spare = false): Bytes {
   const { list, section } = bodies(b), chunks: Bytes[] = []
   let total = 0; const push = (x: Bytes) => { chunks.push(x); total += x.length }
   push(Uint8Array.from(lebOf(list.length)))
@@ -112,6 +112,7 @@ function weave(b: Bytes, inserts: Map<number, Insert[]>): Bytes {
     const mine = inserts.get(f.fn)
     if (!mine) { push(b.subarray(f.sizeAt, f.end)); continue }
     const parts: Bytes[] = []; let from = f.start, size = 0; const add = (x: Bytes) => { parts.push(x); size += x.length }
+    if (spare) { const c = new Cursor(b, f.start), groups = c.leb(), first = c.at; for (let i = 0; i < groups; i++) { c.leb(); c.skip(1) } add(Uint8Array.from(lebOf(groups + 1))); add(b.subarray(first, c.at)); add(Uint8Array.of(2, 0x7e)); from = c.at } // room for two more numbers
     for (const [at, code] of mine) { add(b.subarray(from, at)); add(Uint8Array.from(code)); from = at }
     add(b.subarray(from, f.end)); push(Uint8Array.from(lebOf(size))); parts.forEach(push)
   }
@@ -125,6 +126,25 @@ export function withFootprints(b: Bytes, sites: readonly Site[], area: number): 
   const by = new Map<number, Insert[]>()
   for (const s of sites) { const one: Insert = [s.at, [0x41, ...sleb(area + s.id), 0x41, 1, 0x3a, 0, 0]], l = by.get(s.fn); if (l) l.push(one); else by.set(s.fn, [one]) }
   return weave(b, by)
+}
+/** How many values each function already holds, so new ones can be numbered after them. */
+function heldValues(b: Bytes): Map<number, number> {
+  const at = (id: number) => new Cursor(b, sections(b).find((x) => x.id === id)!.body), t = at(1), params: number[] = [], out = new Map<number, number>()
+  for (let n = t.leb(); n > 0; n--) { if (t.byte() !== 0x60) throw new Error('unexpected function type'); const p = t.leb(); t.skip(p); t.skip(t.leb()); params.push(p) }
+  const f = at(3); f.leb()
+  for (const body of bodies(b).list) { let held = params[f.leb()]!; const c = new Cursor(b, body.start); for (let n = c.leb(); n > 0; n--) { held += c.leb(); c.skip(1) } out.set(body.fn, held) }
+  return out
+}
+/** A copy that works out both the real and the slipped answer at every place, keeps the real one, and marks the places where they ever differed.
+ *  A list that never makes them differ plays out exactly the same with that bug hidden, so it cannot catch it. */
+export function withDifferences(b: Bytes, sites: readonly Site[], area: number): Bytes {
+  const by = new Map<number, Insert[]>(), held = heldValues(b)
+  for (const s of sites) {
+    const x = lebOf(held.get(s.fn)!), y = lebOf(held.get(s.fn)! + 1), mark = [0x41, ...sleb(area + s.id)], both = (op: number) => [0x20, ...x, 0x20, ...y, op]
+    const code = [0x21, ...y, 0x21, ...x, ...mark, ...mark, 0x2d, 0, 0, ...both(s.from), ...both(s.to), s.from >= 0x7c ? 0x52 : 0x47, 0x72, 0x3a, 0, 0, 0x20, ...x, 0x20, ...y]
+    const one: Insert = [s.at, code], l = by.get(s.fn); if (l) l.push(one); else by.set(s.fn, [one])
+  }
+  return weave(b, by, true)
 }
 /** A copy that counts down at every loop turn and stops at zero, so nothing can run forever and every machine stops at the same point. */
 export function withLoopLimit(b: Bytes, counter: number): Bytes {
