@@ -1,6 +1,6 @@
 /** Hides bugs in copies of the chain's real code, and tracks which hiding places a list walks over. */
 import { Chain, type Spec } from './chain.ts'
-import { findSites, plant, withDifferences, withFootprints, type Site } from './wasm.ts'
+import { findSites, plant, withDifferences, withFootprints, withLoopLimit, type Site } from './wasm.ts'
 import { play, type List } from './list.ts'
 import { ChainPanic, type Bytes } from './host.ts'
 import { NOTES } from './runtime.ts'
@@ -17,19 +17,27 @@ export class Hideout {
   private spec: Spec
   private tracked: Spec
   private base: number
+  private heap: number
   private compared?: Spec
   constructor(spec: Spec, wasm: Bytes) {
     this.spec = spec; this.wasm = wasm; this.sites = moneySites(wasm)
-    this.base = spec.runtime.heapBase() + NOTES
-    this.tracked = spec.withCode(withFootprints(wasm, this.sites, this.base))
+    this.heap = spec.runtime.heapBase(); this.base = this.heap + NOTES
+    this.tracked = this.copy(withFootprints(wasm, this.sites, this.base))
     this.tracked.runtime.reserved = NOTES + this.sites.length
   }
-  planted(id: number): Spec { return this.spec.withCode(plant(this.wasm, this.sites[id]!)) }
+  /** Every copy gets the loop limit last. Without it, one hidden mistake that sends the chain in circles would hold up a whole round. */
+  private copy(changed: Bytes): Spec { return this.spec.withCode(withLoopLimit(changed, this.heap)) }
+  planted(id: number): Spec { return this.copy(plant(this.wasm, this.sites[id]!)) }
   /** Hiding places where a bug would change at least one number during this list. No other bug can be caught by it. */
   felt(world: Chain, list: List): Set<number> {
-    if (!this.compared) { this.compared = this.spec.withCode(withDifferences(this.wasm, this.sites, this.base)); this.compared.runtime.reserved = NOTES + this.sites.length }
-    return this.walk(world.fork(this.compared), list).seen
+    return this.walk(world.fork(this.differing()), list).seen
   }
+  private differing(): Spec {
+    if (!this.compared) { this.compared = this.copy(withDifferences(this.wasm, this.sites, this.base)); this.compared.runtime.reserved = NOTES + this.sites.length }
+    return this.compared
+  }
+  /** One of each kind of copy, for the tests. */
+  copies(): Spec[] { return [this.tracked, this.differing()] }
   /** Which hiding places this list walks over in the real code. */
   footprints(world: Chain, list: List): { seen: Set<number>; answers: string[]; off: string[] } {
     const c = world.fork(this.tracked), { seen, answers } = this.walk(c, list)
