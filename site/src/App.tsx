@@ -48,7 +48,7 @@ export function App() {
           <div className="books"><table>
             <caption className="visually-hidden">The books on both versions</caption>
             <thead><tr><td /><th scope="col">{it.oldName}</th><th scope="col">{it.newName}</th></tr></thead>
-            <tbody>{(told?.lines.length ? told.lines : ['TAO in wallets', 'TAO in the pools', 'Subnet 2 coins', 'Subnet 3 coins'].map((label) => ({ label, old: '', new: '', off: false }))).map((l) => <tr key={l.label} className={l.off ? 'off' : undefined}><th scope="row">{l.label}</th><td><Money text={l.old} /></td><td><Money text={l.new} /></td></tr>)}</tbody>
+            <tbody>{(told?.lines.length ? told.lines : ['TAO in wallets', 'TAO in the pools', 'Subnet 2 coins', 'Subnet 3 coins'].map((label) => ({ label, old: '', new: '', out: [false, false] as const }))).map((l) => <tr key={l.label} ><th scope="row" className={l.out[1] ? 'out' : undefined}>{l.label}</th><td className={l.out[0] ? 'out' : undefined}><Money text={l.old} /></td><td className={l.out[1] ? 'out' : undefined}><Money text={l.new} /></td></tr>)}</tbody>
           </table>{told && told.more > 0 && <p className="more">{told.more} more balance{told.more === 1 ? '' : 's'} changed</p>}</div>
         </div>
       </Beam>

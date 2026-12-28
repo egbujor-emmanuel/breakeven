@@ -1,7 +1,7 @@
 /** Turns the engine's answer into one sentence and a few rows of money. */
 import { coins } from '../../engine/src/words.ts'
 import type { Pair, Result } from './protocol.ts'
-export interface Line { label: string; old: string; new: string; off: boolean }
+export interface Line { label: string; old: string; new: string; /** Which side does not add up. Only that one is shown in red. */ out: readonly [old: boolean, new: boolean] }
 export interface Told { mood: 'level' | 'off' | 'stopped' | 'changed'; tilt: number; sentence: string; next: string; lines: Line[]; more: number }
 
 const TINY = 100_000n, BOOKS = ['coins', 'stake', 'subnet2', 'subnet3'] as const, MOST = 2
@@ -22,9 +22,9 @@ export const tiltOf = (n: bigint): number => (n === 0n ? 0 : (n < 0n ? -1 : 1) *
 export function explain(r: Result, pair: Pair, refused: readonly string[] = []): Told {
   const hidden = pair.id === 'hidden', off = r.books.map((b) => ({ ...b, n: BigInt(b.after) })).filter((b) => b.n !== 0n).sort((a, b) => (abs(b.n) > abs(a.n) ? 1 : -1))[0], fixed = r.books.find((b) => b.before && b.before !== '0' && b.after === '0')
   const byBook = new Map(r.books.map((b) => [b.book, b])), played = r.outcome === 'both' || r.outcome === 'new action'
-  const books: Line[] = played ? BOOKS.map((b) => { const x = byBook.get(b), before = x ? x.before : r.outcome === 'both' ? '0' : null, after = BigInt(x?.after ?? 0); return { label: label(b), old: before === null ? 'Cannot play this' : state(BigInt(before)), new: state(after), off: after !== 0n || (before !== null && before !== '0') } }) : []
+  const books: Line[] = played ? BOOKS.map((b) => { const x = byBook.get(b), before = x ? x.before : r.outcome === 'both' ? '0' : null, after = BigInt(x?.after ?? 0); return { label: label(b), old: before === null ? 'Cannot play this' : state(BigInt(before)), new: state(after), out: [before !== null && before !== '0', after !== 0n] } }) : []
   const size = (c: { before: string; after: string }) => abs(BigInt(c.after) - BigInt(c.before)), moved = [...r.changes].sort((a, b) => (size(b) > size(a) ? 1 : size(b) < size(a) ? -1 : 0))
-  const lines = [...books, ...moved.slice(0, MOST).map((c) => ({ label: `${c.who === 'Pool' ? '' : c.who + "'s "}${what(c.who, c.what)}`, old: coins(BigInt(c.before)), new: coins(BigInt(c.after)), off: false }))].map((l) => ({ ...l, label: big(l.label) }))
+  const lines = [...books, ...moved.slice(0, MOST).map((c) => ({ label: `${c.who === 'Pool' ? '' : c.who + "'s "}${what(c.who, c.what)}`, old: coins(BigInt(c.before)), new: coins(BigInt(c.after)), out: [false, false] as const }))].map((l) => ({ ...l, label: big(l.label) }))
   const say = (mood: Told['mood'], tilt: number, sentence: string, next: string): Told => ({ mood, tilt, sentence, next: [...refused, next].filter(Boolean).join(' '), lines, more: Math.max(0, moved.length - MOST) })
   const top = moved.find((c) => c.who !== 'Pool') ?? moved[0], d = top ? BigInt(top.after) - BigInt(top.before) : 0n
   const change = top ? `${top.who === 'Pool' ? 'A pool' : top.who} ends with ${about(d)} ${d < 0n ? 'less' : 'more'}` : ''

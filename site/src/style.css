@@ -34,7 +34,7 @@ th, td { text-align: right; padding: 7px 16px 7px 12px; font-weight: 400; overfl
 th:first-child, thead td { text-align: left; width: 36% }
 td, thead th { border-left: 1px solid var(--rule) } thead td { border: 0 }
 thead th { font-weight: 600 }
-.off td:last-child, .off th { color: var(--red); font-weight: 600 }
+td.out, tbody th.out { color: var(--red); font-weight: 600 }
 .more { padding: 6px 12px }
 
 .plank { position: relative; height: 7px; background: var(--ink); border-radius: 1px; margin-inline: calc(50% - 50vw + 12px) }

@@ -16,6 +16,10 @@ test('changing the person changes the rest of their story, and the list still pl
   const eve = newPerson(loan, 0, 'Eve'); assert.deepEqual(eve, [['Eve', 'lending.openLong', 2, 12e9, 30e9, '@Eve_hk'], ['wait', 8], ['Eve', 'lending.closeLong', 2], ['wait', 7]])
   assert.deepEqual(run(eve).refused, []); assert.equal(loan[0]![0], 'Dave', 'the old list is untouched')
 })
+test('red ink marks only the side that does not add up', () => {
+  const books = [{ book: 'subnet2', before: '-151', after: '0' }], r = { ...run([['wait', 1]]), books, changes: [], ms: 0 }, row = (b: typeof books) => explain({ ...r, books: b }, PAIRS[2]!).lines.find((l) => l.label === 'Subnet 2 coins')!.out
+  assert.deepEqual(row(books), [true, false]); assert.deepEqual(row([{ book: 'subnet2', before: '0', after: '-30' }]), [false, true])
+})
 test('only that person, and only from that step on', () => {
   const l: List = [['Dave', 'balances.transferKeepAlive', '@Eve', 1e9], ['Eve', 'lending.closeLong', 2], ['Dave', 'lending.closeLong', 2]]
   assert.deepEqual(newPerson(l, 2, 'Bob').map((x) => x[0]), ['Dave', 'Eve', 'Bob']); assert.deepEqual(newPerson(l, 0, 'Bob').map((x) => x[0]), ['Bob', 'Eve', 'Bob'])
