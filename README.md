@@ -14,6 +14,7 @@ Say Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong co
 npm install
 npm run releases
 npm run compare -- runtimes/v600.wasm runtimes/v601.wasm
+npm run check
 npm test
 ```
 
@@ -21,6 +22,7 @@ npm test
 |---|---|
 | `npm run releases` | Downloads seven official releases and checks each against the Bittensor team's published fingerprint |
 | `npm run compare -- old.wasm new.wasm` | The one page: whose money changes, by how much, the shortest list of actions that shows it, and whether the books balance. Exit code 2 means ask before signing |
+| `npm run check` | Our last finished round, worked out again from the chain alone and compared with the vote our validator cast. Takes nothing from us and needs no key |
 | `npm test` | Engine and subnet tests, including a whole round played on Bittensor's own code |
 | `npm run site` | The site on your machine |
 
@@ -33,7 +35,7 @@ npm test
 | 601 to 602 | Books balance, nobody's money changes |
 | 602 to 603 | Books balance, nobody's money changes |
 
-The full reports are in [evidence/releases](evidence/releases). A release goes live once 2 of 3 keyholders sign it. Over 11 recent releases the middle wait was 22 minutes ([measured on chain](evidence/releases/signing-window.txt)). The page takes about half a minute.
+The full reports are in [evidence/releases](evidence/releases). A release goes live once 2 of 3 keyholders sign it. Over 11 recent releases the middle wait was 22 minutes ([measured on chain](evidence/releases/signing-window.txt)). Playing all 189 lists took under five minutes on a small laptop that was also running our validator and miners.
 
 ## How the subnet works
 

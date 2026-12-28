@@ -19,7 +19,7 @@ export function Below() {
     <section className="split" aria-labelledby="signing">
       <div><h2 id="signing">For the people who sign releases</h2>
         <p>A Bittensor release goes live once two of three keyholders sign it. Over 11 recent releases the middle wait was 22 minutes, and 8 of them were live within the hour.</p>
-        <p>That is too short to work out by hand whose money the new code changes. Breakeven plays its whole collection of lists on both releases and answers on one page, in about half a minute.</p>
+        <p>That is too short to work out by hand whose money the new code changes. Breakeven plays its whole collection of lists on both releases and answers on one page, within minutes.</p>
         <p>These are saved reports of real releases. The marked digits are the ones that changed.</p></div>
       <Report />
     </section>

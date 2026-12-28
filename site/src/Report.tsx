@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import { CopyButton } from './CopyButton.tsx'
-import { readReport, split, type Moved, type Read } from './readReport.ts'
+import { byAction, readReport, split, type Found, type Moved, type Read } from './readReport.ts'
 const REPORTS = [['v600-v601', 'Release 600 to 601'], ['v507-v508', 'Release 507 to 508'], ['v601-v602', 'Release 601 to 602'], ['v602-v603', 'Release 602 to 603']] as const
 const VIEWS = [['pair', 'Side by side'], ['words', 'Word for word']] as const
 type View = (typeof VIEWS)[number][0]
@@ -8,12 +8,14 @@ type View = (typeof VIEWS)[number][0]
 /** The amount, with the digits that differ from the other release marked. */
 const Amount = ({ same, own }: { same: string; own: string }) => <>{same}{own && <mark>{own}</mark>}</>
 
+const By = ({ found }: { found: Found | null }) => (found ? <p className="by">Found by our miner {found.miner} in round {found.round}</p> : null)
+
 function Change({ m }: { m: Moved }) {
   const [same, before, after] = split(m.before, m.after)
   return <tbody>
     <tr className="who"><th scope="rowgroup" colSpan={2}>{m.who} ends with {m.by} {m.more ? 'more' : 'less'}<small>{m.what}</small></th></tr>
     <tr><td><Amount same={same} own={before} /></td><td><Amount same={same} own={after} /></td></tr>
-    <tr className="why"><td colSpan={2}><details><summary>Shortest way to see it</summary><ol>{m.steps.map((s, i) => <li key={i}>{s}</li>)}</ol></details></td></tr>
+    <tr className="why"><td colSpan={2}><By found={m.found} /><details><summary>Shortest way to see it</summary><ol>{m.steps.map((s, i) => <li key={i}>{s}</li>)}</ol></details></td></tr>
   </tbody>
 }
 
@@ -25,6 +27,15 @@ function Pair({ r, from, to }: { r: Read; from: string; to: string }) {
       <thead><tr><th scope="col">Release {from}</th><th scope="col">Release {to}</th></tr></thead>
       {r.moved.map((m) => <Change key={m.who + m.what} m={m} />)}
     </table>}
+    {r.answers.length > 0 && <><h4>Which actions get a different answer?</h4>
+      <table className="moved said"><caption className="visually-hidden">Actions answered differently by the two releases</caption>
+        <thead><tr><th scope="col">Release {from}</th><th scope="col">Release {to}</th></tr></thead>
+        {byAction(r.answers).map((a) => <tbody key={a.what}>
+          <tr className="who"><th scope="rowgroup" colSpan={2}>{a.what}</th></tr>
+          <tr><td>{a.before}</td><td>{a.after}</td></tr>
+          {a.found && <tr className="why"><td colSpan={2}><By found={a.found} /></td></tr>}
+        </tbody>)}
+      </table></>}
     <details className="rest"><summary>How it was checked</summary>{[...r.summary, ...r.rest].map((l) => <p key={l}>{l}</p>)}</details>
   </>
 }

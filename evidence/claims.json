@@ -1,13 +1,64 @@
 [
-  { "claim": "Each extra miner adds about 23 seconds to a round on a small laptop", "file": "evidence/scale/README.md", "check": "scale" },
-  { "claim": "A main network place cost 219.7 TAO on 28 December 2026", "file": "evidence/market/README.md", "contains": ["219718421249"] },
-  {"claim": "Release 507's books were out and 508's are exact", "file": "evidence/releases/v507-v508.json", "check": "fixed"},
-  {"claim": "600 to 601: books balance; a loan is now refused, found by a miner; two fees differ by 0.000275 and 0.00016625 TAO", "file": "evidence/releases/v600-v601.txt", "contains": ["Books balance", "collateral, 30.174929065 -> 0. Found by miner 5HEBHz, round 19571", "was \"ok\", now \"lending.CoverageNotMet\"", "Alice ends with 0.000275 more", "Dave ends with 0.00016625 less"]},
-  {"claim": "The lists we started with missed the refused loan on 600 to 601", "file": "evidence/releases/v600-v601-our-lists-only.txt", "contains": ["Books balance"], "missing": ["collateral, 30.174929065", "CoverageNotMet"]},
-  {"claim": "601 to 602: nobody's money changes", "file": "evidence/releases/v601-v602.json", "check": "same"},
-  {"claim": "602 to 603: nobody's money changes", "file": "evidence/releases/v602-v603.json", "check": "same"},
-  {"claim": "Over 11 releases the middle wait was 22 minutes and 8 were live within the hour", "file": "evidence/releases/signing-window.txt", "check": "window"},
-  {"claim": "A browser and Node reach the same state", "file": "evidence/browser/same-answer.txt", "contains": ["e607a4bd"]},
-  {"claim": "Lighthouse 100 in four categories", "file": "evidence/site/lighthouse.json", "check": "lighthouse"},
-  {"claim": "Specialists caught 71 of 240 hidden bugs, a general tool 49, with the same budget", "file": "evidence/contest-2/result.txt", "contains": ["240 hidden bugs", "one       caught 49", "copies    caught 48", "crowd     caught 71", "informed  caught 67", "crowd only 22, one only 0"]}
+  {
+    "claim": "Each extra miner adds about 23 seconds to a round on a small laptop",
+    "file": "evidence/scale/README.md",
+    "check": "scale"
+  },
+  {
+    "claim": "A main network place cost 219.7 TAO on 28 December 2026",
+    "file": "evidence/market/README.md",
+    "contains": ["219718421249"]
+  },
+  {
+    "claim": "Release 507's books were out and 508's are exact",
+    "file": "evidence/releases/v507-v508.json",
+    "check": "fixed"
+  },
+  {
+    "claim": "600 to 601: books balance; a loan is now refused, found by a miner; two fees differ by 0.000275 and 0.00016625 TAO",
+    "file": "evidence/releases/v600-v601.txt",
+    "contains": [
+      "Books balance",
+      "collateral, 30.174929065 -> 0. Found by miner 5HEBHz, round 19571",
+      "was \"ok\", now \"lending.CoverageNotMet\"",
+      "Alice ends with 0.000275 more",
+      "Dave ends with 0.00016625 less"
+    ]
+  },
+  {
+    "claim": "The lists we started with missed the refused loan on 600 to 601",
+    "file": "evidence/releases/v600-v601-our-lists-only.txt",
+    "contains": ["Books balance"],
+    "missing": ["collateral, 30.174929065", "CoverageNotMet"]
+  },
+  {
+    "claim": "Playing all 189 lists took under five minutes on the small laptop that runs the subnet",
+    "file": "evidence/releases/v602-v603.txt",
+    "contains": ["Played 189 lists", "in 248 seconds"]
+  },
+  { "claim": "601 to 602: nobody's money changes", "file": "evidence/releases/v601-v602.json", "check": "same" },
+  { "claim": "602 to 603: nobody's money changes", "file": "evidence/releases/v602-v603.json", "check": "same" },
+  {
+    "claim": "Over 11 releases the middle wait was 22 minutes and 8 were live within the hour",
+    "file": "evidence/releases/signing-window.txt",
+    "check": "window"
+  },
+  {
+    "claim": "A browser and Node reach the same state",
+    "file": "evidence/browser/same-answer.txt",
+    "contains": ["e607a4bd"]
+  },
+  { "claim": "Lighthouse 100 in four categories", "file": "evidence/site/lighthouse.json", "check": "lighthouse" },
+  {
+    "claim": "Specialists caught 71 of 240 hidden bugs, a general tool 49, with the same budget",
+    "file": "evidence/contest-2/result.txt",
+    "contains": [
+      "240 hidden bugs",
+      "one       caught 49",
+      "copies    caught 48",
+      "crowd     caught 71",
+      "informed  caught 67",
+      "crowd only 22, one only 0"
+    ]
+  }
 ]

@@ -57,6 +57,16 @@ test('two waits left side by side become one', () => {
     ],
   )
 })
+test('a wait that matters is halved until it no longer does', () => {
+  const l: List = [
+    ['Eve', 'a.x'],
+    ['wait', 32],
+  ]
+  assert.deepEqual(
+    shortest(l, (x) => x.some((s) => s[0] === 'wait' && s[1] >= 7)),
+    [['wait', 8]],
+  )
+})
 test('a long list is cut in big pieces, so finding the two steps that matter takes few tries', () => {
   const l: List = Array.from({ length: 24 }, (_, i): List[number] => ['Eve', `a.n${i}`])
   let tries = 0

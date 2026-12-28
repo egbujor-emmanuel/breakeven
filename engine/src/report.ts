@@ -58,11 +58,14 @@ export function shortest(list: List, shows: (l: List) => boolean): List {
   }
   const less = joined(best)
   if (less.length < best.length && shows(less)) best = less
-  for (let i = 0; i < best.length; i++)
-    if (best[i]![0] === 'wait' && best[i]![1] !== 1) {
-      const less = best.map((s, j) => (j === i ? (['wait', 1] as const) : s))
-      if (shows(less)) best = less
-    }
+  for (let i = 0; i < best.length; i++) {
+    if (best[i]![0] !== 'wait') continue
+    const waiting = (blocks: number): List => best.map((s, j) => (j === i ? ['wait', blocks] : s)),
+      blocks = best[i]![1] as number
+    // One block if that is enough; otherwise halve it for as long as that still shows it.
+    if (blocks > 1 && shows(waiting(1))) best = waiting(1)
+    else for (let n = blocks >> 1; n > 1 && shows(waiting(n)); n >>= 1) best = waiting(n)
+  }
   return best
 }
 export function verdict(rows: readonly Compared[]): Verdict {

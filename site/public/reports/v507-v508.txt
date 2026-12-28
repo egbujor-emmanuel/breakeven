@@ -1,8 +1,8 @@
 v507 -> v508
 Books balance. Some people end up with a different amount.
 
-Played 16 lists of money actions on both releases, from the same starting point, in 29 seconds.
-The new release accepted 39 of the 40 actions; a refused action is part of the test too.
+Played 105 lists of money actions on both releases, from the same starting point, in 168 seconds.
+The new release accepted 558 of the 944 actions; a refused action is part of the test too.
 
 Do the books balance on the new release?
   Yes, on every list.
@@ -11,13 +11,20 @@ Do the books balance on the new release?
 
 Whose money changes?
   Even with nobody doing anything, 10 balances move slightly. Largest: Alice, stake on subnet 2 with Alice, by 20 of the smallest units.
-  Eve ends with 0.000028778 less: TAO in the wallet, 996,396.847040678 -> 996,396.8470119. Shortest way to see it:
+  Eve ends with 0.000058706 less: TAO in the wallet, 996,396.847031087 -> 996,396.846972381. Found by miner 5Gscvu, round 19573. Shortest way to see it:
     1. Eve borrows 0.3 of subnet 2's coins to sell, putting down 200 TAO
-    2. wait 8 blocks
+    2. wait 16 blocks
     3. Eve pays back the coins borrowed on subnet 2
+  Alice ends with 6250 of the smallest units less: TAO in the wallet, 995,098.930845983 -> 995,098.930839733. Found by miner 5DRoYp, round 19573. Shortest way to see it:
+    1. Alice swaps the key Alice_hk for Ferdie on every subnet, leaving the stake where it is
+  Charlie ends with 270 of the smallest units more: TAO in the wallet, 1,101,338.94111185 -> 1,101,338.94111212. Found by miner 5HEBHz, round 19570. Shortest way to see it:
+    1. wait 7 blocks
+    2. Alice stakes 93,860.000000002 TAO on subnet 2 with Charlie
+    3. wait 6 blocks
+    4. Charlie takes everything out of subnet 2 from Charlie
 
 New actions: adminUtils.sudoSetPoolLiquidityTaxBps, adminUtils.sudoSetStakerYieldHalfLifeBlocks, adminUtils.sudoSetTaoRemovalMode, lending.openShortWithRootStake
-1 more list uses an action the old release does not have. Played on the new release only, books checked.
+29 more lists use an action the old release does not have. Played on the new release only, books checked.
 
 v507  version 507  sha256 329b463401629846646ac47506accbecc792bf771fdc933d8fa0e7f3f0c66ff2
 v508  version 508  sha256 65dfea2628cdae53f95919a3d31a1a5e7a72befc6332e22455d41b2c1bb2fcff

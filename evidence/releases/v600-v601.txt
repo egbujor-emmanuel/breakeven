@@ -1,0 +1,29 @@
+v600 -> v601
+Books balance. Some people end up with a different amount.
+
+Played 160 lists of money actions on both releases, from the same starting point, in 254 seconds.
+The new release accepted 816 of the 1376 actions; a refused action is part of the test too.
+
+Do the books balance on the new release?
+  Yes, on every list.
+
+Whose money changes?
+  Dave ends with 30.174929065 less: bought long on subnet 2, collateral, 30.174929065 -> 0. Found by miner 5HEBHz, round 19571. Shortest way to see it:
+    1. Dave locks 9 on subnet 2 with Dave
+    2. Dave borrows 12 TAO to buy subnet 2's coins, putting down 30 of them
+  Alice ends with 0.000275 more: TAO in the wallet, 995,098.930839733 -> 995,098.931114733. Found by miner 5DRoYp, round 19573. Shortest way to see it:
+    1. Alice swaps the key Alice_hk for Ferdie on every subnet, leaving the stake where it is
+  Dave ends with 0.00016625 less: TAO in the wallet, 997,097.503534467 -> 997,097.503368217. Found by miner 5Gscvu, round 19570. Shortest way to see it:
+    1. Dave locks 9 on subnet 2 with Dave
+    2. Dave moves the lock on subnet 2 to Eve
+    3. Dave borrows 3.252000005 of subnet 3's coins to sell, putting down 0.000008321 of root stake
+
+Actions that now get a different answer:
+  Dave borrows 12 TAO to buy subnet 2's coins, putting down 30 of them: was "ok", now "lending.CoverageNotMet" (found by miner 5HEBHz, round 19571)
+  Dave borrows 12 TAO to buy subnet 2's coins, putting down 30 of them: was "ok", now "lending.InsufficientStake" (found by miner 5HEBHz, round 19571)
+
+New actions: subtensorModule.subnetOwnerRemark, adminUtils.sudoSetWeightFee, adminUtils.sudoSetLengthFee, adminUtils.sudoSetMinimumFeeMultiplier, adminUtils.sudoSetDefaultSwapFeeRate, adminUtils.sudoSetColdkeySwapCost, adminUtils.sudoSetHotkeySwapCost, swap.setDefaultFeeRate, swap.clearFeeRate, lending.closeBuyLongV2, lending.setMaxPositionsPerHolder
+12 more lists use an action the old release does not have. Played on the new release only, books checked.
+
+v600  version 600  sha256 3163bc80de28fe10d8b5280845b689f9535a377c8901382790d890cd10025dc7
+v601  version 601  sha256 0cdecd3e7e29cfd41ef3a865df49f0f3e82e0b29a2f23eb25f8e56f27555d5fd
