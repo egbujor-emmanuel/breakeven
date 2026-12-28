@@ -77,7 +77,7 @@ All read from the chain's own state after every block.
 |---|---|
 | `engine/` | Runs the released chain code in Node or a browser tab. One block about 14 ms |
 | `lab/` | The contest between many miners and one tool, with rules committed before the run |
-| `subnet/` | Miner, validator, locked-down player, release watcher (TypeScript, runs on Windows, Mac and Linux) |
+| `subnet/` | Miner, validator, referee, locked-down players, release watcher (TypeScript, runs on Windows, Mac and Linux) |
 | `site/` | Break it yourself: a judge edits a list and sees the books move, in about ten seconds, no wallet |
 | `corpus/` | Lists that earned something; one command runs them against any release |
 | `evidence/` | Every public number, with the file it comes from |
@@ -98,5 +98,5 @@ Teams that build chains on the same kit (Substrate) ship upgrades that move mone
 ## 10. Safety of the people running it
 
 - No list contains a program. Validators never run a stranger's code.
-- Lists are played in a separate process that cannot read a key, write a file or start a program (`subnet/test/sandbox.test.ts`).
+- Lists are played in separate processes, as many as the computer has spare cores for. They cannot read a key, write a file or start a program (`subnet/test/sandbox.test.ts`).
 - The site never asks for a wallet.

@@ -83,7 +83,7 @@ The specialists caught 22 that the general tool missed, and missed none that it 
 ## Safe to run
 
 - A list contains no code, and anything outside a small set of plain values is refused before the chain sees it.
-- Lists are played by a separate process that can read no key, write no file and start no program.
+- Lists are played by separate processes that can read no key, write no file and start no program. The program that decides the pay never runs a list.
 - A list that breaks the real code is never published. It is sealed and goes to the Bittensor team first.
 
 [THREAT_MODEL.md](THREAT_MODEL.md) names the test behind each of these.
