@@ -33,7 +33,7 @@ export function checkList(spec: Spec, raw: unknown): List {
     const [pallet = '', call = ''] = String(s[1]).split('.')
     const f: any = (OPEN_PALLETS as readonly string[]).includes(pallet) && Object.hasOwn(spec.api.tx[pallet] ?? {}, call) ? (spec.api.tx[pallet] as any)[call] : undefined
     if (!f) return fail(`there is no action called ${String(s[1]).slice(0, 60)}`)
-    if (pallet === 'proxy' || f.meta.args.some((a: any) => /RuntimeCall/.test(String(a.typeName)))) fail('actions inside actions are not allowed')
+    if (pallet === 'proxy' || f.meta.args.some((a: any, i: number) => /RuntimeCall/.test(String(a.typeName)) && s[i + 2] !== null)) fail('actions inside actions are not allowed')
     if (f.meta.args.length !== s.length - 2) fail(`${pallet}.${call} takes ${f.meta.args.length} values`)
     s.slice(2).forEach((a) => arg(a, 0))
   }

@@ -11,16 +11,16 @@ export function makeWorld(spec: Spec, extraAdmin: (spec: Spec) => { toU8a(): Uin
     balances: { balances: people.map((n) => [A(n), START_COINS]) }, subtensorModule: { balancesIssuance: START_COINS * people.length, startCallDelay: 0 },
     aura: { authorities: [A('Author')] }, sudo: { key: A(ADMIN) }, evmChainId: { chainId: 42 },
   })
-  const must = (label: string, acts: Act[]) => { const r = c.block(acts), bad = r.findIndex((x) => x !== 'ok'); if (bad >= 0) throw new Error(`world: ${label} #${bad} ${r[bad]}`) }
+  const must = (label: string, acts: Act[]) => { const r = c.block(acts), bad = r.findIndex((x) => x !== 'ok'); const no = c.adminErrors(); if (bad >= 0 || no.length) throw new Error(`world: ${label} ${bad} ${r[bad]} ${no}`) }
   const root = (calls: any[]): Act[] => calls.filter(Boolean).map((x) => [ADMIN, tx.sudo.sudo(x)])
-  must('limits', root([adm.sudoSetNetworkRateLimit?.(0), adm.sudoSetTxRateLimit?.(0), q.setPendingChildkeyCooldown(1), adm.sudoSetSubtokenEnabled(0, true), tx.lending?.setIsShortingEnabled(true), tx.lending?.setIsLongingEnabled(true), tx.lending?.setIsBuyLongingEnabled?.(true), ...extraAdmin(spec)]))
+  must('limits', root([adm.sudoSetAdminFreezeWindow?.(0), adm.sudoSetNetworkRateLimit?.(0), adm.sudoSetTxRateLimit?.(0), q.setPendingChildkeyCooldown(1), adm.sudoSetSubtokenEnabled(0, true), adm.sudoSetBasketTradingEnabled?.(true), tx.lending?.setIsShortingEnabled(true), tx.lending?.setIsLongingEnabled(true), tx.lending?.setIsBuyLongingEnabled?.(true), ...extraAdmin(spec)]))
   must('open 2', [['Alice', q.registerNetwork(A('Alice_hk'))]]); must('open 3', [['Bob', q.registerNetwork(A('Bob_hk'))]])
   must('start', [['Alice', q.startCall(2)], ['Bob', q.startCall(3)]])
   must('pace', root([2, 3].flatMap((n) => [adm.sudoSetTempo(n, 6), adm.sudoSetWeightsSetRateLimit?.(n, 0), adm.sudoSetCommitRevealWeightsEnabled?.(n, false), adm.sudoSetMinAllowedWeights?.(n, 1)])))
   for (const n of ['Charlie', 'Dave', 'Eve']) { must('join 2', [[n, q.burnedRegister(2, A(n + '_hk'))]]); must('join 3', [[n, q.burnedRegister(3, A(n + '_hk'))]]) }
   must('root', [['Alice', q.rootRegister(A('Alice_hk'))]])
-  must('stake', ['Alice', 'Charlie', 'Dave', 'Eve'].flatMap((n, i) => [[n, q.addStake(A(n + '_hk'), 2, (i + 3) * 20e9)], [n, q.addStake(A(n + '_hk'), 3, (i + 1) * 15e9)]] as Act[]))
-  must('root stake', [['Alice', q.addStake(A('Alice_hk'), 0, 90e9)], ['Ferdie', q.addStake(A('Alice_hk'), 0, 40e9)]])
+  must('stake', ['Alice', 'Charlie', 'Dave', 'Eve'].flatMap((n, i) => [[n, q.addStake(A(n + '_hk'), 2, (i + 3) * 400e9)], [n, q.addStake(A(n + '_hk'), 3, (i + 1) * 300e9)]] as Act[]))
+  must('root stake', [['Alice', q.addStake(A('Alice_hk'), 0, 900e9)], ['Ferdie', q.addStake(A('Alice_hk'), 0, 400e9)]])
   for (let i = 0; i < 20; i++) c.block()
   return c
 }

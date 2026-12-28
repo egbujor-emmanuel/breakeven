@@ -5,3 +5,4 @@ runtimes/*.wasm
 dist/
 __pycache__/
 .venv/
+lab/out/

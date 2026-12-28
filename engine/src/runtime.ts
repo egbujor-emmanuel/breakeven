@@ -1,6 +1,12 @@
 /** Runs a released Bittensor runtime. Compile once, then every call gets a clean instance. */
 import { Store } from './store.ts'
 import { Host, ChainPanic, type Bytes } from './host.ts'
+import { withLoopLimit } from './wasm.ts'
+
+/** Loop turns one runtime call may take. Real blocks use a small fraction (see test/limits.test.ts). */
+export const LOOP_LIMIT = 20_000_000
+/** Our own notes sit between the chain's heap start and the heap we hand out: 16 bytes for the loop counter, then footprints. */
+export const NOTES = 16
 
 export class Runtime {
   readonly module: WebAssembly.Module
@@ -22,8 +28,10 @@ export class Runtime {
     return { host, exports }
   }
   heapBase(): number { return (this.boot(new Store()).exports.__heap_base as WebAssembly.Global).value }
-  /** Bytes kept free above the heap start (used by footprint copies). */
-  reserved = 0
+  /** Bytes kept free above the heap start for our notes. */
+  reserved = NOTES
+  /** Released code -> the same code with the loop limit built in. */
+  static limited(wasm: Bytes): Bytes { return withLoopLimit(wasm, new Runtime(wasm).heapBase()) }
 }
 
 /** One block runs in one instance, as it does when a real node imports a block. */
@@ -31,15 +39,22 @@ export class Session {
   private runtime: Runtime
   private store: Store
   private live: { host: Host; exports: WebAssembly.Exports } | null = null
+  /** Most loop turns any one call took. */
+  turns = 0
   constructor(runtime: Runtime, store: Store) { this.runtime = runtime; this.store = store }
   call(method: string, args: Bytes): Bytes {
     const { host, exports } = (this.live ??= this.runtime.boot(this.store)), depth = this.store.depth, at = host.put(args)
+    const base = (exports.__heap_base as WebAssembly.Global).value, note = () => new Uint32Array(host.memory.buffer, base, 1)
+    note()[0] = LOOP_LIMIT
     try {
-      return host.span((exports[method] as (p: number, n: number) => bigint)(at, args.length))
+      const out = host.span((exports[method] as (p: number, n: number) => bigint)(at, args.length))
+      this.turns = Math.max(this.turns, LOOP_LIMIT - note()[0]!)
+      return out
     } catch (e) {
+      const ranOut = note()[0] === 0
       this.store.unwindTo(depth); this.live = null
       if (e instanceof ChainPanic) throw e
-      throw new ChainPanic(host.lastLog || String(e))
+      throw new ChainPanic(ranOut ? 'the chain never finished' : host.lastLog || String(e))
     }
   }
   /** Read the footprints left so far. */

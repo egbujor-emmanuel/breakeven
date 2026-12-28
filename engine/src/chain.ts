@@ -89,6 +89,14 @@ export class Chain {
   }
   block(acts: readonly Act[] = []): string[] { this.open(); const out = acts.map((a) => this.act(a)); this.close(); return out }
 
+  /** Admin orders report failure only in the event log. */
+  adminErrors(): string[] {
+    const raw = this.store.get(toKey(compactStripLength(this.entry('system', 'events')())[1])), out: string[] = []
+    if (raw) for (const { event } of this.spec.reg.createType('Vec<EventRecord>', raw) as any) if (event.section === 'sudo' && event.method === 'Sudid' && event.data[0].isErr) {
+      const d = event.data[0].asErr, e = d.isModule ? this.spec.reg.findMetaError(d.asModule) : null; out.push(e ? `${e.section}.${e.name}` : d.toString())
+    }
+    return out
+  }
   private entry(section: string, item: string): any { return this.spec.api.query[section]?.[item] }
   read(section: string, item: string, ...args: unknown[]): unknown {
     const e = this.entry(section, item), t = e.meta.type, ty = this.spec.reg.createLookupType(t.isPlain ? t.asPlain : t.asMap.value)

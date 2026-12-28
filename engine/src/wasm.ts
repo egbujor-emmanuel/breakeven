@@ -102,21 +102,40 @@ export function plant(b: Bytes, s: Site): Bytes {
   const out = new Uint8Array(b); out[s.at] = s.to; return out // a true copy: Buffer.slice would edit the original
 }
 
-/** A copy that marks every place it passes, in memory the chain never uses (just above its heap start). */
-export function withFootprints(b: Bytes, sites: readonly Site[], heapBase: number): Bytes {
-  const { list, section } = bodies(b), byFn = Map.groupBy(sites, (s) => s.fn), chunks: Bytes[] = []
+type Insert = readonly [at: number, code: readonly number[]]
+/** Rebuild the code with extra instructions slipped in between existing ones. */
+function weave(b: Bytes, inserts: Map<number, Insert[]>): Bytes {
+  const { list, section } = bodies(b), chunks: Bytes[] = []
   let total = 0; const push = (x: Bytes) => { chunks.push(x); total += x.length }
   push(Uint8Array.from(lebOf(list.length)))
   for (const f of list) {
-    const mine = byFn.get(f.fn)
+    const mine = inserts.get(f.fn)
     if (!mine) { push(b.subarray(f.sizeAt, f.end)); continue }
     const parts: Bytes[] = []; let from = f.start, size = 0; const add = (x: Bytes) => { parts.push(x); size += x.length }
-    for (const s of mine) { add(b.subarray(from, s.at)); add(Uint8Array.from([0x41, ...sleb(heapBase + s.id), 0x41, 1, 0x3a, 0, 0])); from = s.at }
+    for (const [at, code] of mine) { add(b.subarray(from, at)); add(Uint8Array.from(code)); from = at }
     add(b.subarray(from, f.end)); push(Uint8Array.from(lebOf(size))); parts.forEach(push)
   }
   const head = Uint8Array.from([10, ...lebOf(total)]), out = new Uint8Array(section.start + head.length + total + b.length - section.end)
   out.set(b.subarray(0, section.start)); let at = section.start; out.set(head, at); at += head.length
   for (const x of chunks) { out.set(x, at); at += x.length }
   out.set(b.subarray(section.end), at); return out
+}
+/** A copy that marks every place it passes, one byte each, starting at `area`. */
+export function withFootprints(b: Bytes, sites: readonly Site[], area: number): Bytes {
+  const by = new Map<number, Insert[]>()
+  for (const s of sites) { const one: Insert = [s.at, [0x41, ...sleb(area + s.id), 0x41, 1, 0x3a, 0, 0]], l = by.get(s.fn); if (l) l.push(one); else by.set(s.fn, [one]) }
+  return weave(b, by)
+}
+/** A copy that counts down at every loop turn and stops at zero, so nothing can run forever and every machine stops at the same point. */
+export function withLoopLimit(b: Bytes, counter: number): Bytes {
+  const by = new Map<number, Insert[]>(), a = sleb(counter)
+  const code = [0x41, ...a, 0x41, ...a, 0x28, 2, 0, 0x41, 1, 0x6b, 0x36, 2, 0, 0x41, ...a, 0x28, 2, 0, 0x45, 0x04, 0x40, 0x00, 0x0b]
+  for (const f of bodies(b).list) {
+    const c = new Cursor(b, f.start), mine: Insert[] = []
+    for (let n = c.leb(); n > 0; n--) { c.leb(); c.skip(1) }
+    while (c.at < f.end) if (step(c) === 0x03) mine.push([c.at, code])
+    if (mine.length) by.set(f.fn, mine)
+  }
+  return weave(b, by)
 }
 const sleb = (n: number): number[] => { const o: number[] = []; for (;;) { const x = n & 127; n >>= 7; if ((n === 0 && !(x & 64)) || (n === -1 && x & 64)) { o.push(x); return o } o.push(x | 128) } }
