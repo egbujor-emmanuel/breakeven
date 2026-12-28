@@ -76,7 +76,7 @@ We hid 239 bugs in Bittensor's real code and gave each side the same search budg
 |---|---|
 | One general tool that knows nothing about Bittensor | 48 |
 | The same tool, split into four copies | 47 |
-| Four specialists, each knowing one corner of the chain | 70 |
+| Four specialists we wrote, each knowing one corner of the chain | 70 |
 
 The specialists caught 22 that the general tool missed, and missed none that it caught. Copying a tool gains nothing; knowing something others don't is what earns. Method and full numbers: [evidence/contest-2](evidence/contest-2).
 
