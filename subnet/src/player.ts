@@ -11,6 +11,7 @@ import { callOf, checkList, lengthOf, type List } from '../../engine/src/list.ts
 import { compare } from '../../engine/src/release.ts'
 import { verdict, type Verdict } from '../../engine/src/report.ts'
 import { BUDGET } from './entry.ts'
+import { search } from './search.ts'
 
 /** What a list does on the real code, in plain JSON, so any player can pick up where another left off. */
 export type Truth = { work: number; held: [string, string][] }
@@ -26,6 +27,8 @@ export interface Questions {
   catch: { ask: { place: number; list: List; truth: Truth | null }; answer: { caught: boolean; truth: Truth } }
   name: { ask: { place: number }; answer: { where: string; bug: string } }
   level: { ask: { old: string; new: string; list: List }; answer: Verdict }
+  /** A miner looks for new lists. It plays the public collection, which strangers wrote, so it happens here too. */
+  search: { ask: { known: List[]; seeds: List[]; about: string | null; seed: number; seconds: number }; answer: { send: List[]; jackpot: List[]; said: string[] } }
 }
 export type Do = keyof Questions
 const load = async (f: string) => { const wasm = new Uint8Array(fs.readFileSync(f)); return { wasm, spec: await Spec.load(Runtime.limited(wasm)) } }
@@ -43,11 +46,16 @@ class Player {
     })
   }
   /** A list from an older release may use an action that no longer exists. It then reaches nothing. */
-  felt({ list }: { list: List }): number[] { try { for (const s of checkList(this.spec, list)) if (s[0] !== 'wait') callOf(this.spec, s) } catch { return [] } return [...this.hide.felt(this.world, list)] }
+  felt({ list }: { list: List }): number[] { return this.plays(list) ? [...this.hide.felt(this.world, list)] : [] }
+  private plays(list: List): boolean { try { for (const s of checkList(this.spec, list)) if (s[0] !== 'wait') callOf(this.spec, s); return true } catch { return false } }
   catch({ place, list, truth }: Questions['catch']['ask']): Questions['catch']['answer'] {
     if (this.broken?.place !== place) this.broken = { place, spec: this.hide.planted(place) }
     const real = truth ? { work: truth.work, held: new Map(truth.held) } : onReal(this.world, list)
     return { caught: judge(this.world, list, this.broken.spec, real).caught, truth: truth ?? { work: real.work, held: [...real.held] } }
+  }
+  search({ known, seeds, about, seed, seconds }: Questions['search']['ask']): Questions['search']['answer'] {
+    const said: string[] = []
+    return { ...search({ spec: this.spec, world: this.world, hide: this.hide, known: known.filter((l) => this.plays(l)), seeds, menu: about ? new RegExp(about) : undefined, seed, seconds, say: (t) => said.push(t) }), said }
   }
   name({ place }: { place: number }) { const s = this.hide.sites[place]!; return { where: s.name, bug: s.kind } }
   async level({ old, new: next, list }: Questions['level']['ask']): Promise<Verdict> {

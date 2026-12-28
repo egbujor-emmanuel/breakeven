@@ -7,7 +7,16 @@ import { lock, ROOM } from './lock.ts'
 export const MAX_LISTS = 12, BOXES = 3
 /** An honest entry nests six deep at most. Thousands of brackets inside each other would stop the programs that read it. */
 const DEEPEST = 10
-function depth(text: string): number { let now = 0, most = 0; for (const c of text) if (c === '[' || c === '{') most = Math.max(most, ++now); else if (c === ']' || c === '}') now--; return most }
+/** Brackets inside words do not count: they would hide the real ones. */
+function depth(text: string): number {
+  let now = 0, most = 0, word = false
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (word) { if (c === '\\') i++; else if (c === '"') word = false } else if (c === '"') word = true
+    else if (c === '[' || c === '{') most = Math.max(most, ++now); else if (c === ']' || c === '}') now--
+  }
+  return most
+}
 /** All the lists of an entry together. It keeps the work per miner the same however many lists they send, and rewards the short list. */
 export const BUDGET = 240
 const HEAD = 14, SPACE = ROOM - HEAD

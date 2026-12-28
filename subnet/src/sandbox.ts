@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Do, Questions } from './player.ts'
-const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url))), MAX_ANSWER = 8 << 20, ROOM = 700 * 2 ** 20, PLAYER = fileURLToPath(new URL('./player.ts', import.meta.url))
+const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url))), MAX_ANSWER = 8 << 20, ROOM = 700 * 2 ** 20, PLAYER = fileURLToPath(new URL('./player.ts', import.meta.url)), LOCKDOWN = new URL('./lockdown.ts', import.meta.url).href
 /** What a player needs to read. The rest of the folder stays shut, above all `private`, where lists that break the real chain are kept. */
 const READS = ['engine', 'subnet', 'node_modules', 'runtimes'].map((d) => path.join(ROOT, d, '*')).concat(path.join(ROOT, 'package.json')).map((f) => `--allow-fs-read=${f}`)
 interface Waiting { done(v: any): void; fail(e: Error): void }
@@ -12,7 +12,7 @@ export interface Process { ask(question: unknown): Promise<any>; stop(why?: stri
 
 /** One locked-down process. It answers one question at a time; anything unexpected ends it. */
 export function start(script: string): Process {
-  const p = spawn(process.execPath, ['--permission', ...READS, '--max-old-space-size=1500', '--disable-warning=ExperimentalWarning', script], { cwd: ROOT, env: process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot ?? '' } : {}, stdio: ['pipe', 'pipe', 'pipe'] })
+  const p = spawn(process.execPath, ['--permission', ...READS, '--max-old-space-size=1500', '--disable-warning=ExperimentalWarning', '--disable-sigusr1', '--import', LOCKDOWN, script], { cwd: ROOT, env: process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot ?? '' } : {}, stdio: ['pipe', 'pipe', 'pipe'] })
   let out = '', err = '', waiting: Waiting | null = null, over: Error | null = null
   const stop = (why = 'stopped') => { over ??= new Error(why); p.kill(); waiting?.fail(over); waiting = null }
   p.stdout.setEncoding('utf8').on('data', (d: string) => {
@@ -35,6 +35,7 @@ export class Team {
   readonly size: number; private code: string; private script: string
   constructor(size: number, code: string, seconds: number, script = PLAYER) { this.size = size; this.code = code; this.script = script; this.stopper = setTimeout(() => this.stop(`the players took longer than ${seconds} seconds`), seconds * 1000) }
   async ask<K extends Do>(what: K, ask: Questions[K]['ask']): Promise<Questions[K]['answer']> {
+    try { JSON.stringify(ask) } catch (e: any) { throw new Fatal(`the question cannot be written down: ${e.message}`) } // one miner's odd entry must never end the round
     for (let again = true; ; again = false) {
       const p = await this.take()
       try { return await p.ask({ do: what, ...ask }) }
@@ -53,3 +54,5 @@ export class Team {
   }
   stop(why = 'the round is over'): void { clearTimeout(this.stopper); this.over ??= new Error(why); for (const p of this.all) p.stop(why); for (const go of this.queue.splice(0)) go() }
 }
+/** One question to one fresh player. */
+export async function alone<K extends Do>(code: string, seconds: number, what: K, ask: Questions[K]['ask']): Promise<Questions[K]['answer']> { const team = new Team(1, code, seconds); try { return await team.ask(what, ask) } finally { team.stop('done') } }

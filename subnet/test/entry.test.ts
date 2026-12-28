@@ -17,7 +17,11 @@ refuses('a missing box', () => unpack(boxes.slice(0, -1), 77, me), /missing|wron
 refuses('no boxes', () => unpack([], 77, me), /wrong number/)
 refuses('too many lists', () => pack(Array.from({ length: MAX_LISTS + 1 }, () => lists[0]!), 1, me), /1 to 12/)
 refuses('a small box that unpacks into something enormous', () => { const bomb = deflateRawSync(Buffer.alloc(5_000_000, 32)), h = boxes[0]!.subarray(0, 14); const one = Buffer.from(h); one[5] = 1; unpack([Buffer.concat([one, bomb])], 77, me) }, /far too large/)
-refuses('thousands of lists inside lists', () => { const deep = '['.repeat(20_000) + ']'.repeat(20_000), body = deflateRawSync(Buffer.from(deep)), one = Buffer.from(boxes[0]!.subarray(0, 14)); one[5] = 1; assert.ok(body.length < 200); unpack([Buffer.concat([one, body])], 77, me) }, /too deep/)
+const boxed = (text: string) => { const body = deflateRawSync(Buffer.from(text)), one = Buffer.from(boxes[0]!.subarray(0, 14)); one[5] = 1; assert.ok(body.length < 200); return unpack([Buffer.concat([one, body])], 77, me) }, open = '['.repeat(20_000), shut = ']'.repeat(20_000)
+refuses('thousands of lists inside lists', () => boxed(open + shut), /too deep/)
+refuses('thousands of lists hidden behind brackets inside a word', () => boxed(`["${shut}",${open}${shut}]`), /too deep/)
+refuses('the same behind an escaped quote', () => boxed(`["\\"${shut}\\\\",${open}${shut}]`), /too deep/)
+test('brackets inside a word are only words', () => assert.deepEqual(boxed(`["${open}"]`), [open]))
 refuses('noise', () => { const one = Buffer.from(boxes[0]!.subarray(0, 14)); one[5] = 1; unpack([Buffer.concat([one, Buffer.from('not squeezed')])], 77, me) }, /cannot be|not a list/)
 
 test('a round opens the moment the one before it closes', () => { const t = closeTime(1000); assert.equal(openRound(t - 1), 1000); assert.equal(openRound(t + 1), 1001); assert.equal(closeTime(1001) - t, STEP * 3) })

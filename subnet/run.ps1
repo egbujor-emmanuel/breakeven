@@ -4,7 +4,7 @@ param([int]$Net, [string]$Crew, [string]$ValidatorKey, [int]$Search = 420, [int]
 Set-Location $PSScriptRoot
 $logs = Join-Path $PSScriptRoot '..\data\logs'; New-Item -ItemType Directory -Force $logs | Out-Null; $ids = Join-Path $logs 'run.pids'
 if ($Loop) {
-  $line = if ($Loop -eq 'validator') { "src/main.ts validator --net $Net --key `"$ValidatorKey`"$(if ($Players) { " --players $Players" })" } else { "src/main.ts miner --net $Net --crew `"$Crew`" --search $Search" }
+  $line = if ($Loop -eq 'validator') { "--disable-sigusr1 src/main.ts validator --net $Net --key `"$ValidatorKey`"$(if ($Players) { " --players $Players" })" } else { "--disable-sigusr1 src/main.ts miner --net $Net --crew `"$Crew`" --search $Search" }
   while ($true) {
     $p = Start-Process node -ArgumentList $line -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logs\$Loop.now.log" -RedirectStandardError "$logs\$Loop.err"
     "$($p.Id) $($p.StartTime.Ticks)" | Out-File -Encoding ascii "$logs\$Loop.pid"

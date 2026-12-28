@@ -1,7 +1,7 @@
-/** node src/main.ts miner     --net 7 --key hotkey.json --lists my-lists.json
- *  node src/main.ts miner     --net 7 --key hotkey.json --lists my-lists.json --search 600 --about Stake    (keeps searching, one entry a round)
- *  node src/main.ts validator --net 7 --key hotkey.json
- *  node src/main.ts watch                                   (no key: compares a waiting release with the live code) */
+/** npm run miner -- --net 7 --key hotkey.json --lists my-lists.json
+ *  npm run miner -- --net 7 --key hotkey.json --lists my-lists.json --search 600 --about Stake    (keeps searching, one entry a round)
+ *  npm run validator -- --net 7 --key hotkey.json
+ *  npm run watch                                   (no key: compares a waiting release with the live code) */
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -18,15 +18,14 @@ import { hotkey } from './keys.ts'
 import { sendEntry, sortOut } from './miner.ts'
 import { live } from './net.ts'
 import { playRound } from './referee.ts'
+import { alone } from './sandbox.ts'
 import { gather, job, grown, publicRecord, vote } from './validator.ts'
-import { search } from './search.ts'
-import { Hideout } from '../../engine/src/planted.ts'
 import { fits, QUIET } from './miner.ts'
 import { liveCode, waiting } from './watch.ts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url)), CODE = path.join(ROOT, 'runtimes'), TEST = 'wss://test.finney.opentensor.ai:443'
 /** Up to TRIES mistakes are hidden in a round; the first QUOTA that somebody catches each pay one share. */
-const QUOTA = 8, TRIES = 40, SETTLE = 120, PLAY = 3000, VOTES = 4, PAUSE = 30
+const GUARD = '--disable-sigusr1', QUOTA = 8, TRIES = 40, SETTLE = 120, PLAY = 3000, VOTES = 4, PAUSE = 30
 const LAST_CALL = 300
 const say = (...a: unknown[]) => console.log(new Date().toLocaleTimeString('en-GB'), ...a), read = <T>(f: string, or: T): T => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : or)
 const save = (f: string, v: unknown) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f + '.part', JSON.stringify(v, null, 1)); fs.renameSync(f + '.part', f) }
@@ -48,8 +47,8 @@ async function hunt(netuid: number, crew: readonly Member[], seconds: number, ur
     const round = openRound(), since = Date.now() / 1000 - closeTime(round - 1), i = crew.findIndex((_, n) => sent.get(n) !== round); if (i < 0 || since < QUIET) { await rest(PAUSE * 1000); continue }
     const key = keys[i]!, me = crew[i]!, left = closeTime(round) - Date.now() / 1000 - LAST_CALL, waiting = crew.filter((_, n) => sent.get(n) !== round).length; sent.set(i, round); if (left <= 0) continue
     try {
-      const code = await liveCode(CODE), wasm = new Uint8Array(fs.readFileSync(code.file)), spec = await Spec.load(Runtime.limited(wasm)), known = read<List[]>(path.join(ROOT, 'data', String(netuid), 'collection.json'), START()), seeds = me.lists ? fromFile(me.lists) : []
-      const { send, jackpot } = search({ spec, world: makeWorld(spec, true), hide: new Hideout(spec, wasm), known, seeds, menu: me.about ? new RegExp(me.about) : undefined, seed: round ^ (key.publicKey[0]! << 8), seconds: Math.min(seconds, left / waiting), say: (t) => say(key.address.slice(0, 6), t) })
+      const code = await liveCode(CODE), known = read<List[]>(path.join(ROOT, 'data', String(netuid), 'collection.json'), START()), seeds = me.lists ? fromFile(me.lists) : [], time = Math.min(seconds, left / waiting)
+      const { send, jackpot, said } = await alone(code.file, time + LAST_CALL, 'search', { known, seeds, about: me.about ?? null, seed: round ^ (key.publicKey[0]! << 8), seconds: time }); for (const t of said) say(key.address.slice(0, 6), t)
       if (jackpot.length) { save(path.join(ROOT, 'private', `jackpot-${round}-${key.address.slice(0, 6)}.json`), jackpot); say(`${jackpot.length} lists break the live chain code. Kept private.`) }
       if (!send.length) continue
       const net = await live(url, key); try { const r = await sendEntry(net, netuid, key.address, send); say(key.address.slice(0, 6), `round ${r.round}: ${r.answer}, ${send.length} lists, ${r.bytes} bytes`) } finally { await net.close() }
@@ -80,7 +79,8 @@ async function watch(): Promise<void> {
   const { text } = await check(w.live.file, w.next.file, read(path.join(ROOT, 'corpus/lists.json'), [])); console.log(text)
 }
 const { positionals: [what], values: o } = parseArgs({ allowPositionals: true, options: { net: { type: 'string' }, key: { type: 'string' }, lists: { type: 'string' }, search: { type: 'string' }, about: { type: 'string' }, crew: { type: 'string' }, players: { type: 'string' }, url: { type: 'string', default: TEST } } }), netuid = Number(o.net)
-const need = (ok: unknown) => { if (!ok) { console.error('usage:\n  miner     --net <number> --key <hotkey file> --lists <json file> [--search <seconds a round>] [--about <words in action names>]\n  miner     --net <number> --crew <json file: [{key, about, lists}]> --search <seconds each>\n  validator --net <number> --key <hotkey file> [--players <programs that replay lists at the same time>]\n  watch'); process.exit(1) } }
+const need = (ok: unknown) => { if (!ok) { console.error('usage:\n  npm run miner --     --net <number> --key <hotkey file> --lists <json file> [--search <seconds a round>] [--about <words in action names>]\n  npm run miner --     --net <number> --crew <json file: [{key, about, lists}]> --search <seconds each>\n  npm run validator -- --net <number> --key <hotkey file> [--players <programs that replay lists at the same time>]\n  npm run watch'); process.exit(1) } }
+if (what !== 'watch' && !process.execArgv.includes(GUARD)) { console.error(`Start it with npm run miner or npm run validator, or add ${GUARD} after node.\nWithout it, any program on this computer could switch on the debugger and read the key.`); process.exit(1) }
 if (what === 'watch') await watch()
 else if (what === 'miner' && o.search) { need(netuid > 0 && (o.key || o.crew) && Number(o.search) > 0); await hunt(netuid, o.crew ? read<Member[]>(o.crew, []) : [{ key: o.key!, about: o.about, lists: o.lists }], Number(o.search), o.url!) }
 else if (what === 'miner') { need(netuid > 0 && o.key && o.lists); await mine(netuid, o.key!, o.lists!, o.url!) }
