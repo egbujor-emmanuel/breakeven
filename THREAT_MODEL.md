@@ -8,7 +8,7 @@ Every line names the test that proves it. Run them all with `npm test`.
 |---|---|---|
 | Copy another miner's entry | Entries are locked to a random number that does not exist yet, and each box names its author | `Bittensor's own v603 code keeps the entry shut, then opens it when the number arrives`; `a real round: honest miners are paid, junk is void, a late copy earns nothing` |
 | Resend old public lists | A mistake the collection already catches pays nothing | `resending old public lists earns nothing`; `only the part the public collection misses is paid` |
-| One person, many identities | Each mistake pays once | `splitting one entry over many identities earns no more than sending it once` |
+| One person, many identities | Each mistake pays once, so sending the same lists twice earns nothing. Another identity only buys room for 240 more blocks of new lists, at the price of another place on the subnet | `splitting one entry over many identities earns no more than sending it once` |
 | Learn the hidden mistakes early | The drand number that opens entries also picks them; only numbers signed by drand count | `the order visits every place once and depends only on the random number`; `only numbers signed by drand count` |
 | Owner pays itself | The chain burns all miner pay that would go to any key the owner's wallet holds, however many keys it registers | `coins reach a miner with its own wallet; a miner run from the owner's wallet gets nothing`; `what nobody earned goes to the owner key and is burned`; `an owner who also mines cannot pay itself` |
 | Leave nothing to earn as the collection grows | Half the mistakes go where the collection has never been | `half the bugs go where the public collection has never been` |
