@@ -7,9 +7,9 @@ export function Rounds() {
   useEffect(() => { fetch('/rounds.json').then((r) => (r.ok ? r.json() : null)).then(setD).catch(() => setD(null)) }, [])
   if (!d?.rounds.length) return null
   return <section aria-labelledby="rounds"><h2 id="rounds">The latest rounds on subnet {d.net}</h2>
-    <p className="lede">Bittensor’s test network, straight from our validator’s records. The four miners and the validator are ours.</p>
+    <p className="lede">Bittensor’s test network, straight from our validator’s records. The four miners and the validator are ours. A mistake is new if the public collection does not already catch it.</p>
     <div className="rounds" tabIndex={0} role="region" aria-label="Rounds, newest first"><table>
-      <thead><tr><th scope="col">Closed</th><th scope="col">Lists played</th><th scope="col">Mistakes hidden</th><th scope="col">Caught</th><th scope="col">By how many miners</th></tr></thead>
+      <thead><tr><th scope="col">Closed</th><th scope="col">Lists played</th><th scope="col">New mistakes hidden</th><th scope="col">Caught</th><th scope="col">By how many miners</th></tr></thead>
       <tbody>{d.rounds.map((r) => <tr key={r.round}><th scope="row">{when.format(r.closed * 1000)}</th><td>{r.lists}</td><td>{r.hidden}</td><td>{r.caught}</td><td>{r.voted ? r.by : 'Vote not accepted'}</td></tr>)}</tbody>
     </table></div></section>
 }
