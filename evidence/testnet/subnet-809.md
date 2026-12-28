@@ -49,3 +49,15 @@ All five keys are ours. The first round with entries is 19567.
 - 40 mistakes tried: 10 were already caught by the public collection, 30 were new. 5 of the 30 were caught, four by miner 8 and one by miner 7. The first 8 caught are paid, so three shares go to the key that burns.
 - Scored and voted 3 minutes after the entries were read. The vote is locked and opens at block 8762105. Full record: `rounds/19571.json`.
 - We played the round again from that record alone. The same 5 mistakes were caught by the same miners, the same 25 were missed, and the vote came out the same. Anyone can do it: `npm run replay -- evidence/testnet/rounds/19571.json`, about five minutes.
+
+## First coins to a miner, block 8762105
+
+- Read back at block 8762119. The chain gave miner 5 its one eighth for round 19570: incentive 8191 of 65534, 18.4498 subnet coins. The balance of that key went from 0 to 18.44985664. The other seven eighths were burned.
+- In the same block the chain opened the vote for round 19571 by itself: miner 8 with 65535, miner 7 with 16384 and the burn with 49151. That is 4 to 1 to 3, exactly what the round found.
+- Miner 5 is ours, like every key on the subnet today.
+
+## The copying test, and the rule it changed
+
+- After a round, every entry can be read by anybody. We played somebody with no tool of their own, sending 12 lists that round 19570 had opened. Alone in round 19571 they would have caught 7 of 29 mistakes and been paid.
+- Until then only lists that had earned joined the collection. From round 19572 on every sound list joins once its round is open, so sent again it earns nothing. The test: `a list pays in the round it was made for: sent again later by anybody, it earns nothing, even if it had not been paid`.
+- Under that rule, with every list opened before it already known, round 19571 would have paid 1 share and not 5. Later rounds will show smaller numbers than the ones above.

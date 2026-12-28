@@ -49,7 +49,7 @@ flowchart LR
   B --> J
   J -->|first list to catch each mistake| P[Weights, locked the same way]
   P --> C
-  J -->|lists that earned| K[Public collection]
+  J -->|every sound list| K[Public collection]
   K --> S[One page for the people who sign]
 ```
 
@@ -57,7 +57,7 @@ flowchart LR
 2. Every 90 minutes a public random number opens all entries at once, and picks which single instructions to break in copies of the real code.
 3. Validators play every list on the real code and on the broken copies.
 4. Up to 40 mistakes are hidden in a round, and the first 8 that somebody catches pay one eighth each. A mistake pays once, to the first list that catches it, and only if the public collection does not. A share nobody earned is burned.
-5. Lists that earned join the collection, which plays every new release before it is signed.
+5. Every sound list joins the collection once it is open, so it can pay in one round only, whoever sends it again. The collection plays every new release before it is signed.
 
 Miners run no server and open no port. Nobody, including us, knows the answers while entries are open.
 

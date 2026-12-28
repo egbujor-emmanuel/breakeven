@@ -14,16 +14,21 @@ export interface Answer {
   alarms: { miner: number; list: number; why: string }[]
   /** What the public collection already shows about the waiting release, and who showed something worse. */
   release: { before: Verdict; raised: Raise[] } | null
-  /** Which lists stay once this round's earners have joined, or null while everything still fits. */
+  /** Every sound list the chain opened, each once: those that earned first, then the rest in the order they were sent. All of them join the collection.
+   *  Once opened, a list is public. If only the earners joined, anybody could send the others again next round and be paid for somebody else's work. */
+  joins: Joining[]
+  /** Which lists stay once this round's lists have joined, or null while everything still fits. */
   keep: number[] | null
 }
 export const COLLECTION = 200
-/** The lists that earned something this round, each once, in the order they join the collection. */
-export const earners = (a: Pick<Answer, 'paid' | 'release'>): { miner: number; list: number }[] => [...new Map([...a.paid, ...(a.release?.raised ?? [])].map((p) => [`${p.miner}/${p.list}`, { miner: p.miner, list: p.list }])).values()]
+export interface Joining { miner: number; list: number }
+/** The lists that earned something this round, each once. */
+const earners = (a: Pick<Answer, 'paid' | 'release'>): Joining[] => [...a.paid, ...(a.release?.raised ?? [])].map((p) => ({ miner: p.miner, list: p.list }))
 const LEVELS: readonly Verdict[] = ['same', 'money moves', 'books off', 'chain stops'], RELEASE_SLICE = 1 / 6
 
 export async function playRound(job: Job, seconds: number, players = spare(), script?: string): Promise<Answer> { const team = new Team(players, job.code, seconds, script); try { return await referee(job, team) } finally { team.stop() } }
 
+const first = (entries: readonly Entry[]): Entry[] => [...entries].sort((x, y) => x.block - y.block || x.index - y.index)
 async function referee(job: Job, team: Team): Promise<Answer> {
   const places = await team.open(), out: Pick<Answer, 'void' | 'alarms'> = { void: [], alarms: [] }, number = new Map<List, number>(), felt = new Map<List, Set<number>>()
   const looks = await Promise.all(job.entries.map((e) => team.ask('entry', { lists: e.lists }).catch((x): Look[] => { if (x instanceof Fatal) return e.lists.map(() => ({ bad: 'the entry stopped the program that plays it' })); throw x }))), entries: Entry[] = job.entries.map((e, n) => ({
@@ -38,8 +43,9 @@ async function referee(job: Job, team: Team): Promise<Answer> {
   const paid = await Promise.all(r.paid.map(async (p) => ({ ...p, list: number.get(entries.find((e) => e.miner === p.miner)!.lists[p.list]!)!, ...(await team.ask('name', { place: p.place })) })))
   const release = job.release ? await raise(job.release, job.known, entries, number, team) : null, slice = (release?.raised.length ?? 0) * RELEASE_SLICE, shares = new Map([...r.shares].map(([m, s]) => [m, s * (1 - slice)]))
   for (const x of release?.raised ?? []) shares.set(x.miner, (shares.get(x.miner) ?? 0) + RELEASE_SLICE)
-  const all = [...job.known, ...earners({ paid, release }).map((x) => entries.find((e) => e.miner === x.miner)!.lists.find((l) => number.get(l) === x.list)!)]
-  return { keep: all.length > COLLECTION ? keep(all.map((l) => felt.get(l)!), COLLECTION) : null, quota: job.quota, tries: job.tries, places, paid, known: r.known, missed: r.missed, shares: [...shares], ...out, release }
+  const listOf = (x: Joining) => entries.find((e) => e.miner === x.miner)!.lists.find((l) => number.get(l) === x.list)!, seen = new Set(job.known.map((l) => JSON.stringify(l)))
+  const joins = [...earners({ paid, release }), ...first(entries).flatMap((e) => e.lists.map((l) => ({ miner: e.miner, list: number.get(l)! })))].filter((x) => { const text = JSON.stringify(listOf(x)); return !seen.has(text) && seen.add(text) }), all = [...job.known, ...joins.map(listOf)]
+  return { joins, keep: all.length > COLLECTION ? keep(all.map((l) => felt.get(l)!), COLLECTION) : null, quota: job.quota, tries: job.tries, places, paid, known: r.known, missed: r.missed, shares: [...shares], ...out, release }
 }
 /** The first list in the row that notices the mistake. Everybody tries the next one until nobody could still be earlier. */
 function catcher(team: Team): (lists: readonly List[], place: number) => Promise<number> {
@@ -55,7 +61,7 @@ function catcher(team: Team): (lists: readonly List[], place: number) => Promise
 /** The first miner to show that a waiting release is worse than the public collection says is paid once per level. */
 async function raise(pair: { old: string; new: string }, known: readonly List[], entries: readonly Entry[], number: Map<List, number>, team: Team): Promise<Answer['release']> {
   const ranks = (lists: readonly List[]) => Promise.all(lists.map(async (list) => LEVELS.indexOf(await team.ask('level', { ...pair, list }))))
-  let top = Math.max(...(await ranks([[['wait', 14]], ...known]))); const before = LEVELS[top]!, raised: Raise[] = [], sent = [...entries].sort((x, y) => x.block - y.block || x.index - y.index).flatMap((e) => e.lists.map((l) => ({ miner: e.miner, l }))), found = await ranks(sent.map((s) => s.l))
+  let top = Math.max(...(await ranks([[['wait', 14]], ...known]))); const before = LEVELS[top]!, raised: Raise[] = [], sent = first(entries).flatMap((e) => e.lists.map((l) => ({ miner: e.miner, l }))), found = await ranks(sent.map((s) => s.l))
   sent.forEach((s, i) => { for (; top < found[i]!; top++) raised.push({ level: LEVELS[top + 1]!, miner: s.miner, list: number.get(s.l)! }) })
   return { before, raised }
 }

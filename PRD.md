@@ -22,13 +22,13 @@ Miners send short lists of ordinary money actions; validators play them on a pri
 4. **Hide.** The same random number shuffles every hiding place in the money code. Validators walk that order and hide one small bug at each place where it would change at least one number during some list. A round hides up to 40 this way and stops early once 8 have been caught. One play per list settles that for every place at once, exactly, so validators never waste time on bugs a list cannot catch.
 5. **Play.** Each list runs on the real code and on the broken copies. A bug counts as caught when the books stop adding up, somebody ends up with different money, or the chain stops.
 6. **Pay.** The first 8 bugs that somebody catches pay one eighth each. A bug pays once, to the earliest committed list that catches it, and only if the public collection of old lists does not already catch it.
-7. **Keep.** Lists that earned something join the public collection, which any developer can run against the next release.
+7. **Keep.** Every sound list the chain opened joins the public collection, which any developer can run against the next release.
 
 ## 4. Why the scoring is hard to cheat
 
 | Attempt | What happens |
 |---|---|
-| Copy another miner | Entries are locked until the close, and each box names its author, so a copied box is void. Afterwards the lists that earned are in the public collection and earn nothing |
+| Copy another miner | Entries are locked until the close, and each box names its author, so a copied box is void. Once a round is open, all its sound lists are in the public collection and earn nothing, even the ones that were not paid |
 | Run many identities | A bug pays once, however many identities catch it |
 | Guess the hidden bugs | They are chosen by a public random number that does not exist until entries are closed |
 | Validator tells a friend | The validator does not know the bugs before the close either |
@@ -79,7 +79,7 @@ All read from the chain's own state after every block.
 | `lab/` | The contest between many miners and one tool, with rules committed before the run |
 | `subnet/` | Miner, validator, referee, locked-down players, release watcher (TypeScript, runs on Windows, Mac and Linux) |
 | `site/` | Break it yourself: a judge edits a list and sees the books move, in about ten seconds, no wallet |
-| `corpus/` | Lists that earned something; one command runs them against any release |
+| `corpus/` | The collection the subnet starts from; one command runs them against any release |
 | `evidence/` | Every public number, with the file it comes from |
 
 ## 8. What must be true before we submit

@@ -12,6 +12,13 @@ test('a player that has been taken over can read no key, write nothing and start
   const p = start(at('./fixtures/thief.ts')), r = await p.ask(key); p.stop(); fs.rmSync(sealed); assert.deepEqual(r.worked, []); assert.deepEqual(r.env.filter((k: string) => !['HOMEDRIVE', 'HOMEPATH', 'PATH', 'USERDOMAIN', 'USERNAME', 'USERPROFILE', 'LOGONSERVER', 'SYSTEMDRIVE', 'TEMP', 'TMP', 'WINDIR'].includes(k.toUpperCase())), []) // Windows itself always hands these to a program
 })
 test('a player that never finishes is stopped', async () => { await assert.rejects(new Team(1, code, 3, at('./fixtures/sleeper.ts')).open(), /longer than 3 seconds/) })
+test('a list pays in the round it was made for: sent again later by anybody, it earns nothing, even if it had not been paid', async () => {
+  const lists = [[['Eve', 'lending.openShort', 2, 300000000, 200000000000, 0], ['wait', 8], ['Eve', 'lending.closeShort', 2, 900000000000], ['wait', 7]], [['Dave', 'subtensorModule.removeStake', '@Dave_hk', 2, 70000000000], ['wait', 7]]] as any[]
+  const round = (seed: string, miner: number, known: any[]): Job => ({ seed, quota: 2, tries: 2, code, known, entries: [{ miner, block: 1, index: 0, lists }] })
+  const one = await playRound(round('first', 5, []), 100); assert.deepEqual(one.joins.map((j) => j.list).sort(), [0, 1], 'both lists join, paid or not')
+  const [copied, fresh] = await Promise.all([playRound(round('second', 9, one.joins.map((j) => lists[j.list])), 100, 1), playRound(round('second', 9, []), 100, 1)])
+  assert.ok(fresh.paid.length > 0, 'the same lists would have been paid if they were new'); assert.deepEqual([copied.paid, copied.joins], [[], []])
+})
 test('an entry that kills the player is void, and everybody else is still scored', async () => {
   const entry = (miner: number, ...lists: unknown[]) => ({ miner, block: miner, index: 0, lists }), fine = [['wait', 1]]
   for (const size of [1, 3]) {

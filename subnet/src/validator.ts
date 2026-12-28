@@ -6,7 +6,7 @@ import { unpack } from './entry.ts'
 import { opensAt } from './epoch.ts'
 import { lock, realPulse, roundAt } from './lock.ts'
 import { whole, type Net } from './net.ts'
-import { earners, type Answer, type Job } from './referee.ts'
+import type { Answer, Job } from './referee.ts'
 import { toWeights } from './weights.ts'
 
 export interface Sent { uid: number; hotkey: string; block: number; index: number; lists: unknown[] }
@@ -64,6 +64,6 @@ export function publicRecord(round: number, g: Gathered, a: Answer, code: Played
     void: [...g.void, ...a.void.map((v) => ({ uid: v.miner, list: v.list, why: v.why }))], alarms: a.alarms.length, paid: a.paid, missed: a.missed, already: a.known, release: a.release, vote,
   }
 }
-/** Lists that earned something join the public collection. */
-export const learned = (g: Gathered, a: Answer): List[] => earners(a).map((p) => g.entries.find((e) => e.uid === p.miner)!.lists[p.list] as List)
+/** Every sound list the chain opened joins the public collection, so nobody can be paid for sending it again. */
+export const learned = (g: Gathered, a: Answer): List[] => a.joins.map((p) => g.entries.find((e) => e.uid === p.miner)!.lists[p.list] as List)
 export const grown = (g: Gathered, a: Answer, known: readonly List[]): List[] => { const all = [...known, ...learned(g, a)]; return a.keep ? a.keep.map((i) => all[i]!) : all }

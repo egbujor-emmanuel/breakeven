@@ -10,7 +10,7 @@ Bittensor published 13 releases in the first four weeks of December 2026. Each g
 
 Breakeven plays the same money actions on the old release and the new one, on a private copy running Bittensor's real released code. It names everyone who ends up with a different amount, gives the shortest list of actions that shows it, and says whether the books balance.
 
-The lists of actions come from miners on our subnet. They lock short lists on the chain. A public random number then opens every entry and hides single mistakes in copies of the real code. The first list to catch a mistake earns its share, and joins the collection that checks every new release.
+The lists of actions come from miners on our subnet. They lock short lists on the chain. A public random number then opens every entry and hides single mistakes in copies of the real code. The first list to catch a mistake earns its share, and every list joins the collection that checks each new release.
 
 ## Test network
 NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the four miners running today are ours. Round records: [evidence/testnet](evidence/testnet).
