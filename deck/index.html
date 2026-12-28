@@ -17,7 +17,7 @@ p { max-width: 50em } h2 + p { margin-top: 18px } .fill { flex: 1; display: grid
 .beam { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--ink) }
 table { width: 100%; border-collapse: collapse; background: var(--sheet) } th, td { text-align: left; padding: 11px 26px; font-weight: 400; vertical-align: top; line-height: 1.35 } thead th { font-weight: 600 }
 td + td, th + th, th + td { border-left: 1px solid var(--rule) } .n { text-align: right } .out { color: var(--red); font-weight: 600 }
-ol { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 24px } ol li { counter-increment: s; display: grid; grid-template-columns: 66px 300px 1fr } ol li::before { content: counter(s); font: 600 36px/1 Head } ol b { font: 600 31px/1.2 Head }
+ol { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 24px } ol li { counter-increment: s; display: grid; grid-template-columns: 46px 280px 1fr; column-gap: 20px } ol li::before { content: counter(s); font: 600 36px/1 Head } ol b { font: 600 31px/1.2 Head }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center }
 .paper { background: var(--sheet); padding: 40px 44px } .paper p + p { margin-top: 20px } .paper .big { font-size: 35px; line-height: 1.2 }
 .bar { display: grid; grid-template-columns: 560px 1fr; align-items: center; gap: 28px; margin: 15px 0 } .bar i { display: flex; justify-content: flex-end; align-items: center; height: 62px; background: var(--ink); color: var(--sheet); font: 600 32px Head; padding-right: 18px } .bar.us i { background: var(--brass); color: var(--ink) }

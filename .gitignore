@@ -13,3 +13,4 @@ runtimes/*.json
 engine/package-lock.json
 subnet/package-lock.json
 site/package-lock.json
+video/film/voice/
