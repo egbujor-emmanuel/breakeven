@@ -1,0 +1,9 @@
+Same list, same release (v600), same final state in Node and in Chrome 159. Measured 28 Dec 2026 on a busy 4-core laptop.
+Node:   state e607a4bd6abb853298cc43e032f263dbf54461eff8de4cd830823ace72718a57
+Chrome:
+loaded 4950
+world 7601
+compare 9917 {"outcome":"both","why":null,"accepted":[1,1],"changes":[{"who":"Dave","what":"coins","before":"997097504813477","after":"997097504769727"}],"answers":[],"books":[]}
+state e607a4bd6abb853298cc43e032f263dbf54461eff8de4cd830823ace72718a57
+DONE
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
