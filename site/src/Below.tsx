@@ -17,9 +17,9 @@ function Report() {
 const STEPS = [
   ['Miners lock their lists.', 'A list is a few plain money actions, never a program. It goes onto the Bittensor chain locked to a random number that does not exist yet, so nobody can read it or copy it.'],
   ['The number arrives and everything opens.', 'Every 90 minutes a public random number unlocks all entries at once. The chain opens them itself.'],
-  ['The same number hides the mistakes.', 'It picks which single instructions to break in copies of the real code. Nobody knew them while entries were open, and that includes us.'],
+  ['The same number hides the mistakes.', 'It picks up to 40 single instructions, each broken in its own copy of the real code. Nobody knew them while entries were open, and that includes us.'],
   ['Validators play every list.', 'A mistake is caught when the books stop adding up, somebody ends up with different money, or the chain stops.'],
-  ['The first list to catch it is paid.', 'Each mistake pays once. A list that is already in the public collection earns nothing, and a share nobody earned is burned.'],
+  ['The first list to catch it is paid.', 'The first 8 mistakes that somebody catches pay one eighth each. A list that is already in the public collection earns nothing, and a share nobody earned is burned.'],
 ] as const
 const TRICKS = [
   ['Copy another miner', 'Entries stay locked until the round closes, and each one names its author. A copied entry is thrown out.'],
