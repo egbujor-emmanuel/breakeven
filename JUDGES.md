@@ -7,4 +7,5 @@
 | 1:15 | Switch to "Releases 507 and 508" and play | A real fix by the Bittensor team, visible in the books |
 | 2:00 | Scroll to "For the people who sign releases" | The page a keyholder reads before signing |
 | 3:00 | `npm run compare -- runtimes/v600.wasm runtimes/v601.wasm` | The same answer on your machine |
+| 3:30 | `npm run replay -- evidence/testnet/rounds/19571.json`, and leave it running | A real round from our subnet, scored again on your machine. After about five minutes: the same mistakes, the same miners, the same vote |
 | 4:00 | Open [THREAT_MODEL.md](THREAT_MODEL.md) and run any named test | Each attack on the subnet, and the test that refuses it |

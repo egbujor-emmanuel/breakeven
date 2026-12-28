@@ -42,3 +42,10 @@ All five keys are ours. The first round with entries is 19567.
 - 4 miners, all opened by the chain. Their lists were made before the limit, so 27 of the 48 did not fit and were left out.
 - 8 mistakes hidden, 1 caught. Scored and voted 2 minutes and 49 seconds after the entries were read. Full record: `rounds/19570.json`.
 - From the next round on, up to 40 mistakes are hidden and the first 8 caught are paid.
+
+## Round 19571, the first with up to 40 mistakes
+
+- 4 miners, 32 lists, all opened by the chain. None void.
+- 40 mistakes tried: 10 were already caught by the public collection, 30 were new. 5 of the 30 were caught, four by miner 8 and one by miner 7. The first 8 caught are paid, so three shares go to the key that burns.
+- Scored and voted 3 minutes after the entries were read. The vote is locked and opens at block 8762105. Full record: `rounds/19571.json`.
+- We played the round again from that record alone. The same 5 mistakes were caught by the same miners, the same 25 were missed, and the vote came out the same. Anyone can do it: `npm run replay -- evidence/testnet/rounds/19571.json`, about five minutes.
