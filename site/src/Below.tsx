@@ -10,7 +10,7 @@ function Report() {
   const [title = '', head = '', ...rest] = (text ?? '').split('\n')
   return <div className="report">
     <label><span className="visually-hidden">Which release</span><select value={which} onChange={(e) => setWhich(e.target.value)}>{REPORTS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
-    <div className="paper" aria-live="polite">{text === null ? <p>Loading the report</p> : <><h3>{rest.length ? head : title}</h3><div className="words">{rest.join('\n').trim()}</div></>}</div>
+    <div className="paper" aria-live="polite">{text === null ? <p>Loading the report</p> : <><h3>{rest.length ? head : title}</h3><div className="words" tabIndex={0} role="region" aria-label="The full report">{rest.join('\n').trim()}</div></>}</div>
   </div>
 }
 const STEPS = [
@@ -40,7 +40,7 @@ export function Below() {
       <p className="lede">Between releases, miners compete to build the collection. Their lists are tested against mistakes hidden in copies of the real code.</p>
       <ol className="steps">{STEPS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
     </section>
-    <section aria-labelledby="tricks"><h2 id="tricks">What happens if somebody tries to</h2>
+    <section aria-labelledby="tricks"><h2 id="tricks">Ways to cheat, and what happens</h2>
       <dl className="tricks">{TRICKS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </section>
     <section aria-labelledby="real"><h2 id="real">If a list breaks the real code</h2>
