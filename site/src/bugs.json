@@ -1,0 +1,176 @@
+[
+ {
+  "list": [
+   [
+    "Dave",
+    "lending.openLong",
+    2,
+    12000000000,
+    30000000000,
+    "@Dave_hk"
+   ],
+   [
+    "wait",
+    8
+   ],
+   [
+    "Dave",
+    "lending.closeLong",
+    2
+   ],
+   [
+    "wait",
+    7
+   ]
+  ],
+  "bug": {
+   "id": 2087,
+   "fn": 4138,
+   "name": "pallet_lending::longs::_<impl pallet_lending::pallet::Pallet<T>>::return_collateral",
+   "at": 4805770,
+   "from": 82,
+   "to": 81,
+   "kind": "different became equal"
+  }
+ },
+ {
+  "list": [
+   [
+    "Dave",
+    "lending.openLong",
+    2,
+    12000000000,
+    30000000000,
+    "@Dave_hk"
+   ],
+   [
+    "wait",
+    8
+   ],
+   [
+    "Dave",
+    "lending.closeLong",
+    2
+   ],
+   [
+    "wait",
+    7
+   ]
+  ],
+  "bug": {
+   "id": 5974,
+   "fn": 7734,
+   "name": "pallet_subtensor::coinbase::tao::_<impl pallet_subtensor::pallet::Pallet<T>>::mint_tao",
+   "at": 8957214,
+   "from": 125,
+   "to": 124,
+   "kind": "subtract became add"
+  }
+ },
+ {
+  "list": [
+   [
+    "Charlie",
+    "subtensorModule.swapStakeLimit",
+    "@Charlie_hk",
+    2,
+    3,
+    20000000000,
+    1,
+    true
+   ],
+   [
+    "Charlie",
+    "subtensorModule.unstakeAll",
+    "@Charlie_hk"
+   ],
+   [
+    "wait",
+    7
+   ]
+  ],
+  "bug": {
+   "id": 2481,
+   "fn": 4184,
+   "name": "pallet_subtensor::staking::stake_utils::_<impl pallet_subtensor::pallet::Pallet<T>>::swap_tao_for_alpha_with_prepared",
+   "at": 4836220,
+   "from": 124,
+   "to": 125,
+   "kind": "add became subtract"
+  }
+ },
+ {
+  "list": [
+   [
+    "Charlie",
+    "subtensorModule.setChildren",
+    "@Charlie_hk",
+    2,
+    [
+     [
+      "9223372036854775807",
+      "@Dave_hk"
+     ]
+    ]
+   ],
+   [
+    "Dave",
+    "subtensorModule.setChildkeyTake",
+    "@Dave_hk",
+    2,
+    5000
+   ],
+   [
+    "wait",
+    16
+   ]
+  ],
+  "bug": {
+   "id": 7995,
+   "fn": 7822,
+   "name": "pallet_subtensor::coinbase::run_coinbase::_<impl pallet_subtensor::pallet::Pallet<T>>::emit_to_subnets",
+   "at": 9342564,
+   "from": 124,
+   "to": 125,
+   "kind": "add became subtract"
+  }
+ },
+ {
+  "list": [
+   [
+    "Eve",
+    "subtensorModule.addCollateral",
+    2,
+    "@Eve_hk",
+    3000000000,
+    1
+   ],
+   [
+    "Eve",
+    "subtensorModule.setMinCollateral",
+    2,
+    "@Eve_hk",
+    1000000000
+   ],
+   [
+    "Alice",
+    "subtensorModule.setColdkeyAutoStakeHotkey",
+    2,
+    "@Eve_hk"
+   ],
+   [
+    "wait",
+    14
+   ]
+  ],
+  "bug": {
+   "id": 9356,
+   "fn": 7859,
+   "name": "pallet_subtensor::coinbase::run_coinbase::_<impl pallet_subtensor::pallet::Pallet<T>>::distribute_dividends_and_incentives",
+   "at": 9519852,
+   "from": 84,
+   "to": 88,
+   "kind": "less-than became at-most"
+  }
+ }
+]

@@ -1,7 +1,7 @@
 v600 -> v601
 Books balance. Some people end up with a different amount.
 
-Played 18 lists of money actions on both releases, from the same starting point, in 28 seconds.
+Played 18 lists of money actions on both releases, from the same starting point, in 37 seconds.
 The new release accepted 45 of the 47 actions; a refused action is part of the test too.
 
 Do the books balance on the new release?
@@ -11,7 +11,7 @@ Whose money changes?
   Dave ends with 0.00004375 less: TAO in the wallet, 997,097.504813477 -> 997,097.504769727. Shortest way to see it:
     1. Dave locks 9 on subnet 2 with Dave
   Ferdie ends with 0.00007875 less: TAO in the wallet, 999,599.998215127 -> 999,599.998136377. Shortest way to see it:
-    1. Ferdie borrows 200 of subnet 2's coins to sell, putting down 0.3 of root stake
+    1. Ferdie borrows 0.3 of subnet 2's coins to sell, putting down 200 of root stake
 
 New actions: subtensorModule.subnetOwnerRemark, adminUtils.sudoSetWeightFee, adminUtils.sudoSetLengthFee, adminUtils.sudoSetMinimumFeeMultiplier, adminUtils.sudoSetDefaultSwapFeeRate, adminUtils.sudoSetColdkeySwapCost, adminUtils.sudoSetHotkeySwapCost, swap.setDefaultFeeRate, swap.clearFeeRate, lending.closeBuyLongV2, lending.setMaxPositionsPerHolder
 1 more list uses an action the old release does not have. Played on the new release only, books checked.

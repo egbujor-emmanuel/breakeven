@@ -26,10 +26,14 @@ const SAY: Record<string, (a: Arg[]) => string> = {
   'subtensorModule.startCall': ([n]) => `switches on ${sub(n)}`,
   'subtensorModule.burnedRegister': ([n]) => `joins ${sub(n)}`,
   'subtensorModule.claimRoot': ([n]) => `claims rewards from subnets ${[n].flat().join(', ')}`,
-  'lending.openShort': ([n, c, x]) => `borrows ${amt(x)} of ${sub(n)}'s coins to sell, putting down ${amt(c)} TAO`,
-  'lending.openShortWithRootStake': ([n, c, x]) => `borrows ${amt(x)} of ${sub(n)}'s coins to sell, putting down ${amt(c)} of root stake`,
-  'lending.closeShort': ([n]) => `closes the loan on ${sub(n)}`,
-  'lending.closeLong': ([n]) => `closes the long on ${sub(n)}`,
+  // The chain's order is coins borrowed first, then what is put down.
+  'lending.openShort': ([n, x, c]) => `borrows ${amt(x)} of ${sub(n)}'s coins to sell, putting down ${amt(c)} TAO`,
+  'lending.openShortWithRootStake': ([n, x, c]) => `borrows ${amt(x)} of ${sub(n)}'s coins to sell, putting down ${amt(c)} of root stake`,
+  'lending.openLong': ([n, x, c]) => `borrows ${amt(x)} TAO on ${sub(n)}, putting down ${amt(c)} of its coins`,
+  'lending.openBuyLong': ([n, x, c]) => `borrows ${amt(x)} TAO to buy ${sub(n)}'s coins, putting down ${amt(c)} of them`,
+  'lending.closeBuyLongV2': ([n]) => `sells up and pays back the loan on ${sub(n)}`,
+  'lending.closeShort': ([n]) => `pays back the coins borrowed on ${sub(n)}`,
+  'lending.closeLong': ([n]) => `pays back the TAO borrowed on ${sub(n)}`,
   'balances.transferKeepAlive': ([to, x]) => `sends ${who(to)} ${amt(x)} TAO`,
 }
 export function sayStep(s: Step, spec?: Spec): string {

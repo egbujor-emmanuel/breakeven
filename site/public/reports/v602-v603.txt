@@ -1,0 +1,16 @@
+v602 -> v603
+Books balance. On every list we played, everybody ends up with the same money.
+
+Played 20 lists of money actions on both releases, from the same starting point, in 31 seconds.
+The new release accepted 47 of the 50 actions; a refused action is part of the test too.
+
+Do the books balance on the new release?
+  Yes, on every list.
+
+Whose money changes?
+  Nobody's.
+
+New actions: adminUtils.sudoSetFlowPriceLiquidityK
+
+v602  version 602  sha256 ea5f57f2ae980b0c084d021786095800ffd2feb0a68ab8857727446182186795
+v603  version 603  sha256 a0aed54453c68a9b53c06f4220babf2a3e1dface287c1a9af1b85cd78e4ef053
