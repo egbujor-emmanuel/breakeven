@@ -1,0 +1,14 @@
+{
+  "s1": ["Dave borrows twelve tao, and puts down thirty coins.", "He pays it back.", "And his thirty coins never return."],
+  "s2": ["This is Bittensor's real code, with one mistake we hid in it.", "One wrong comparison, and nobody notices until somebody tries exactly that."],
+  "s3": ["Bittensor has shipped thirteen releases this month.", "Each one goes live once two of three keyholders sign, and the middle wait is twenty-two minutes.", "Nobody can check by hand whose money the new code changes."],
+  "s4": ["Breakeven checks for them.", "It plays the same money actions on the old release and the new one, and answers on one page.", "Whose money changes, and do the books still balance?"],
+  "s5": ["If you sign releases, run one command.", "Here is a real upgrade from December.", "The old books were slightly out. The new ones are exact.", "You can sign."],
+  "s6": ["If you just want to try it, open the site.", "Change the person, change the amount, and press play.", "No wallet."],
+  "s7": ["Where do the lists come from? From miners, on our subnet.", "A miner writes a few plain money actions, and locks them on the chain, until a public random number arrives."],
+  "s8": ["When the number arrives, the chain opens every entry,", "and the same number hides mistakes in copies of the real code.", "The first list to catch a mistake gets paid."],
+  "s9": ["Copy somebody's entry, and it is thrown out.", "Send a hundred identities, and a mistake still pays once.", "Break into the player, and there is no key to steal."],
+  "s10": ["It is live on Bittensor's test network, subnet eight zero nine.", "In the first round, forty-eight lists faced eight hidden mistakes.", "Three were caught, by three different miners."],
+  "s11": ["Does knowledge pay?", "With the same budget, a general tool caught forty-eight hidden mistakes.", "Four specialists caught seventy."],
+  "s12": ["Breakeven.", "Before the code changes, check that the money still adds up."]
+}

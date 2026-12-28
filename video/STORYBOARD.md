@@ -1,6 +1,6 @@
 # Breakeven film: storyboard, draft 1
 
-Status: NOT APPROVED. Nothing is filmed or rendered until the user approves this page.
+Status: script approved by the user on 28 December 2026. The finished cut needs a second approval before anything is published.
 
 About 2 minutes 20 seconds. Voice: bf_emma. No music, no captions. Sounds: clicks, key ticks, and one thud when the page tips. All footage is our own site, terminal and the live test network. The cursor points at whatever the voice names.
 

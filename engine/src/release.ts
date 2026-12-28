@@ -49,8 +49,8 @@ function stakeOf(ask: ReturnType<Chain['asking']>, hotkey: Uint8Array, coldkey: 
 }
 /** An upgrade the way the real network takes it: same state, new code, then one empty block where the release does its one-off work. */
 type Run = { c: Chain; told: Told[] } | { bad: string } | { halt: string }
-function runOn(world: Chain, spec: Spec, list: List): Run {
-  const c = world.fork(spec)
+function runOn(world: Chain, spec: Spec, list: List, most = Infinity): Run {
+  const c = world.fork(spec); c.work.max = most
   try { c.block(); return { c, told: play(c, checkList(spec, list)) } } catch (e) {
     if (e instanceof BadList) return { bad: e.message }
     if (e instanceof ChainPanic) return { halt: e.message.slice(0, 200) }
@@ -60,8 +60,9 @@ function runOn(world: Chain, spec: Spec, list: List): Run {
 
 const took = (told: Told[]): [number, number] => [told.filter((t) => t.answer === 'ok').length, told.length]
 
-export function compare(world: Chain, oldSpec: Spec, newSpec: Spec, list: List): Compared {
-  const a = runOn(world, oldSpec, list), b = runOn(world, newSpec, list), only = (outcome: Outcome, why: string, books: Book[] = [], told: Told[] = []): Compared => ({ outcome, why, changes: [], answers: [], books, accepted: took(told) })
+/** `patience`: how many times the old release's work the new one may use before it counts as a chain that never finishes. */
+export function compare(world: Chain, oldSpec: Spec, newSpec: Spec, list: List, patience = Infinity): Compared {
+  const a = runOn(world, oldSpec, list), b = runOn(world, newSpec, list, 'c' in a ? a.c.work.used * patience : Infinity), only = (outcome: Outcome, why: string, books: Book[] = [], told: Told[] = []): Compared => ({ outcome, why, changes: [], answers: [], books, accepted: took(told) })
   if ('halt' in b) return only('halts new', b.halt)
   if ('bad' in b) return only('bad' in a ? 'neither' : 'removed action', b.bad)
   const gb = gaps(b.c, BOOKS), name = (g: { rule: string; net?: number }) => g.rule + (g.net ?? '')

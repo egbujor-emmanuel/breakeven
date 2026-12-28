@@ -2,6 +2,7 @@
 import { Runtime } from '../../engine/src/runtime.ts'
 import { Spec, type Chain } from '../../engine/src/chain.ts'
 import { compare } from '../../engine/src/release.ts'
+import { PATIENCE } from '../../engine/src/judge.ts'
 import { BadList } from '../../engine/src/list.ts'
 import { plant } from '../../engine/src/wasm.ts'
 import { unpack } from './snapshot.ts'
@@ -35,7 +36,7 @@ async function sides(id: PairId, bug: Bug | null): Promise<{ w: Chain; a: Spec; 
 async function handle(m: Ask): Promise<void> {
   if (m.kind === 'ready') { await sides(m.pair, null); return tell({ kind: 'ready', pair: m.pair }) }
   const { w, a, b } = await sides(m.pair, m.pair === 'hidden' ? m.bug : null); stage('Playing your list on both')
-  const t = performance.now(), r = compare(w, a, b, m.list)
+  const t = performance.now(), r = compare(w, a, b, m.list, m.pair === 'hidden' ? PATIENCE : Infinity)
   tell({ kind: 'result', id: m.id, result: {
     ...r, ms: performance.now() - t, changes: r.changes.map((c) => ({ ...c, before: String(c.before), after: String(c.after) })),
     books: r.books.map((x) => ({ book: x.book, before: x.before === null ? null : String(x.before), after: String(x.after) })),
