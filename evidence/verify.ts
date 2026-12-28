@@ -41,10 +41,12 @@ for (const c of JSON.parse(read('evidence/claims.json')) as {
   file: string
   check?: string
   contains?: string[]
+  missing?: string[]
 }[]) {
   try {
     const t = read(c.file)
     for (const s of c.contains ?? []) assert.ok(t.includes(s), `"${s}" is not in the file`)
+    for (const s of c.missing ?? []) assert.ok(!t.includes(s), `"${s}" is in the file`)
     if (c.check) CHECKS[c.check]!(t)
     console.log('ok   ', c.claim)
   } catch (e: any) {

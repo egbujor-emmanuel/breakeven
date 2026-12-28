@@ -58,7 +58,7 @@ A list that breaks the real code and is sent open anyway earns nothing, and the 
 
 Two copies of the same practice network, not a copy of everybody's real accounts. One keeps the old release, one takes the upgrade the way the real network does, one-off work included. The same list plays on both. The report names everyone whose money differs, every action that now gets a different answer, and any book that moved.
 
-Checked against history: between v507 and v508 it finds the team's own 16 December fix (books 148 and 150 units out become exactly 0). Between v602 and v603 it reports nothing. Between v600 and v601 the miners' lists find that release's main money change, which our own lists missed: a loan that was allowed is now refused, and some fees went up. The team had announced both.
+Checked against history: between v507 and v508 it finds the team's own 16 December fix (books 148 and 150 units out become exactly 0). Between v602 and v603 it reports nothing. Between v600 and v601 the miners' lists find that release's main money change, which our own lists missed: a loan that was allowed is now refused, as the team had announced. Two fees also differ slightly.
 
 The lists come from strangers and this may be a keyholder's own computer, so they only ever run inside the same locked-down players the validator uses.
 

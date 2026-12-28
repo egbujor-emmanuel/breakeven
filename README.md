@@ -29,7 +29,7 @@ npm test
 | Upgrade | Result |
 |---|---|
 | 507 to 508 | The books were out on 507 and exact on 508: the report shows the team's own fix of 16 December working |
-| 600 to 601 | Books balance. Two actions cost slightly more: 0.00004375 and 0.00007875 TAO |
+| 600 to 601 | Books balance. Dave locks 9 coins, then borrows against 30 more: 600 allowed it, 601 refuses it, as the team had announced. The lists we started with missed this. A list from one of our miners on the test network found it. Two fees also differ, by 0.000275 and 0.00016625 TAO |
 | 601 to 602 | Books balance, nobody's money changes |
 | 602 to 603 | Books balance, nobody's money changes |
 

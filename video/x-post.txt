@@ -32,13 +32,18 @@ They lock short lists on the chain. A public random number opens them all and hi
 Nobody knows the answers early. Not even us.
 
 5/
+Release 601, for example. The old code let Dave lock 9 coins and still borrow against 30. The new code refuses the loan.
+
+The team had announced it. Our own lists missed it. A list from one of our test miners found it.
+
+6/
 Break it yourself. Pick a person, change an amount, press Play.
 
 Bittensor's real code runs in your browser tab. No wallet, about ten seconds.
 
 SITE
 
-6/
+7/
 Live on Bittensor's test network, subnet 809.
 
 Film: VIDEO

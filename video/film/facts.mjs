@@ -1,11 +1,12 @@
 // node facts.mjs [round]: gathers what the stage shows, from saved real output only. Nothing here is typed by hand.
-import { readFileSync as read, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync as read, writeFileSync, readdirSync } from 'node:fs';
 import { sayStep } from '../../engine/src/words.ts';
 const ROOT = '../..', LIVE = '../../../breakeven', txt = f => read(`${f.startsWith('data/') ? LIVE : ROOT}/${f}`, 'utf8'), round = Number(process.argv[2]);
 const waits = [...txt('evidence/releases/signing-window.txt').matchAll(/^(v\d+) .* blocks (\d+) hours/gm)].filter(m => m[1] !== 'v500').map(m => ({ tag: m[1], minutes: Math.round((m[2] * 12) / 60) })).sort((a, b) => a.minutes - b.minutes);
 const rec = JSON.parse(txt(`data/809/records/${round}.json`)), locked = JSON.parse(read('data/locked.json', 'utf8'));
-const log = ['data/logs/miner.log', 'data/logs/miner.now.log'].filter(f => existsSync(`${LIVE}/${f}`)).flatMap(f => txt(f).split('\n'));
-const me = rec.entries.find(e => e.uid === locked.out[0].uid), short = me.hotkey.slice(0, 6), end = log.findIndex(l => l.includes(`${short} round ${round}: ok`));
+const log = readdirSync(`${LIVE}/data/logs`).filter(f => /^miner.*\.log$/.test(f)).sort().flatMap(f => txt(`data/logs/${f}`).split('\n'));
+const me = rec.entries.find(e => e.uid === locked.out[0].uid), short = me.hotkey.slice(0, 6), end = log.findIndex((l, i) => i && l.includes(`${short} round ${round}: ok`) && log[i - 1].includes(`${short} tried`));
+if (end < 0) throw new Error(`no saved lines of ${short} for round ${round}`);
 const contest = txt('evidence/contest-2/result.txt'), won = n => Number(new RegExp(`^${n}\\s+caught (\\d+)`, 'm').exec(contest)[1]);
 const plain = l => l.map(s => sayStep(s)), shown = new Set(), rows = l => l.reduce((n, s) => n + Math.ceil(s.length / 25), 0),
   // What of a list fits a miner's card, in plain words: all of it, or a few steps in a row and how many more there are.

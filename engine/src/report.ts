@@ -1,6 +1,6 @@
 /** The one page a keyholder reads before signing: whose money does this release change, and do the books still balance? */
 import type { Chain, Spec } from './chain.ts'
-import type { List } from './list.ts'
+import { LIMITS, type List } from './list.ts'
 import { compare, type Book, type Change, type Compared } from './release.ts'
 import { coins, exact, sayStep } from './words.ts'
 
@@ -39,7 +39,14 @@ const ABOVE_DRIFT = 10n,
   FINDINGS = 3,
   ANSWERS = 5
 
-/** Drop steps, big pieces first, then shorten waits, for as long as the same thing still shows. */
+/** Two waits in a row read better as one. */
+const joined = (l: List): List =>
+  l.reduce<List>((out, s) => {
+    const last = out.at(-1),
+      blocks = last?.[0] === 'wait' && s[0] === 'wait' ? (last[1] as number) + (s[1] as number) : 0
+    return blocks && blocks <= LIMITS.wait ? [...out.slice(0, -1), ['wait', blocks]] : [...out, s]
+  }, [])
+/** Drop steps, big pieces first, then join and shorten waits, for as long as the same thing still shows. */
 export function shortest(list: List, shows: (l: List) => boolean): List {
   let best = list
   for (let size = Math.ceil(best.length / 2); ; size = Math.ceil(size / 2)) {
@@ -49,6 +56,8 @@ export function shortest(list: List, shows: (l: List) => boolean): List {
     }
     if (size === 1) break
   }
+  const less = joined(best)
+  if (less.length < best.length && shows(less)) best = less
   for (let i = 0; i < best.length; i++)
     if (best[i]![0] === 'wait' && best[i]![1] !== 1) {
       const less = best.map((s, j) => (j === i ? (['wait', 1] as const) : s))

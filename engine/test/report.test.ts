@@ -39,6 +39,24 @@ test('the shortest list keeps only the steps that matter', () => {
     ],
   )
 })
+test('two waits left side by side become one', () => {
+  const l: List = [
+    ['Eve', 'a.x'],
+    ['wait', 1],
+    ['Dave', 'a.y'],
+    ['wait', 8],
+    ['Eve', 'a.z'],
+  ]
+  const waited = (x: List) => x.reduce((n, s) => n + (s[0] === 'wait' ? s[1] : 0), 0)
+  assert.deepEqual(
+    shortest(l, (x) => x[0]?.[1] === 'a.x' && x.at(-1)?.[1] === 'a.z' && waited(x) >= 9),
+    [
+      ['Eve', 'a.x'],
+      ['wait', 9],
+      ['Eve', 'a.z'],
+    ],
+  )
+})
 test('a long list is cut in big pieces, so finding the two steps that matter takes few tries', () => {
   const l: List = Array.from({ length: 24 }, (_, i): List[number] => ['Eve', `a.n${i}`])
   let tries = 0

@@ -16,6 +16,8 @@ const who = (a: Arg | undefined): string =>
   String(a)
     .replace(/^@/, '')
     .replace(/_h[a-z0-9]$/, '')
+/** A key by its full name, where two keys of one person would otherwise read the same. */
+const key = (a: Arg | undefined): string => String(a).replace(/^@/, '')
 const amt = (a: Arg | undefined): string => (a === null ? 'everything' : coins(BigInt(String(a)))),
   sub = (a: Arg | undefined): string => (Number(a) === 0 ? 'the root network' : `subnet ${a}`)
 /** Written for the actions people use most; the rest fall back to the chain's own names. */
@@ -44,6 +46,22 @@ const SAY: Record<string, (a: Arg[]) => string> = {
   'subtensorModule.startCall': ([n]) => `switches on ${sub(n)}`,
   'subtensorModule.burnedRegister': ([n]) => `joins ${sub(n)}`,
   'subtensorModule.claimRoot': ([n]) => `claims rewards from subnets ${[n].flat().join(', ')}`,
+  'subtensorModule.addStakeBurn': ([h, n, x]) =>
+    `buys ${sub(n)}'s coins with ${amt(x)} TAO and burns them, with ${who(h)}`,
+  'subtensorModule.addStakeAndLock': ([h, n, x]) => `stakes ${amt(x)} TAO on ${sub(n)} with ${who(h)} and locks it`,
+  'subtensorModule.burnAlpha': ([h, x, n]) => `burns ${amt(x)} of ${sub(n)}'s coins staked with ${who(h)}`,
+  'subtensorModule.recycleAlpha': ([h, x, n]) => `recycles ${amt(x)} of ${sub(n)}'s coins staked with ${who(h)}`,
+  'subtensorModule.swapHotkey': ([a, b, n]) =>
+    `swaps the key ${key(a)} for ${key(b)} on ${n === null || n === undefined ? 'every subnet' : sub(n)}`,
+  'subtensorModule.swapHotkeyV2': ([a, b, n, keep]) =>
+    `swaps the key ${key(a)} for ${key(b)} on ${n === null ? 'every subnet' : sub(n)}${keep ? ', leaving the stake where it is' : ''}`,
+  'subtensorModule.setColdkeyAutoStakeHotkey': ([n, h]) =>
+    `sends future rewards from ${sub(n)} to stake with ${who(h)}`,
+  'subtensorModule.stakeIntoBasket': ([h, x]) => `puts ${amt(x)} TAO into ${who(h)}'s basket`,
+  'subtensorModule.transferStakeAndHotkey': ([to, g, h, a, b, x]) =>
+    `gives ${who(to)} ${amt(x)} of stake, from ${who(g)} on ${sub(a)} to ${who(h)} on ${sub(b)}`,
+  'subtensorModule.addCollateral': ([n, h, x]) => `locks ${amt(x)} more collateral on ${sub(n)} for ${who(h)}`,
+  'crowdloan.contribute': ([n, x]) => `puts ${amt(x)} TAO into crowdloan ${n}`,
   // The chain's order is coins borrowed first, then what is put down.
   'lending.openShort': ([n, x, c]) => `borrows ${amt(x)} of ${sub(n)}'s coins to sell, putting down ${amt(c)} TAO`,
   'lending.openShortWithRootStake': ([n, x, c]) =>
