@@ -1,0 +1,7 @@
+node_modules/
+runtimes/*.wasm
+.env*
+*.log
+dist/
+__pycache__/
+.venv/

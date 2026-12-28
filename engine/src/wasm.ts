@@ -1,0 +1,122 @@
+/** Finds places in compiled chain code where one small slip would change a sum or a comparison. */
+import type { Bytes } from './host.ts'
+
+export interface Site { id: number; fn: number; name: string; at: number; from: number; to: number; kind: string }
+
+/** One-byte swaps, so a hidden bug never moves any other code. */
+const SWAPS: Record<number, [to: number, kind: string]> = {
+  0x7c: [0x7d, 'add became subtract'], 0x7d: [0x7c, 'subtract became add'], 0x7e: [0x7c, 'multiply became add'],
+  0x54: [0x58, 'less-than became at-most'], 0x58: [0x54, 'at-most became less-than'],
+  0x56: [0x5a, 'more-than became at-least'], 0x5a: [0x56, 'at-least became more-than'],
+  0x51: [0x52, 'equal became different'], 0x52: [0x51, 'different became equal'],
+}
+
+export class Cursor {
+  b: Bytes; at: number
+  constructor(b: Bytes, at = 0) { this.b = b; this.at = at }
+  byte(): number { return this.b[this.at++]! }
+  leb(): number { let r = 0, s = 0, x; do { x = this.b[this.at++]!; r += (x & 127) * 2 ** s; s += 7 } while (x & 128); return r }
+  skipLeb(): void { while (this.b[this.at++]! & 128); }
+  skip(n: number): void { this.at += n }
+  text(): string { const n = this.leb(), s = new TextDecoder().decode(this.b.subarray(this.at, this.at + n)); this.at += n; return s }
+}
+export const lebOf = (n: number): number[] => { const o: number[] = []; do { const x = n & 127; n = Math.floor(n / 128); o.push(n ? x | 128 : x) } while (n); return o }
+
+export interface Section { id: number; start: number; body: number; end: number }
+export function sections(b: Bytes): Section[] {
+  const c = new Cursor(b, 8), out: Section[] = []
+  while (c.at < b.length) { const start = c.at, id = c.byte(), size = c.leb(); out.push({ id, start, body: c.at, end: c.at + size }); c.at += size }
+  return out
+}
+
+/** Step over one instruction; returns its opcode. */
+export function step(c: Cursor): number {
+  const op = c.byte()
+  if (op === 0x02 || op === 0x03 || op === 0x04 || op === 0x41 || op === 0x42) c.skipLeb()
+  else if (op === 0x0c || op === 0x0d || op === 0x10 || (op >= 0x20 && op <= 0x26) || op === 0xd0 || op === 0xd2) c.skipLeb()
+  else if (op === 0x0e) { for (let n = c.leb() + 1; n > 0; n--) c.skipLeb() }
+  else if (op === 0x11) { c.skipLeb(); c.skipLeb() }
+  else if (op >= 0x28 && op <= 0x3e) { c.skipLeb(); c.skipLeb() }
+  else if (op === 0x3f || op === 0x40) c.skip(1)
+  else if (op === 0x43) c.skip(4)
+  else if (op === 0x44) c.skip(8)
+  else if (op === 0x1c) { for (let n = c.leb(); n > 0; n--) c.skip(1) }
+  else if (op === 0xfc) { const sub = c.leb(); if (sub === 8 || sub === 10 || sub === 12 || sub === 14) { c.skipLeb(); c.skipLeb() } else if (sub > 7) c.skipLeb() }
+  else if (op >= 0xfd) throw new Error('unexpected instruction ' + op.toString(16))
+  return op
+}
+
+function functionNames(b: Bytes): Map<number, string> {
+  const out = new Map<number, string>()
+  for (const s of sections(b)) {
+    if (s.id !== 0) continue
+    const c = new Cursor(b, s.body)
+    if (c.text() !== 'name') continue
+    while (c.at < s.end) {
+      const kind = c.byte(), size = c.leb(), end = c.at + size
+      if (kind === 1) for (let n = c.leb(); n > 0; n--) { const i = c.leb(); out.set(i, c.text()) }
+      c.at = end
+    }
+  }
+  return out
+}
+function importedFunctions(b: Bytes): number {
+  const s = sections(b).find((x) => x.id === 2)!, c = new Cursor(b, s.body)
+  let fns = 0
+  for (let n = c.leb(); n > 0; n--) {
+    c.text(); c.text(); const kind = c.byte()
+    if (kind === 0) { c.leb(); fns++ } else if (kind === 1) { c.skip(1); if (c.leb() & 1) { c.leb(); c.leb() } else c.leb() } else if (kind === 2) { if (c.leb() & 1) { c.leb(); c.leb() } else c.leb() } else c.skip(2)
+  }
+  return fns
+}
+/** _ZN15pallet_subtensor7staking...17h<hash>E -> pallet_subtensor::staking::... */
+export function readable(mangled: string): string {
+  const m = /^_ZN(.*)E/.exec(mangled); if (!m) return mangled
+  let s = m[1]!; const parts: string[] = []
+  for (let n; (n = /^(\d+)/.exec(s)); ) { const len = Number(n[1]); parts.push(s.slice(n[1]!.length, n[1]!.length + len)); s = s.slice(n[1]!.length + len) }
+  if (/^h[0-9a-f]{16}$/.test(parts.at(-1) ?? '')) parts.pop()
+  return parts.join('::').replace(/\$LT\$/g, '<').replace(/\$GT\$/g, '>').replace(/\$u20\$/g, ' ').replace(/\$u7b\$/g, '{').replace(/\$u7d\$/g, '}').replace(/\$C\$/g, ',').replace(/\$RF\$/g, '&').replace(/\.\./g, '::')
+}
+
+interface Body { fn: number; sizeAt: number; start: number; end: number }
+function bodies(b: Bytes): { list: Body[]; section: Section } {
+  const section = sections(b).find((x) => x.id === 10)!, c = new Cursor(b, section.body), base = importedFunctions(b), list: Body[] = []
+  const n = c.leb()
+  for (let i = 0; i < n; i++) { const sizeAt = c.at, size = c.leb(); list.push({ fn: base + i, sizeAt, start: c.at, end: c.at + size }); c.at += size }
+  return { list, section }
+}
+
+/** Every place in the chosen functions where a one-byte slip is possible. */
+export function findSites(b: Bytes, wanted: (name: string) => boolean): Site[] {
+  const names = functionNames(b), out: Site[] = []
+  for (const f of bodies(b).list) {
+    const name = readable(names.get(f.fn) ?? ''); if (!wanted(name)) continue
+    const c = new Cursor(b, f.start)
+    for (let n = c.leb(); n > 0; n--) { c.leb(); c.skip(1) }
+    while (c.at < f.end) { const at = c.at, op = step(c), swap = SWAPS[op]; if (swap) out.push({ id: out.length, fn: f.fn, name, at, from: op, to: swap[0], kind: swap[1] }) }
+  }
+  return out
+}
+export function plant(b: Bytes, s: Site): Bytes {
+  if (b[s.at] !== s.from) throw new Error('this place belongs to a different version')
+  const out = new Uint8Array(b); out[s.at] = s.to; return out // a true copy: Buffer.slice would edit the original
+}
+
+/** A copy that marks every place it passes, in memory the chain never uses (just above its heap start). */
+export function withFootprints(b: Bytes, sites: readonly Site[], heapBase: number): Bytes {
+  const { list, section } = bodies(b), byFn = Map.groupBy(sites, (s) => s.fn), chunks: Bytes[] = []
+  let total = 0; const push = (x: Bytes) => { chunks.push(x); total += x.length }
+  push(Uint8Array.from(lebOf(list.length)))
+  for (const f of list) {
+    const mine = byFn.get(f.fn)
+    if (!mine) { push(b.subarray(f.sizeAt, f.end)); continue }
+    const parts: Bytes[] = []; let from = f.start, size = 0; const add = (x: Bytes) => { parts.push(x); size += x.length }
+    for (const s of mine) { add(b.subarray(from, s.at)); add(Uint8Array.from([0x41, ...sleb(heapBase + s.id), 0x41, 1, 0x3a, 0, 0])); from = s.at }
+    add(b.subarray(from, f.end)); push(Uint8Array.from(lebOf(size))); parts.forEach(push)
+  }
+  const head = Uint8Array.from([10, ...lebOf(total)]), out = new Uint8Array(section.start + head.length + total + b.length - section.end)
+  out.set(b.subarray(0, section.start)); let at = section.start; out.set(head, at); at += head.length
+  for (const x of chunks) { out.set(x, at); at += x.length }
+  out.set(b.subarray(section.end), at); return out
+}
+const sleb = (n: number): number[] => { const o: number[] = []; for (;;) { const x = n & 127; n >>= 7; if ((n === 0 && !(x & 64)) || (n === -1 && x & 64)) { o.push(x); return o } o.push(x | 128) } }
