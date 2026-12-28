@@ -1,4 +1,4 @@
-:root { --pad: #dce8dd; --sheet: #f4f8f3; --ink: #14342b; --rule: #9dbba6; --red: #b0182b; --brass: #d9a520; --head: 'Familjen Grotesk Variable', sans-serif; color-scheme: light }
+:root { --pad: #dce8dd; --sheet: #f4f8f3; --ink: #14342b; --rule: #9dbba6; --red: #b0182b; --brass: #d9a520; --paper: #fff; --edge: #6f9079; --brass-lit: #e6b431; --mark: #c3dac8; --head: 'Familjen Grotesk Variable', sans-serif; color-scheme: light }
 * { box-sizing: border-box; margin: 0 }
 body { background: var(--pad); color: var(--ink); font: 400 17px/1.5 'Atkinson Hyperlegible Next Variable', sans-serif; font-variant-numeric: tabular-nums; overflow-x: clip }
 main { max-width: 1160px; margin-inline: auto; padding: 20px 24px 96px }
@@ -19,7 +19,8 @@ h1 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.01
 .editor ol { list-style: none; padding: 0; display: grid; gap: 10px }
 .editor li { display: grid; grid-template-columns: 1fr 32px; gap: 8px; align-items: start }
 .sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; min-height: 32px }
-select, input { font: inherit; color: inherit; background: #fff; border: 1px solid #6f9079; border-radius: 4px; height: 32px; padding: 0 6px; max-width: 100% }
+select, input { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--edge); border-radius: 4px; height: 32px; padding: 0 6px; max-width: 100% }
+select { appearance: none; background: var(--paper) url('/chevron.svg') no-repeat right 9px center / 12px; padding-right: 28px; cursor: pointer; text-overflow: ellipsis } select:disabled { cursor: progress }
 .amount { text-align: right; min-width: 3.4ch }
 input[type=number] { width: 5.5ch }
 input[aria-invalid=true] { border: 2px solid var(--red) }
@@ -44,19 +45,28 @@ td.out, tbody th.out { color: var(--red); font-weight: 600 }
 
 .controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-top: 18px }
 .controls label span { display: block; font-size: 15px }
-.controls select { height: 46px; padding: 0 10px }
+.controls select { height: 46px; padding: 0 34px 0 12px; background-position: right 13px center }
 button { font: inherit; color: inherit }
 .play { height: 46px; padding: 0 26px; border: 0; border-radius: 4px; background: var(--brass); font-weight: 600; cursor: pointer; min-width: 148px }
-.play:hover:not(:disabled) { background: #e6b431 } .play:active:not(:disabled) { transform: translateY(1px) } .play:disabled { cursor: progress; opacity: .75 }
+.play:hover:not(:disabled) { background: var(--brass-lit) } .play:active:not(:disabled) { transform: translateY(1px) } .play:disabled { cursor: progress; opacity: .75 }
 .plain { height: 46px; background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 0 4px }
-.answer { margin-top: 4px; min-height: 104px }
+.answer { margin-top: 4px; min-height: 146px }
 .result { font-size: clamp(24px, 3vw, 34px); line-height: 1.15; letter-spacing: -.01em } .result.off, .result.stopped { color: var(--red) }
 .next { max-width: 70ch; margin-top: 6px }
 
 main > section + section { margin-top: 88px }
 h2 { font: 600 clamp(24px, 2.6vw, 30px)/1.15 var(--head); letter-spacing: -.01em; text-wrap: balance } h3 { font: 600 19px/1.3 var(--head) }
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 48px; align-items: start } .split p { margin-top: 14px; max-width: 60ch }
-.report select { height: 40px; padding: 0 10px } .paper { background: var(--sheet); margin-top: 12px; padding: 24px 26px } .words { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 14px; font-size: 16px; max-height: 460px; overflow: auto }
+/* The bar, the two columns and the folded rows follow a code comparison viewer: see DESIGN_SYSTEM.md */
+.report { background: var(--sheet) } .bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 12px 14px 12px 26px; border-bottom: 1px solid var(--rule) }
+.bar select { height: 40px; padding-left: 10px } .views { border: 1px solid var(--edge); border-radius: 4px; padding: 2px; display: flex; margin-left: auto; background: var(--paper) }
+.views input { position: absolute; opacity: 0 } .views label { position: relative; cursor: pointer } .views span { display: block; padding: 0 12px; line-height: 34px; border-radius: 2px; font-size: 16px }
+.views input:checked + span { background: var(--ink); color: var(--sheet) } .views input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px }
+.answer .copy { padding: 0 } .copy { height: 40px; padding: 0 12px; background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer }
+.paper { padding: 22px 26px 24px } h4 { font: 600 17px/1.4 var(--head); margin-top: 18px } .paper p { margin-top: 4px; font-size: 16px } .words { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 14px; font-size: 16px; max-height: 460px; overflow: auto }
+.moved { margin-top: 10px } .moved th, .moved td { height: auto; width: 50%; padding: 6px 14px; border: 0; font-size: 17px; white-space: nowrap } .moved th:first-child, .moved td:first-child { padding-left: 0; text-align: right } .moved tr > :nth-child(2) { border-left: 1px solid var(--rule) }
+.moved tbody { border-top: 1px solid var(--rule) } .moved .who th { text-align: left; font-weight: 600; white-space: normal; padding: 12px 0 4px } .moved small { font-size: 16px; font-weight: 400; margin-left: 10px } mark { background: var(--mark); color: inherit; font-weight: 600; border-radius: 2px; padding: 1px 0 }
+.moved .why td:first-child { text-align: left; white-space: normal; padding: 6px 0 12px } .paper ol { margin: 4px 0 0; padding-left: 22px; font-size: 16px } summary { cursor: pointer; width: fit-content; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; padding: 4px 0 } .rest { margin-top: 16px } .rest p { overflow-wrap: anywhere }
 .steps { counter-reset: s; list-style: none; padding: 0; margin-top: 26px; max-width: 820px } .steps li { counter-increment: s; position: relative; padding: 0 0 26px 58px } .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%; background: var(--brass); font: 600 18px/34px var(--head); text-align: center }
 .steps li:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 38px; bottom: 8px; width: 2px; background: var(--ink) } .steps p { max-width: 66ch; margin-top: 3px }
 /* columns of money and counts share the pad's ruled look */
@@ -67,4 +77,5 @@ h2 { font: 600 clamp(24px, 2.6vw, 30px)/1.15 var(--head); letter-spacing: -.01em
   main { padding-inline: 16px } .sheet { grid-template-columns: 1fr; margin-inline: 0 } .side { padding: 18px 14px } .books { border-left: 0; border-top: 1px solid var(--rule) }
   th, td { padding-inline: 6px; font-size: 14.5px; overflow-wrap: normal } th:first-child, thead td { width: 30% }
   .split { grid-template-columns: 1fr } .tricks div { grid-template-columns: 1fr } .controls label, .controls select, .play { width: 100% }
+  .bar { padding-inline: 14px } .paper { padding-inline: 14px } .views { margin-left: 0 } .moved th, .moved td, .moved th:first-child { width: 50%; font-size: 15.5px; padding-inline: 8px }
 }

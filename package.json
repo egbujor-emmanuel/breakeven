@@ -1,15 +1,23 @@
 {
   "name": "breakeven",
   "private": true,
+  "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=24" },
-  "workspaces": ["engine", "subnet", "site"],
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "engine",
+    "subnet",
+    "site"
+  ],
   "scripts": {
     "releases": "node engine/src/get.ts",
     "compare": "node engine/src/cli.ts",
     "test": "npm test --workspace engine --workspace subnet --workspace site",
     "replay": "node subnet/src/replay.ts",
     "evidence": "node evidence/verify.ts",
-    "site": "npm run prepare-data --workspace site && npm run dev --workspace site"
+    "site": "npm run prepare-data --workspace site && npm run dev --workspace site",
+    "ci:clean": "npm ci && npm run releases && npm test && npm run evidence"
   }
 }

@@ -18,7 +18,9 @@ Reduced motion: the page never moves; the beam line alone is drawn at the new an
 | Ink | #14342B | text, the beam |
 | Rule | #9DBBA6 | column lines, only between columns of money |
 | Red ink | #B0182B | only money that does not add up. Never a button, never decoration |
-| Brass | #D9A520 | the play button and the coins |
+| Brass | #D9A520 | the play button and the coins; #E6B431 when pointed at |
+| Marked | #C3DAC8 | digits that differ between two releases |
+| Paper, edge | #FFFFFF, #6F9079 | inside and outline of things that can be changed |
 Text pairs must reach 4.5:1. Red ink never carries meaning alone: the words say it too.
 
 ## Type
@@ -54,3 +56,13 @@ One tip of the beam per play, answering the visitor's click. Coins move only if 
 
 ## Checks before it is called done
 Lighthouse 100 for accessibility, best practices and SEO; 390, 768 and 1440 px with no sideways scroll; keyboard only; reduced motion; first result in about ten seconds on this laptop.
+
+## Parts taken from 21st.dev
+Structure and behaviour only. Colours, type and spacing stay ours.
+
+| Part of the page | Taken from | What we kept |
+|---|---|---|
+| The report for people who sign | [Diff Viewer](https://21st.dev/@aadixc0de/components/diff-viewer) | A bar with what is compared, a switch between two views, and a copy button; old and new in two columns; only the changed digits marked; detail folded away until asked for |
+| Every choice box | [Select](https://21st.dev/@shugar/components/select-1) | The browser's own menu, for phones and screen readers, with one drawn arrow that looks the same on every system |
+
+Looked at and left out: accordions for "Ways to cheat" (the answers should be readable without a click), number steppers for the amounts (typing is quicker), and card or badge tables for the rounds (counts are enough).

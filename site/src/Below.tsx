@@ -1,19 +1,5 @@
-import { useEffect, useState } from 'react'
+import { Report } from './Report.tsx'
 import { Rounds } from './Rounds.tsx'
-const REPORTS = [['v600-v601', 'Release 600 to 601'], ['v507-v508', 'Release 507 to 508'], ['v601-v602', 'Release 601 to 602'], ['v602-v603', 'Release 602 to 603']] as const
-function Report() {
-  const [which, setWhich] = useState<string>(REPORTS[0][0]), [text, setText] = useState<string | null>(null)
-  useEffect(() => {
-    const stop = new AbortController(); setText(null)
-    fetch(`/reports/${which}.txt`, { signal: stop.signal }).then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))).then(setText).catch((e: Error) => { if (e.name !== 'AbortError') setText('This report could not be loaded. Reload the page to try again.') })
-    return () => stop.abort()
-  }, [which])
-  const [title = '', head = '', ...rest] = (text ?? '').split('\n')
-  return <div className="report">
-    <label><span className="visually-hidden">Which release</span><select value={which} onChange={(e) => setWhich(e.target.value)}>{REPORTS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></label>
-    <div className="paper" aria-live="polite">{text === null ? <p>Loading the report</p> : <><h3>{rest.length ? head : title}</h3><div className="words" tabIndex={0} role="region" aria-label="The full report">{rest.join('\n').trim()}</div></>}</div>
-  </div>
-}
 const STEPS = [
   ['Miners lock their lists.', 'A list is a few plain money actions, never a program. It goes onto the Bittensor chain locked to a random number that does not exist yet, so nobody can read it or copy it.'],
   ['The number arrives and everything opens.', 'Every 90 minutes a public random number unlocks all entries at once. The chain opens them itself.'],
@@ -34,7 +20,7 @@ export function Below() {
       <div><h2 id="signing">For the people who sign releases</h2>
         <p>A Bittensor release goes live once two of three keyholders sign it. Over 11 recent releases the middle wait was 22 minutes, and 8 of them were live within the hour.</p>
         <p>That is too short to work out by hand whose money the new code changes. Breakeven plays its whole collection of lists on both releases and answers on one page, in about half a minute.</p>
-        <p>These are the saved reports, word for word.</p></div>
+        <p>These are saved reports of real releases. The marked digits are the ones that changed.</p></div>
       <Report />
     </section>
     <section aria-labelledby="round"><h2 id="round">How a miner earns</h2>

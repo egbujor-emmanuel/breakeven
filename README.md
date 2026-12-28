@@ -6,7 +6,7 @@ Say Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong co
 
 ## Try it
 
-**On the site, about ten seconds, no wallet.** Press "Play the list". Your browser runs Bittensor's real released code twice, once with a mistake hidden in it, and the page tips when the books are out. Change the list and play again, or switch to two real releases.
+**On the site, about ten seconds, no wallet.** Press "Play the list". Your browser runs Bittensor's real released code twice, once with a mistake hidden in it, and the page tips when the books are out. Change the list and play again, or switch to two real releases. Every result has its own link, so you can send it to somebody.
 
 **On your machine** (Node 24 or newer):
 
@@ -102,4 +102,4 @@ Emissions pay miners to build the collection. Teams that ship upgrades that move
 | `corpus` | The public collection of lists |
 | `evidence` | Saved reports, measurements and results |
 
-Live on Bittensor's test network as **subnet 809**. Run a miner or validator: [subnet/README.md](subnet/README.md). Five-minute tour: [JUDGES.md](JUDGES.md).
+Live on Bittensor's test network as **subnet 809**. Run a miner or validator: [subnet/README.md](subnet/README.md). Five-minute tour: [JUDGES.md](JUDGES.md). Licence: [MIT](LICENSE).

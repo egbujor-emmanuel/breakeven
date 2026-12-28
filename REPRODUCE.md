@@ -16,7 +16,7 @@ npm run replay -- evidence/testnet/rounds/19571.json
 | Step | You should see |
 |---|---|
 | `npm run releases` | Seven releases, each checked against the Bittensor team's fingerprint |
-| `npm test` | 0 failures in `engine` and in `subnet`, in about four minutes on a small laptop |
+| `npm test` | 0 failures in `engine`, `subnet` and `site`, in about four minutes on a small laptop |
 | `npm run evidence` | `ok` beside every public number |
 | `npm run compare` | The same text as [evidence/releases/v507-v508.txt](evidence/releases/v507-v508.txt), apart from the seconds |
 | `npm run replay` | Five lines, each starting with `ok`: a real round from subnet 809, scored again from its public record. About five minutes |

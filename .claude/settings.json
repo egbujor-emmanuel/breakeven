@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Bash(npm test:*)", "Bash(npm run evidence:*)", "Bash(npm run compare:*)", "Bash(npm run replay:*)", "Bash(npm run releases:*)", "Bash(node --test:*)"],
+    "deny": ["Read(./.env*)", "Read(./private/**)", "Read(~/.config/**)"]
+  }
+}
