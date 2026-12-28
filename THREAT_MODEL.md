@@ -1,0 +1,27 @@
+# Threat model
+
+Every line names the test that proves it. Run them all with `npm test`.
+
+## Attacks on the scoring
+
+| Attack | What stops it | Test |
+|---|---|---|
+| Copy another miner's entry | Entries are locked to a random number that does not exist yet, and each box names its author | `Bittensor's own v603 code keeps the entry shut, then opens it when the number arrives`; `a real round: honest miners are paid, junk is void, a late copy earns nothing` |
+| Resend old public lists | A mistake the collection already catches pays nothing | `resending old public lists earns nothing`; `only the part the public collection misses is paid` |
+| One person, many identities | Each mistake pays once | `splitting one entry over many identities earns no more than sending it once` |
+| Learn the hidden mistakes early | The drand number that opens entries also picks them; only numbers signed by drand count | `the order visits every place once and depends only on the random number`; `only numbers signed by drand count` |
+| Owner pays itself | Unearned share goes to the owner key, which the chain burns | `what nobody earned goes to the owner key and is burned`; `an owner who also mines cannot pay itself` |
+| Leave nothing to earn as the collection grows | Half the mistakes go where the collection has never been | `half the bugs go where the public collection has never been` |
+
+## Attacks on the people running it
+
+| Attack | What stops it | Test |
+|---|---|---|
+| A list that carries code | Only names, whole numbers, waits and plain data are accepted | `accepts an ordinary list and the chain runs it` and the refusals beside it in `engine/test/list.test.ts` |
+| A break-out from the player | The player is a separate process with read-only access to this folder, an empty environment, no writing and no child processes | `a player that has been taken over can read no key, write nothing and start nothing` |
+| A list that never ends | Work is counted in loop turns, so every machine stops at the same point; the process also has a time limit | `a copy that needs far more work than the real code is stopped and counts as caught`; `a player that never finishes is stopped` |
+| A tampered release file | Downloads must match the Bittensor team's published fingerprint | `engine/src/get.ts` refuses to save it |
+
+## A list that breaks the real code
+
+It is a finding, not an entry. The miner's own machine recognises it before sending and saves it privately; the validator withholds it from every public record. It is reported to the Bittensor team, and opened only once a release fixes it.

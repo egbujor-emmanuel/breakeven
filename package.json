@@ -1,1 +1,13 @@
-{ "name": "breakeven", "private": true, "type": "module", "workspaces": ["engine", "subnet"] }
+{
+  "name": "breakeven",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "workspaces": ["engine", "subnet", "site"],
+  "scripts": {
+    "releases": "node engine/src/get.ts",
+    "compare": "node engine/src/cli.ts",
+    "test": "npm test --workspace engine --workspace subnet",
+    "site": "npm run prepare-data --workspace site && npm run dev --workspace site"
+  }
+}
