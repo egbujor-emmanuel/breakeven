@@ -58,7 +58,7 @@ If an ordinary entry turns out to break the real code, the validator software wi
 
 Two copies of the same practice network, not a copy of everybody's real accounts. One keeps the old release, one takes the upgrade the way the real network does, one-off work included. The same list plays on both. The report names everyone whose money differs, every action that now gets a different answer, and any book that moved.
 
-Checked against history: between v507 and v508 it finds the team's own 16 December fix (books 138 and 146 units out become exactly 0). Between v602 and v603 it reports nothing on all 21 lists. Between v600 and v601 it reports two actions that cost slightly more; that release announced tunable fees.
+Checked against history: between v507 and v508 it finds the team's own 16 December fix (books 148 and 150 units out become exactly 0). Between v602 and v603 it reports nothing on all 21 lists. Between v600 and v601 it reports two actions that cost slightly more; that release announced tunable fees.
 
 The code is public on GitHub before the proposal. Never say nobody could have looked earlier.
 
