@@ -1,6 +1,9 @@
 node_modules/
 runtimes/*.wasm
 .env*
+hotkey*.json
+crew*.json
+*.key.json
 *.log
 dist/
 __pycache__/

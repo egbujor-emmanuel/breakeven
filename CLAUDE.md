@@ -28,7 +28,7 @@ Read the matching section of `PRD.md` before changing behaviour, `THREAT_MODEL.m
 ## Rules
 - Money is `bigint` in the chain's smallest unit. Never floats.
 - A miner's list is data. It is never run as code, and the program that decides the pay never plays one.
-- A list that breaks the real code is never published: it is sealed and goes to the Bittensor team.
+- A list that breaks the real code never goes into an entry: only its seal does, and the team is told in private. The chain opens every entry, so never say an entry can be kept secret.
 - No invented data. If a value cannot be read, say "unavailable".
 - Never print or commit a key. Nothing here touches the main network.
 - Every number in public words has a source in `evidence/` and a line in `evidence/claims.json`.

@@ -1,6 +1,8 @@
 # Keeps the validator and the miner crew running in the background and restarts them if they stop.
 # .\run.ps1 -Net 7 -Crew crew.json -ValidatorKey key.json     starts    |    .\run.ps1 -Stop     stops only what this script started
 param([int]$Net, [string]$Crew, [string]$ValidatorKey, [int]$Search = 420, [int]$Players = 0, [switch]$Stop, [string]$Loop)
+# Paths are turned into full ones first, so a key given by a short path is read from where you are, not from here.
+foreach ($n in 'Crew', 'ValidatorKey') { $v = Get-Variable $n -ValueOnly; if ($v) { Set-Variable $n (Resolve-Path $v).Path } }
 Set-Location $PSScriptRoot
 $logs = Join-Path $PSScriptRoot '..\data\logs'; New-Item -ItemType Directory -Force $logs | Out-Null; $ids = Join-Path $logs 'run.pids'
 if ($Loop) {

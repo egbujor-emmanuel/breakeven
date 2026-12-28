@@ -11,7 +11,7 @@ export async function hotkey(file: string): Promise<KeyringPair> {
   } catch {
     throw new Error(`${file} is not a readable key file; an encrypted key must be unlocked first`)
   }
-  const secret = k.secretPhrase ?? k.mnemonic ?? k.secretSeed
+  const secret = k.secretPhrase ?? k.mnemonic ?? k.phrase ?? k.secretSeed
   if (typeof secret !== 'string') throw new Error(`${file} holds no secret this program understands`)
   const pair = new Keyring({ type: 'sr25519', ss58Format: 42 }).addFromUri(secret),
     says = k.ss58Address ?? k.address

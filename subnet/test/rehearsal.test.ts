@@ -11,13 +11,17 @@ import { toKey } from '../../engine/src/store.ts'
 import { makeWorld } from '../../engine/src/world.ts'
 import type { List } from '../../engine/src/list.ts'
 import { spec as load } from '../../engine/test/kit.ts'
-import { closes, closeTime, openRound } from '../src/clock.ts'
-import { gather, job, learned, publicRecord, vote } from '../src/validator.ts'
+import { closes, closeTime, openRound, readTime } from '../src/clock.ts'
+import { catchUp, digest, grow, type Collection } from '../src/collection.ts'
+import { gather } from '../src/gather.ts'
+import { job, publicRecord, vote } from '../src/validator.ts'
 import { sendEntry, sortOut } from '../src/miner.ts'
 import { playRound } from '../src/referee.ts'
 import type { Net } from '../src/net.ts'
-import { replay } from '../src/replay.ts'
+import { matches, replay } from '../src/replay.ts'
+import { Team } from '../src/sandbox.ts'
 import { setup } from '../src/setup.ts'
+import type { Code } from '../src/watch.ts'
 
 const NUMBERS = new URL('./drand-rehearsal.json', import.meta.url),
   HASH = '52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971'
@@ -38,11 +42,21 @@ async function drand(c: Chain, round: number): Promise<void> {
     ).toU8a(),
   )
 }
-const past = new Map<number, Chain>()
+/** What each chain looked like at the blocks validators read. */
+const past = new WeakMap<Chain, Map<number, Chain>>()
+const history = (c: Chain) => past.get(c) ?? past.set(c, new Map()).get(c)!
+/** Runs to just past the block everybody reads a round at, and keeps that block. */
+const settled = (c: Chain, round: number) => {
+  until(c, readTime(round) - 24)
+  for (let i = 0; i < 4; i++) {
+    c.block()
+    history(c).set(c.height, c.fork())
+  }
+}
 const as = (c: Chain, who: string, sent: { section: string; method: string; args: any[] }[] = []): Net => ({
   get: async (s, i, ...k) => c.json(s, i, ...k),
   was: async (b, s, i, ...k) => {
-    const old = past.get(b)
+    const old = history(c).get(b)
     if (!old) throw new Error(`block ${b} was not kept`)
     return old.json(s, i, ...k)
   },
@@ -60,6 +74,7 @@ const until = (c: Chain, seconds: number) => {
 const spec: Spec = await load('v603'),
   NET = 2,
   code = fileURLToPath(new URL('../../runtimes/v603.wasm', import.meta.url))
+const v603: Code = { name: 'v603', version: 603, sha256: '', file: code, built: null }
 const loan: List = [
     ['Eve', 'lending.openShort', 2, 300000000, 200000000000, 0],
     ['wait', 8],
@@ -104,11 +119,9 @@ test('a whole round on the real chain code', async (t) => {
   })
   until(c, closeTime(round) + 12)
   await drand(c, closes(round))
-  const remember = () => {
-    c.block()
-    past.set(c.height, c.fork())
-  }
-  remember()
+  assert.equal(await gather(as(c, 'Alice_hk'), NET, round), null, 'nobody reads a round early')
+  const other = c.fork()
+  settled(c, round)
   const v = as(c, 'Alice_hk'),
     g = (await gather(v, NET, round))!
   await t.test('the chain opens every entry by itself', () => {
@@ -124,28 +137,19 @@ test('a whole round on the real chain code', async (t) => {
     assert.equal(g.hotkeys.get(g.owner), A('Alice_hk'))
   })
   await t.test(
-    'a validator that comes late, after the next entries went out, reaches the same answer; an entry made after the close is void',
+    'what is sent after the close changes nothing: a late entry is void, and the next entries do not hide this one',
     async () => {
-      const d = c.fork(),
-        late = as(d, 'Alice_hk')
-      assert.equal(
-        (await sendEntry(as(d, 'Charlie_hk'), NET, A('Charlie_hk'), [loan], closeTime(round) - 100)).answer,
-        'ok',
-      )
-      past.set(d.height, d.fork())
-      d.block()
-      past.set(d.height, d.fork())
-      until(d, closeTime(round) + 660)
-      await drand(d, closes(round))
-      assert.equal((await sendEntry(as(d, 'Dave_hk'), NET, A('Dave_hk'), [stake], d.time / 1000)).answer, 'ok')
-      assert.equal((await sendEntry(as(d, 'Charlie_hk'), NET, A('Charlie_hk'), [loan], d.time / 1000)).answer, 'ok')
-      const l = (await gather(late, NET, round))!,
+      const send = (who: string, lists: List[], at: number) =>
+        sendEntry(as(other, who), NET, A(who), lists, at).then((r) => assert.equal(r.answer, 'ok'))
+      await send('Charlie_hk', [loan], closeTime(round) - 100)
+      settled(other, round)
+      until(other, closeTime(round) + 660)
+      await send('Dave_hk', [stake], other.time / 1000)
+      await send('Charlie_hk', [loan], other.time / 1000)
+      const l = (await gather(as(other, 'Alice_hk'), NET, round))!,
         charlie = [...g.hotkeys].find(([, h]) => h === A('Charlie_hk'))![0]
       assert.deepEqual(l.entries, g.entries)
-      assert.deepEqual(
-        l.void.filter((v) => v.uid === charlie),
-        [{ uid: charlie, why: 'sent after the round closed' }],
-      )
+      assert.deepEqual(l.void, [{ uid: charlie, why: 'sent after the round closed' }])
     },
   )
   const a = await playRound(job(g, code, [], 4, 4), 100),
@@ -178,20 +182,24 @@ test('a whole round on the real chain code', async (t) => {
     const quiet = [...g.hotkeys.keys()].filter((u) => !shares.has(u) && u !== g.owner)
     for (const u of quiet) assert.equal(pay[u], 0)
   })
-  await t.test('the public record says who earned what, and every sound list joins the collection', () => {
-    const rec = publicRecord(round, g, a, { name: 'v603', sha256: '', file: '' }, [], r)
-    assert.equal(rec.entries.length, 2)
-    assert.equal(rec.alarms, 0)
-    assert.deepEqual(
-      new Set(learned(g, a).map((l) => JSON.stringify(l))),
-      new Set(g.entries.flatMap((e) => e.lists.map((l) => JSON.stringify(l)))),
-    )
+  const start: Collection = { round: round - 1, lists: [], reports: [], fixed: [] },
+    after = await catchUp(start, { net: v, netuid: NET, to: round, code: async () => v603, seconds: 100 })
+  await t.test('every sound list the chain opened joins the collection, with the miner it came from', () => {
+    assert.deepEqual(after, {
+      round,
+      lists: [
+        { list: loan, by: A('Dave_hk'), round },
+        { list: stake, by: A('Eve_hk'), round },
+      ],
+      reports: [],
+      fixed: [],
+    })
   })
   await t.test(
     'anybody can work the round out again from its public record, and a changed record is noticed',
     async () => {
       const sha = createHash('sha256').update(fs.readFileSync(code)).digest('hex'),
-        rec = JSON.parse(JSON.stringify(publicRecord(round, g, a, { name: 'v603', sha256: '', file: sha }, [], r)))
+        rec = JSON.parse(JSON.stringify(publicRecord(round, g, a, { name: 'v603', sha256: '', file: sha }, start, r)))
       assert.deepEqual(
         (await replay(rec, 100)).filter((x) => !x.ok),
         [],
@@ -202,6 +210,52 @@ test('a whole round on the real chain code', async (t) => {
         (await replay({ ...rec, collection: 'abc' }, 100)).map((x) => x.ok),
         [false],
       )
+    },
+  )
+  await t.test('a record that differs from the chain is noticed', async () => {
+    const rec = JSON.parse(JSON.stringify(publicRecord(round, g, a, { name: 'v603', sha256: '', file: '' }, start, r))),
+      wrong = async (x: typeof rec) => (await matches(x, v, NET)).filter((k) => !k.ok).length
+    assert.equal(await wrong(rec), 0)
+    assert.equal(await wrong({ ...rec, entries: rec.entries.slice(1) }), 1)
+    assert.equal(await wrong({ ...rec, entries: rec.entries.map((e: any) => ({ ...e, lists: [stake] })) }), 1)
+  })
+  await t.test(
+    "next round: a validator that was here all along and one that is new agree, and somebody else's list earns nothing",
+    async () => {
+      const next = round + 1
+      until(c, closeTime(round) + 660)
+      assert.equal((await sendEntry(as(c, 'Charlie_hk'), NET, A('Charlie_hk'), [loan, stake], now())).answer, 'ok')
+      until(c, closeTime(next) + 12)
+      await drand(c, closes(next))
+      settled(c, next)
+      const o = { net: v, netuid: NET, to: next, code: async () => v603, seconds: 100 },
+        always = await catchUp(after, o),
+        fresh = await catchUp(start, { ...o, players: 1 })
+      assert.equal(always.round, next)
+      assert.equal(digest(fresh), digest(always))
+      assert.deepEqual(always.lists, after.lists, 'a list that is already there keeps its first author')
+      const h = (await gather(v, NET, next))!,
+        pay = async (k: Collection) =>
+          playRound(
+            job(
+              h,
+              code,
+              k.lists.map((x) => x.list),
+              4,
+              4,
+            ),
+            100,
+          )
+      assert.equal(h.entries.length, 1)
+      assert.ok((await pay(start)).paid.length > 0, 'without the collection the copy would have been paid')
+      assert.deepEqual((await pay(after)).paid, [])
+      const team = new Team(1, code, 100)
+      try {
+        await team.open()
+        assert.equal((await grow(team, start, g, null, 1)).lists.length, 1, 'past the limit, only the best stay')
+      } finally {
+        team.stop()
+      }
     },
   )
 })

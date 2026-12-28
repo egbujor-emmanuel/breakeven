@@ -1,4 +1,4 @@
-/** node src/cli.ts <old.wasm> <new.wasm> [--json file]   Exit code 0: books balance. 2: ask before signing. */
+/** Two release files in, one page out. The command people use is `npm run compare`, which plays the lists in locked-down players (subnet/src/compare.ts). */
 import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
@@ -34,20 +34,4 @@ export async function check(oldFile: string, newFile: string, lists: Named[]) {
     b = await open(newFile),
     r = report(makeWorld(a.spec, true), a.spec, b.spec, lists)
   return { r, text: page(r, a.side, b.side, (performance.now() - t) / 1000, b.spec) }
-}
-if (import.meta.main) {
-  const [a, b, flag, out] = process.argv.slice(2)
-  if (!a || !b) {
-    console.error('usage: node src/cli.ts <old.wasm> <new.wasm> [--json file]')
-    process.exit(1)
-  }
-  const lists = JSON.parse(fs.readFileSync(new URL('../../corpus/lists.json', import.meta.url), 'utf8')) as Named[],
-    { r, text } = await check(a, b, lists)
-  process.stdout.write(text)
-  if (flag === '--json' && out)
-    fs.writeFileSync(
-      out,
-      JSON.stringify(r, (_, v) => (typeof v === 'bigint' ? String(v) : v), 1),
-    )
-  process.exitCode = r.verdict === 'chain stops' || r.verdict === 'books off' ? 2 : 0
 }

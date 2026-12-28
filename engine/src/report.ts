@@ -7,10 +7,13 @@ import { coins, exact, sayStep } from './words.ts'
 export interface Named {
   name: string
   list: List
+  /** Who sent it, if a miner did. */
+  by?: string
 }
 export interface Row extends Named, Compared {}
 export interface Finding {
   name: string
+  by?: string
   change: Change
   shortest: List
 }
@@ -33,14 +36,18 @@ export const biggest = (cs: readonly Change[]): Change | undefined =>
 export const IDLE: List = [['wait', 14]]
 /** How many times bigger than the everyday drift a change must be before we blame the action instead of the clock. */
 const ABOVE_DRIFT = 10n,
-  FINDINGS = 3
+  FINDINGS = 3,
+  ANSWERS = 5
 
-/** Drop steps, then shorten waits, for as long as the same thing still shows. */
+/** Drop steps, big pieces first, then shorten waits, for as long as the same thing still shows. */
 export function shortest(list: List, shows: (l: List) => boolean): List {
   let best = list
-  for (let i = best.length - 1; i >= 0 && best.length > 1; i--) {
-    const less = best.filter((_, j) => j !== i)
-    if (shows(less)) best = less
+  for (let size = Math.ceil(best.length / 2); ; size = Math.ceil(size / 2)) {
+    for (let end = best.length; end > 0; end -= size) {
+      const less = best.filter((_, j) => j < end - size || j >= end)
+      if (less.length && less.length < best.length && shows(less)) best = less
+    }
+    if (size === 1) break
   }
   for (let i = 0; i < best.length; i++)
     if (best[i]![0] === 'wait' && best[i]![1] !== 1) {
@@ -57,9 +64,16 @@ export function verdict(rows: readonly Compared[]): Verdict {
 const actions = (s: Spec): Set<string> =>
   new Set(Object.entries(s.api.tx).flatMap(([p, calls]) => Object.keys(calls).map((c) => `${p}.${c}`)))
 
-export function report(world: Chain, a: Spec, b: Spec, lists: readonly Named[]): Report {
+/** `played`: the comparisons, if they were already made elsewhere, in the order of `lists`. */
+export function report(
+  world: Chain,
+  a: Spec,
+  b: Spec,
+  lists: readonly Named[],
+  played: readonly Compared[] = lists.map((n) => compare(world, a, b, n.list)),
+): Report {
   const idle = compare(world, a, b, IDLE),
-    rows = lists.map((n) => ({ ...n, ...compare(world, a, b, n.list) })),
+    rows = lists.map((n, i) => ({ ...n, ...played[i]! })),
     drift = size(diff(biggest(idle.changes) ?? { who: '', what: '', before: 0n, after: 0n }))
   const real = rows
     .flatMap((r) => {
@@ -67,19 +81,36 @@ export function report(world: Chain, a: Spec, b: Spec, lists: readonly Named[]):
       return top && size(diff(top)) > drift * ABOVE_DRIFT ? [{ r, top }] : []
     })
     .sort((x, y) => (size(diff(y.top)) > size(diff(x.top)) ? 1 : -1))
-    .slice(0, FINDINGS)
-  const found = real.map(({ r, top }) => {
-    const same = (l: List) => {
-      const c = compare(world, a, b, l).changes.find((x) => x.who === top.who && x.what === top.what)
-      return !!c && size(diff(c)) * 2n >= size(diff(top)) && diff(c) > 0n === diff(top) > 0n
-    }
-    const short = shortest(r.list, same)
-    return {
-      name: r.name,
+  const found: Finding[] = [],
+    told = new Set<string>(),
+    kinds = (l: List) => l.map((s) => (s[0] === 'wait' ? 'wait' : s[1]))
+  for (const { r, top } of real) {
+    if (found.length === FINDINGS) break
+    const has = new Set(kinds(r.list))
+    // The same person, the same money and the same actions as one already on the page: no need to shorten it to know.
+    if (
+      found.some(
+        (f) => f.change.who === top.who && f.change.what === top.what && kinds(f.shortest).every((k) => has.has(k)),
+      )
+    )
+      continue
+    const alike = (c: Change | undefined) =>
+        !!c && size(diff(c)) * 2n >= size(diff(top)) && diff(c) > 0n === diff(top) > 0n,
+      at = (cs: readonly Change[]) => cs.find((x) => x.who === top.who && x.what === top.what),
+      same = (l: List) => alike(at(compare(world, a, b, l).changes)),
+      // Of all the lists that show this, start from the one with the fewest steps: it is the quickest to shorten.
+      easy = real.reduce((m, x) => (x.r.list.length < m.r.list.length && alike(at(x.r.changes)) ? x : m), { r, top }).r
+    const short = shortest(easy.list, same),
+      kind = kinds(short).join()
+    if (told.has(kind)) continue // the same cause, seen again by another list
+    told.add(kind)
+    found.push({
+      name: easy.name,
+      by: easy.by,
       shortest: short,
-      change: compare(world, a, b, short).changes.find((x) => x.who === top.who && x.what === top.what)!,
-    }
-  })
+      change: at(compare(world, a, b, short).changes)!,
+    })
+  }
   const A = actions(a),
     B = actions(b),
     all = [idle, ...rows]
@@ -159,7 +190,7 @@ export function page(r: Report, from: Side, to: Side, seconds: number, spec: Spe
   for (const f of r.found) {
     const d = diff(f.change)
     say(
-      `  ${f.change.who === 'Pool' ? 'A pool' : f.change.who} ends with ${exact(d)} ${d < 0n ? 'less' : 'more'}: ${money(f.change)}, ${coins(f.change.before)} -> ${coins(f.change.after)}. Shortest way to see it:`,
+      `  ${f.change.who === 'Pool' ? 'A pool' : f.change.who} ends with ${exact(d)} ${d < 0n ? 'less' : 'more'}: ${money(f.change)}, ${coins(f.change.before)} -> ${coins(f.change.after)}.${f.by ? ` Found by ${f.by}.` : ''} Shortest way to see it:`,
     )
     f.shortest.forEach((s, i) => say(`    ${i + 1}. ${sayStep(s, spec)}`))
   }
@@ -167,9 +198,17 @@ export function page(r: Report, from: Side, to: Side, seconds: number, spec: Spe
   if (other.length) {
     say()
     say('Actions that now get a different answer:')
-    for (const x of other.slice(0, 5))
-      for (const a of x.answers.slice(0, 2))
-        say(`  ${sayStep(x.list[a.step]!, spec)}: was "${a.before}", now "${a.after}"`)
+    // Many lists can meet the same new answer; each action and answer is told once.
+    const told = new Set<string>()
+    for (const x of other)
+      for (const a of x.answers) {
+        const what = `${x.list[a.step]![1]}: was "${a.before}", now "${a.after}"`
+        if (told.has(what) || told.size === ANSWERS) continue
+        told.add(what)
+        say(
+          `  ${sayStep(x.list[a.step]!, spec)}: was "${a.before}", now "${a.after}"${x.by ? ` (found by ${x.by})` : ''}`,
+        )
+      }
   }
   const some = (xs: string[]) => xs.slice(0, 12).join(', ') + (xs.length > 12 ? ` and ${xs.length - 12} more` : '')
   if (r.added.length || r.removed.length) {

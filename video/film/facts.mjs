@@ -1,10 +1,10 @@
 // node facts.mjs [round]: gathers what the stage shows, from saved real output only. Nothing here is typed by hand.
 import { readFileSync as read, writeFileSync, existsSync } from 'node:fs';
 import { sayStep } from '../../engine/src/words.ts';
-const ROOT = '../..', txt = f => read(`${ROOT}/${f}`, 'utf8'), round = Number(process.argv[2] ?? 19568);
+const ROOT = '../..', LIVE = '../../../breakeven', txt = f => read(`${f.startsWith('data/') ? LIVE : ROOT}/${f}`, 'utf8'), round = Number(process.argv[2]);
 const waits = [...txt('evidence/releases/signing-window.txt').matchAll(/^(v\d+) .* blocks (\d+) hours/gm)].filter(m => m[1] !== 'v500').map(m => ({ tag: m[1], minutes: Math.round((m[2] * 12) / 60) })).sort((a, b) => a.minutes - b.minutes);
 const rec = JSON.parse(txt(`data/809/records/${round}.json`)), locked = JSON.parse(read('data/locked.json', 'utf8'));
-const log = ['data/logs/miner.log', 'data/logs/miner.now.log'].filter(f => existsSync(`${ROOT}/${f}`)).flatMap(f => txt(f).split('\n'));
+const log = ['data/logs/miner.log', 'data/logs/miner.now.log'].filter(f => existsSync(`${LIVE}/${f}`)).flatMap(f => txt(f).split('\n'));
 const me = rec.entries.find(e => e.uid === locked.out[0].uid), short = me.hotkey.slice(0, 6), end = log.findIndex(l => l.includes(`${short} round ${round}: ok`));
 const contest = txt('evidence/contest-2/result.txt'), won = n => Number(new RegExp(`^${n}\\s+caught (\\d+)`, 'm').exec(contest)[1]);
 const plain = l => l.map(s => sayStep(s)), shown = new Set(), rows = l => l.reduce((n, s) => n + Math.ceil(s.length / 25), 0),
@@ -19,5 +19,11 @@ const out = {
   round: { n: round, number: rec.drand.round, randomness: rec.drand.randomness, hidden: rec.hidden, quota: rec.quota ?? 8, paid: rec.paid.map(p => ({ miner: p.miner, bug: p.bug })), entries: rec.entries.map(e => ({ uid: e.uid, lists: e.lists.length, words: pick(e), hex: locked.out.find(o => o.uid === e.uid).value.info.fields[0].timelockEncrypted.encrypted.slice(2, 322) })) },
   attacks: read('data/attacks.txt', 'utf8').split('\n').filter(l => l.startsWith('✔')), contest: { of: Number(/^(\d+) hidden/.exec(contest)[1]), one: won('one'), crowd: won('crowd') },
 };
+const corpus = JSON.parse(txt('corpus/lists.json')), words = n => plain(corpus.find(x => x.name === n).list), report = s => s.trimEnd().split(/\r?\n/);
+const ok = out.report, ask = report(read('data/ask-first.txt', 'utf8')), from = (r, a, b) => r.slice(r.findIndex(l => l.startsWith(a)), b ? r.findIndex(l => l.startsWith(b)) : undefined).filter(Boolean);
+out.lists = ['lending 1', 'staking 3', 'staking 1'].map(words);
+out.ok = [ok[1], ...from(ok, 'Do the books', 'Whose money')]; out.ask = [ask[1], ...from(ask, 'Do the books', 'Whose money')];
+const w = JSON.parse(read('data/wallet.json', 'utf8')), coins = raw => (Number(BigInt(raw) / 10n ** 7n) / 100).toFixed(2);
+out.wallet = { block: w.block, miners: w.miners.filter(m => m.raw !== '0').map(m => ({ uid: m.uid, coins: coins(m.raw) })) };
 out.mine = out.round.entries.find(e => e.uid === me.uid).words;
 writeFileSync('data/stage.json', JSON.stringify(out, null, 1)); console.log(JSON.stringify({ ...out, report: out.report.length, releases: out.releases.length, entry: { ...out.entry, hex: out.entry.hex.length } }, null, 1).slice(0, 3800));

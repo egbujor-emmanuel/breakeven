@@ -20,7 +20,9 @@ A list looks like this. Amounts are in billionths of a coin. An entry holds up t
 [["Dave", "lending.openLong", 2, 12000000000, 30000000000, "@Dave_hk"], ["wait", 8], ["Dave", "lending.closeLong", 2], ["wait", 7]]
 ```
 
-**Validator.** One command; it plays every closed round and votes.
+**If your list breaks the code running today,** the miner's program does not send it. It keeps the list in a private file (in the `private` folder), says so on the screen, and puts only a fingerprint in your next entry. Tell the Bittensor team in private: their [GitHub repository](https://github.com/RaoFoundation/subtensor/security/advisories/new) takes private reports. Once a release has fixed it, the program opens the list by itself and it earns half of that round. Never put such a list in an entry yourself: the chain shows every entry to everybody, and it earns nothing there.
+
+**Validator.** One command; it plays every closed round and votes. On its first start it works the public collection out from the chain's history, so give it a few minutes.
 
 ```
 npm run validator -- --net 809 --key hotkey.json
@@ -32,6 +34,15 @@ Replaying uses as many processes as the computer has spare cores and memory for;
 
 ```
 npm run replay -- evidence/testnet/rounds/19571.json
+npm run replay -- evidence/testnet/rounds/19571.json --chain
+```
+
+`--chain` also reads the entries again from the chain itself, so the record cannot have been made up.
+
+**Collection.** No key needed. Rebuilds the public collection from the chain and prints its fingerprint after every round. Two people who run this get the same one.
+
+```
+npm run collection -- --net 809
 ```
 
 **Watch.** No key needed. Compares a release that is waiting to be signed with the code running now.

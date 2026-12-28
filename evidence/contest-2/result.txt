@@ -1,8 +1,8 @@
-239 hidden bugs
-one       caught 48 {"different":45,"money":2,"stopped":1} 
-copies    caught 47 {"different":44,"money":2,"stopped":1} 
-crowd     caught 70 {"different":66,"money":3,"stopped":1} by miner 34/16/5/15
-informed  caught 66 {"different":62,"money":3,"stopped":1} 
+240 hidden bugs
+one       caught 49 {"different":45,"money":2,"stopped":2} 
+copies    caught 48 {"different":44,"money":2,"stopped":2} 
+crowd     caught 71 {"different":66,"money":3,"stopped":2} by miner 35/16/5/15
+informed  caught 67 {"different":62,"money":3,"stopped":2} 
 crowd only 22, one only 0, chance of this if equal 0.0000
 crowd only 23, copies only 0, chance of this if equal 0.0000
 crowd only 6, informed only 2, chance of this if equal 0.2891

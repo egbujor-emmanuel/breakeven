@@ -32,7 +32,7 @@ export function Below() {
       <dl className="tricks">{TRICKS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </section>
     <section aria-labelledby="real"><h2 id="real">If a list breaks the real code</h2>
-      <p className="lede">That is the biggest find of all, and it stays private. The list is sealed, reported to the Bittensor team, and shown to the public only after a release fixes it.</p>
+      <p className="lede">That is the biggest find of all, and it stays private. The miner locks in only a fingerprint of the list and tells the Bittensor team in private. Once a release has fixed it, the miner opens the list and earns half a round.</p>
     </section>
   </>
 }

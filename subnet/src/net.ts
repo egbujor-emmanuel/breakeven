@@ -20,8 +20,34 @@ export const whole = (v: unknown): number => {
   return n
 }
 
+/** The last block made at or before a moment, or null while the chain has not passed that moment yet. */
+export async function blockAt(chain: Pick<Net, 'head' | 'madeAt'>, seconds: number): Promise<number | null> {
+  let block = await chain.head(),
+    made = await chain.madeAt(block)
+  if (made <= seconds) return null
+  while (made > seconds) {
+    if (block <= 1) throw new Error('that moment is before the first block')
+    block = Math.max(1, block - Math.max(1, Math.floor((made - seconds) / BLOCK)))
+    made = await chain.madeAt(block)
+  }
+  while ((await chain.madeAt(block + 1)) <= seconds) block++
+  return block
+}
+const BLOCK = 12
+
 export async function live(url: string, key?: KeyringPair): Promise<Net & { close(): Promise<void>; api: ApiPromise }> {
   const api = await ApiPromise.create({ provider: new WsProvider(url, 5_000), noInitWarn: true })
+  /** The chain as it stood at an earlier block. The last few are kept, because a round asks the same one many times. */
+  const kept = new Map<number, ReturnType<ApiPromise['at']>>(),
+    then = (block: number) => {
+      const have = kept.get(block)
+      if (have) return have
+      const fresh = api.rpc.chain.getBlockHash(block).then((h) => api.at(h))
+      fresh.catch(() => kept.delete(block))
+      kept.set(block, fresh)
+      if (kept.size > 8) kept.delete(kept.keys().next().value!)
+      return fresh
+    }
   return {
     api,
     close: () => api.disconnect(),
@@ -30,8 +56,7 @@ export async function live(url: string, key?: KeyringPair): Promise<Net & { clos
       if (!q) throw new Error(`the chain has no ${s}.${i}`)
       return (await q(...k)).toJSON()
     },
-    was: async (b, s, i, ...k) =>
-      (await ((await api.at(await api.rpc.chain.getBlockHash(b))).query[s] as any)[i](...k)).toJSON(),
+    was: async (b, s, i, ...k) => ((await then(b)).query[s] as any)[i](...k).then((v: any) => v.toJSON()),
     head: async () => (await api.rpc.chain.getHeader()).number.toNumber(),
     madeAt: async (b) => {
       const { block } = await api.rpc.chain.getBlock(await api.rpc.chain.getBlockHash(b)),

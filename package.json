@@ -13,13 +13,14 @@
   ],
   "scripts": {
     "releases": "node engine/src/get.ts",
-    "compare": "node engine/src/cli.ts",
+    "compare": "node subnet/src/compare.ts",
     "test": "npm test --workspace engine --workspace subnet --workspace site",
     "replay": "node subnet/src/replay.ts",
     "evidence": "node evidence/verify.ts",
     "miner": "node --disable-sigusr1 subnet/src/main.ts miner",
     "validator": "node --disable-sigusr1 subnet/src/main.ts validator",
     "watch": "node subnet/src/main.ts watch",
+    "collection": "node subnet/src/main.ts collection",
     "site": "npm run prepare-data --workspace site && npm run dev --workspace site",
     "ci:clean": "npm ci && npm run releases && npm test && npm run evidence"
   }

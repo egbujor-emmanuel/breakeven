@@ -1,7 +1,7 @@
 /** Did this list make the money stop adding up? */
 import type { Chain, Spec } from './chain.ts'
 import { ChainPanic } from './host.ts'
-import { play, type List, type Told } from './list.ts'
+import { LIMITS, play, type List, type Told } from './list.ts'
 import { gaps, holdings, differences, type Gap } from './rules.ts'
 import { NETS } from './world.ts'
 
@@ -65,6 +65,32 @@ export function judge(world: Chain, list: List, spec: Spec = world.spec, real?: 
     told,
     ms: performance.now() - t,
   }
+}
+/** How far the books of a release drift when nobody does anything. Zero on every sound release; 507 lost a little each block. */
+const drifts = new WeakMap<Chain, bigint>()
+export function standing(world: Chain): bigint {
+  const known = drifts.get(world)
+  if (known !== undefined) return known
+  const start = gaps(world, NETS).map((g) => g.off),
+    c = world.fork()
+  let most = 0n
+  for (let i = 0; i < LIMITS.blocks + LIMITS.steps; i++) {
+    c.block()
+    gaps(c, NETS).forEach((g, n) => {
+      const off = g.off - start[n]!,
+        size = off < 0n ? -off : off
+      if (size > most) most = size
+    })
+  }
+  drifts.set(world, most)
+  return most
+}
+/** The judgement miners are paid by. On a release whose books drift by themselves, only more than that drift counts; otherwise every list would look like a find. */
+export function fair(world: Chain, list: List, spec: Spec = world.spec, real?: Real): Verdict {
+  const v = judge(world, list, spec, real)
+  if (v.why !== 'money') return v
+  const spare = standing(world)
+  return spare ? judge(world, list, spec, real, spare) : v
 }
 export function onReal(world: Chain, list: List): Real {
   const c = world.fork()

@@ -1,7 +1,7 @@
 /** An entry: up to 12 lists, squeezed, signed over to one miner and one round, and cut into the three locked boxes the chain allows. */
 import { createHash } from 'node:crypto'
 import { deflateRawSync, inflateRawSync } from 'node:zlib'
-import { LIMITS, type List } from '../../engine/src/list.ts'
+import { LIMITS } from '../../engine/src/list.ts'
 import { lock, ROOM } from './lock.ts'
 
 export const MAX_LISTS = 12,
@@ -26,8 +26,8 @@ function depth(text: string): number {
 }
 /** All the lists of an entry together. It keeps the work per miner the same however many lists they send, and rewards the short list. */
 export const BUDGET = 240
-const HEAD = 14,
-  SPACE = ROOM - HEAD
+export const HEAD = 14
+const SPACE = ROOM - HEAD
 /** Words every entry repeats. Both sides start from the same dictionary, so an entry only pays for what is new in it. Never change it: old entries need it. */
 const WORDS = Buffer.from(
   '[["Alice","Bob","Charlie","Dave","Eve","Ferdie","@Bob","@Alice_h2","@Alice_hk","@Bob_hk","@Charlie_hk","@Dave_hk","@Ferdie_hk","@Eve_hk","balances.transferKeepAlive","crowdloan.create","crowdloan.contribute","crowdloan.finalize","lending.openShortWithRootStake","lending.openBuyLong","lending.closeBuyLongV2","lending.openLong","lending.closeLong","lending.openShort","lending.closeShort","subtensorModule.setChildren","subtensorModule.setWeights","subtensorModule.registerNetwork","subtensorModule.burnedRegister","subtensorModule.startCall","subtensorModule.swapHotkey","subtensorModule.claimRoot","subtensorModule.stakeIntoBasket","subtensorModule.redeemBasket","subtensorModule.unstakeAllAlpha","subtensorModule.unstakeAll","subtensorModule.lockStake","subtensorModule.moveLock","subtensorModule.addStakeBurn","subtensorModule.burnAlpha","subtensorModule.transferStake","subtensorModule.swapStakeLimit","subtensorModule.removeStakeFullLimit","subtensorModule.removeStake","subtensorModule.addStake",2,3,"000000000",null,true,false,0],["wait",7]],[["Eve","subtensorModule.',
@@ -39,7 +39,7 @@ const author = (hotkey: string): Buffer =>
     .digest()
     .subarray(0, 8)
 
-export function pack(lists: readonly List[], round: number, hotkey: string): Buffer[] {
+export function pack(lists: readonly unknown[], round: number, hotkey: string): Buffer[] {
   if (!lists.length || lists.length > MAX_LISTS) throw new Error(`an entry holds 1 to ${MAX_LISTS} lists`)
   const body = deflateRawSync(Buffer.from(JSON.stringify(lists)), { level: 9, dictionary: WORDS }),
     n = Math.ceil(body.length / SPACE)
@@ -87,5 +87,5 @@ export function unpack(boxes: readonly Uint8Array[], round: number, hotkey: stri
     return no(`an entry holds 1 to ${MAX_LISTS} lists`)
   return lists
 }
-export const locked = (lists: readonly List[], round: number, hotkey: string, number: number): string[] =>
+export const locked = (lists: readonly unknown[], round: number, hotkey: string, number: number): string[] =>
   pack(lists, round, hotkey).map((b) => '0x' + lock(b, number).toString('hex'))

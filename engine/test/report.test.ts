@@ -24,8 +24,8 @@ test('the shortest list keeps only the steps that matter', () => {
   assert.deepEqual(
     shortest(l, (x) => x.some((s) => s[1] === 'a.y') && x.some((s) => s[0] === 'wait')),
     [
-      ['wait', 1],
       ['Dave', 'a.y'],
+      ['wait', 1],
     ],
   )
   assert.deepEqual(
@@ -38,6 +38,16 @@ test('the shortest list keeps only the steps that matter', () => {
       ['Bob', 'a.z'],
     ],
   )
+})
+test('a long list is cut in big pieces, so finding the two steps that matter takes few tries', () => {
+  const l: List = Array.from({ length: 24 }, (_, i): List[number] => ['Eve', `a.n${i}`])
+  let tries = 0
+  const short = shortest(l, (x) => (tries++, x.some((s) => s[1] === 'a.n3') && x.some((s) => s[1] === 'a.n17')))
+  assert.deepEqual(
+    short.map((s) => s[1]),
+    ['a.n3', 'a.n17'],
+  )
+  assert.ok(tries <= 24, `${tries} tries`)
 })
 test('one bad book or one stopped chain outranks everything else', () => {
   const moved = { ...same, changes: [{ who: 'Dave', what: 'coins', before: 1n, after: 2n }] },

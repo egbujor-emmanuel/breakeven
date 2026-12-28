@@ -1,7 +1,7 @@
 /** A starter miner that looks for lists on its own: it changes old lists a little and keeps those that feel hiding places the public collection never touches.
  *  A person who knows one corner of Bittensor should beat it by adding their own starting lists. */
 import type { Chain, Spec } from '../../engine/src/chain.ts'
-import { judge } from '../../engine/src/judge.ts'
+import { fair } from '../../engine/src/judge.ts'
 import { lengthOf, type List } from '../../engine/src/list.ts'
 import type { Hideout } from '../../engine/src/planted.ts'
 import { actions, mutate, randomList, rng } from '../../engine/src/random.ts'
@@ -67,7 +67,7 @@ export function search(o: {
     const felt = hide.felt(world, list),
       fresh = new Set([...felt].filter((p) => !old.has(p)))
     if (![...fresh].some((p) => !seen.has(p))) continue
-    if (judge(world, list, spec).caught) {
+    if (fair(world, list, spec).caught) {
       jackpot.push(list)
       continue
     }

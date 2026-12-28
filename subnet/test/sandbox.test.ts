@@ -83,7 +83,7 @@ test("the search for new lists runs in a player too, so strangers' lists never p
 test('a player that never finishes is stopped', async () => {
   await assert.rejects(new Team(1, code, 3, at('./fixtures/sleeper.ts')).open(), /longer than 3 seconds/)
 })
-test('a list pays in the round it was made for: sent again later by anybody, it earns nothing, even if it had not been paid', async () => {
+test('a list that is already in the collection earns nothing, whoever sends it', async () => {
   const lists = [
     [
       ['Eve', 'lending.openShort', 2, 300000000, 200000000000, 0],
@@ -104,22 +104,12 @@ test('a list pays in the round it was made for: sent again later by anybody, it 
     known,
     entries: [{ miner, block: 1, index: 0, lists }],
   })
-  const one = await playRound(round('first', 5, []), 100)
-  assert.deepEqual(one.joins.map((j) => j.list).sort(), [0, 1], 'both lists join, paid or not')
   const [copied, fresh] = await Promise.all([
-    playRound(
-      round(
-        'second',
-        9,
-        one.joins.map((j) => lists[j.list]),
-      ),
-      100,
-      1,
-    ),
+    playRound(round('second', 9, lists), 100, 1),
     playRound(round('second', 9, []), 100, 1),
   ])
   assert.ok(fresh.paid.length > 0, 'the same lists would have been paid if they were new')
-  assert.deepEqual([copied.paid, copied.joins], [[], []])
+  assert.deepEqual(copied.paid, [])
 })
 test('an entry that kills the player is void, and everybody else is still scored', async () => {
   const entry = (miner: number, ...lists: unknown[]) => ({ miner, block: miner, index: 0, lists }),
@@ -244,4 +234,43 @@ test("an entry gets a fixed amount of a validator's time: lists past the budget 
     100,
   )
   assert.deepEqual(a.void, [{ miner: 7, list: 3, why: 'the entry is longer than 240 blocks' }])
+})
+const waiting = (known: any[], ...lists: any[][]) =>
+  playRound(
+    {
+      seed: 'release',
+      quota: 2,
+      tries: 2,
+      code,
+      known,
+      entries: lists.map((l, i) => ({ miner: i + 1, block: i + 1, index: 0, lists: l })),
+      release: { old: 'old', new: 'new' },
+    },
+    60,
+    1,
+    at('./fixtures/fragile.ts'),
+  )
+test('showing that a waiting release is worse than anybody knew earns a sixth of the round for each step worse, once', async () => {
+  const worse = [['worse']],
+    fine = [['wait', 1]],
+    a = await waiting([], [fine], [worse], [worse])
+  assert.deepEqual(a.release, {
+    before: 'same',
+    raised: [
+      { level: 'money moves', miner: 2, list: 0 },
+      { level: 'books off', miner: 2, list: 0 },
+    ],
+  })
+  const share = new Map(a.shares)
+  assert.equal(share.get(3), undefined, 'the second to say so earns nothing')
+  assert.ok(Math.abs(share.get(2)! - 2 / 6) < 1e-9)
+  assert.ok(Math.abs(share.get(1)! - 4 / 6) < 1e-9, 'the hidden mistakes share what is left')
+  assert.deepEqual((await waiting([worse], [worse])).release, { before: 'books off', raised: [] }, 'already known')
+})
+test('a list that stops the player on the waiting release costs nobody the round', async () => {
+  const a = await waiting([], [[['dies on the release']]], [[['worse']]])
+  assert.deepEqual(
+    a.release!.raised.map((r) => r.miner),
+    [2, 2],
+  )
 })

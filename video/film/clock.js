@@ -57,7 +57,17 @@
     pointer.firstChild.style.opacity = press > 0 && press < 1 ? String(1 - press) : '0';
     pointer.firstChild.style.transform = `scale(${0.35 + press})`;
   };
+  const PAD = '#dce8dd', FONT = "'Familjen Grotesk Variable', Head, sans-serif", parts = {};
+  const part = (id, css) => { let e = parts[id]; if (!e?.isConnected) { e = parts[id] = document.createElement('div'); e.style.cssText = 'position:fixed;z-index:2147483600;pointer-events:none;margin:0;color:#14342b;white-space:nowrap;font-family:' + FONT + ';font-weight:600;line-height:1.15;letter-spacing:0;' + css; document.documentElement.append(e); } return e; };
+  const write = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   window.__film = {
+    /** `bands`: keeps the page out of the two strips where the words stand. */
+    words({ chapter = '', step = null, caption = '', bands = false }) {
+      if (bands) { part('top', `left:0;right:0;top:0;height:5.2vw;background:${PAD};z-index:2147483590;`); part('foot', `left:0;right:0;bottom:0;height:4.7vw;background:${PAD};z-index:2147483590;`); }
+      write(part('chapter', 'left:6.56vw;top:2vw;font-size:1.72vw;'), chapter); write(part('caption', 'left:50%;bottom:1.5vw;transform:translateX(-50%);font-size:1.95vw;'), caption);
+      const s = part('step', 'left:50%;top:1.45vw;transform:translateX(-50%);display:flex;align-items:center;gap:.8vw;font-size:2.15vw;'), want = step ? step.join(' ') : ''; if (s.dataset.now === want) return; s.dataset.now = want; s.replaceChildren(); if (!step) return;
+      const disc = document.createElement('b'), name = document.createElement('span'); disc.textContent = step[0]; name.textContent = step[1]; disc.style.cssText = 'display:grid;place-items:center;width:1.42em;height:1.42em;border-radius:50%;background:#d9a520;font-weight:600;line-height:1'; s.append(disc, name);
+    },
     log, now: () => time,
     step(ms, cursor) {
       const end = time + ms;

@@ -2,10 +2,11 @@
 import type { Spec } from '../../engine/src/chain.ts'
 import type { Chain } from '../../engine/src/chain.ts'
 import { callOf, checkList, lengthOf, type List } from '../../engine/src/list.ts'
-import { judge } from '../../engine/src/judge.ts'
+import { fair } from '../../engine/src/judge.ts'
 import { closes, closeTime, openRound, STEP } from './clock.ts'
 import { BUDGET, locked, MAX_LISTS } from './entry.ts'
 import type { Net } from './net.ts'
+import type { Opening, Sealing } from './reports.ts'
 
 /** Lists that already break the real code must never go out as an ordinary entry: they are worth far more, and they are dangerous. */
 export function sortOut(
@@ -18,17 +19,17 @@ export function sortOut(
     try {
       const l = checkList(spec, raw)
       for (const s of l) if (s[0] !== 'wait') callOf(spec, s)
-      ;(judge(world, l, spec).caught ? out.jackpot : out.send).push(l)
+      ;(fair(world, l, spec).caught ? out.jackpot : out.send).push(l)
     } catch (e: any) {
       out.bad.push(String(e.message))
     }
   return out
 }
 /** The first lists that fit in one entry. The rest would be thrown out by validators anyway. */
-export function fits(lists: readonly List[]): List[] {
+export function fits(lists: readonly List[], room = MAX_LISTS): List[] {
   let left = BUDGET
   const out: List[] = []
-  for (const l of lists.slice(0, MAX_LISTS)) {
+  for (const l of lists.slice(0, room)) {
     if (lengthOf(l) > left) break
     left -= lengthOf(l)
     out.push(l)
@@ -42,13 +43,15 @@ export async function sendEntry(
   hotkey: string,
   lists: readonly List[],
   now = Date.now() / 1000,
+  notes: readonly (Sealing | Opening)[] = [],
 ): Promise<{ round: number; answer: string; bytes: number }> {
   const round = openRound(now),
     left = closeTime(round) - now
   if (left > STEP * 3 - QUIET)
     throw new Error(`wait ${Math.ceil(left - (STEP * 3 - QUIET))} seconds: validators are still reading the last round`)
   if (left < LATEST) throw new Error('too close to the end of this round; wait for the next one')
-  const boxes = locked(fits(lists), round, hotkey, closes(round)),
+  const about = notes.slice(0, MAX_LISTS),
+    boxes = locked([...about, ...fits(lists, MAX_LISTS - about.length)], round, hotkey, closes(round)),
     fields = boxes.map((encrypted) => ({ TimelockEncrypted: { encrypted, revealRound: closes(round) } }))
   return {
     round,

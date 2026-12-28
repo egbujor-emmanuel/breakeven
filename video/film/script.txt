@@ -1,0 +1,18 @@
+# id: what George says. A bar ends a caption. {shown=spoken} writes a number the short way.
+p1: This is Dave. He borrows {12 TAO=twelve TAO},|and puts down {30=thirty} coins.|He pays it all back.|And his {30=thirty} coins never return.
+p2: This is Bittensor's real code,|with one mistake we hid in it.|One wrong comparison, and nobody notices|until somebody tries exactly that.
+p3: So two people have a problem.|The keyholder has to sign the new code.|December brought {13=thirteen} releases in four weeks.|{6=Six} of the last {11=eleven} went live|within half an hour of being proposed.|And Dave can't tell what the new code|does to his coins.
+h1: Breakeven checks it before anyone signs,|in three steps.|Step one: write down what people do|with their money, as short lists.|Stake, borrow, pay back, wait.
+h2: Step two: play every list twice.|Once on the old release,|and once on the new one.
+h3: Step three: compare.|Do the books still balance,|and whose money changes?
+k1: Here's how a keyholder uses it.|One: run one command,|with the old release and the new one.
+k2: Two: read one page.|This is a real upgrade from December.|The old books were slightly out.|The new ones are exact.
+k3: Three: decide.|Here, the books balance on every list.|When they don't, the first words are:|ask first.
+m1: Here's how a miner earns.|One: write a few lists,|and lock them on the chain|until a public random number arrives.
+m2: Two: the number opens every entry,|and picks the mistakes to hide|in copies of the real code.
+m3: Three: the first list to catch a mistake|gets paid.|Copy somebody's entry, and it's thrown out.|Send a hundred identities,|and a mistake still pays once.
+m4: It's running on Bittensor's test network,|with our own validator and {4=four} miners.|In this round they caught|{4=four} of the {30=thirty} hidden mistakes.
+m6: And the chain has paid|all {4=four} miners.
+m5: And knowledge pays. With the same budget,|a general tool caught {49=forty-nine} hidden mistakes.|Four specialists caught {71=seventy-one}.
+t1: You can try it yourself.|Change the person, change the amount,|and press play. No wallet.|Then send anybody the link.
+t2: Breakeven. Before the code changes,|check that the money still adds up.

@@ -18,16 +18,45 @@ async function fetched(url: string): Promise<Uint8Array> {
   if (b.length > BIG) throw new Error(`${url} is far larger than any release`)
   return b
 }
-export async function get(version: string, dir: string, from = FROM): Promise<'already here' | 'downloaded'> {
-  if (!/^v\d{1,5}$/.test(version)) throw new Error(`${version.slice(0, 20)} is not a release name such as v603`)
-  const file = path.join(dir, `${version}.wasm`)
-  if (fs.existsSync(file)) return 'already here'
-  const want = String(
-      JSON.parse(new TextDecoder().decode(await fetched(`${from}/${version}/subtensor-digest.json`))).sha256,
-    ).replace(/^0x/, ''),
-    raw = await fetched(`${from}/${version}/subtensor.wasm`)
-  if (sha(raw) !== want) throw new Error(`${version} does not match the team's fingerprint, so it was not saved`)
+/** What the team publishes about a release. `onChain`: the fingerprint the chain itself keeps of the code it runs. `unpacked`: of the file kept here. */
+export interface Official {
+  name: string
+  version: number
+  sha256: string
+  unpacked: string | null
+  onChain: string | null
+  /** When the team built it, in seconds. */
+  built: number | null
+}
+const bare = (h: unknown): string | null => (typeof h === 'string' ? h.replace(/^0x/, '').toLowerCase() : null)
+/** Reads the team's fingerprints for a release. They never change, so they are kept after the first time. */
+export async function official(name: string, dir: string, from = FROM): Promise<Official> {
+  if (!/^v\d{1,5}$/.test(name)) throw new Error(`${name.slice(0, 20)} is not a release name such as v603`)
+  const kept = path.join(dir, `${name}.digest.json`)
+  if (fs.existsSync(kept)) return JSON.parse(fs.readFileSync(kept, 'utf8'))
+  const d = JSON.parse(new TextDecoder().decode(await fetched(`${from}/${name}/subtensor-digest.json`))),
+    files = d.runtimes ?? d.info?.runtimes,
+    sha256 = bare(d.sha256)
+  if (!sha256) throw new Error(`${name} was published without a fingerprint`)
+  const out: Official = {
+    name,
+    version: Number(name.slice(1)),
+    sha256,
+    unpacked: bare(files?.compact?.sha256),
+    onChain: bare(files?.compressed?.blake2_256),
+    built: Number.isFinite(Date.parse(d.tmsp)) ? Date.parse(d.tmsp) / 1000 : null,
+  }
   fs.mkdirSync(dir, { recursive: true })
+  fs.writeFileSync(kept, JSON.stringify(out))
+  return out
+}
+/** Puts a release in the folder. A copy that is already there is checked again when the team published its fingerprint. */
+export async function get(name: string, dir: string, from = FROM): Promise<'already here' | 'downloaded'> {
+  const want = await official(name, dir, from),
+    file = path.join(dir, `${name}.wasm`)
+  if (fs.existsSync(file) && (!want.unpacked || sha(fs.readFileSync(file)) === want.unpacked)) return 'already here'
+  const raw = await fetched(`${from}/${name}/subtensor.wasm`)
+  if (sha(raw) !== want.sha256) throw new Error(`${name} does not match the team's fingerprint, so it was not saved`)
   fs.writeFileSync(file + '.part', unpack(raw))
   fs.renameSync(file + '.part', file)
   return 'downloaded'

@@ -6,17 +6,21 @@ import { Runtime } from '../../engine/src/runtime.ts'
 import { Spec, type Chain } from '../../engine/src/chain.ts'
 import { makeWorld } from '../../engine/src/world.ts'
 import { Hideout } from '../../engine/src/planted.ts'
-import { judge, onReal } from '../../engine/src/judge.ts'
+import { fair, onReal } from '../../engine/src/judge.ts'
 import { callOf, checkList, lengthOf, type List } from '../../engine/src/list.ts'
-import { compare } from '../../engine/src/release.ts'
-import { verdict, type Verdict } from '../../engine/src/report.ts'
+import { compare, type Compared } from '../../engine/src/release.ts'
+import { page, report, verdict, type Named, type Side, type Verdict } from '../../engine/src/report.ts'
 import { BUDGET } from './entry.ts'
+import { freeze, thaw } from './frozen.ts'
+import { isNote } from './reports.ts'
 import { search } from './search.ts'
 
 /** What a list does on the real code, in plain JSON, so any player can pick up where another left off. */
 export type Truth = { work: number; held: [string, string][] }
 /** `felt`: the hiding places where a mistake would change at least one number during this list. */
-export type Look = { bad: string } | { alarm: string } | { list: List; felt: number[] }
+export type Look = { aside: true } | { bad: string } | { alarm: string } | { list: List; felt: number[] }
+/** A release file: its name and fingerprint. */
+type File = Omit<Side, 'version'>
 export interface Questions {
   /** Load the live code. */
   open: { ask: { code: string }; answer: { places: number } }
@@ -26,6 +30,14 @@ export interface Questions {
   /** Does this list notice the mistake hidden at this place? */
   catch: { ask: { place: number; list: List; truth: Truth | null }; answer: { caught: boolean; truth: Truth } }
   name: { ask: { place: number }; answer: { where: string; bug: string } }
+  /** Did this list break the older code, and does it no longer break the newer? */
+  fixed: { ask: { old: string; new: string; list: List }; answer: boolean }
+  /** The same list on two releases, and then the whole page for a keyholder. Both answers are frozen text (frozen.ts). */
+  row: { ask: { old: string; new: string; list: List }; answer: string }
+  page: {
+    ask: { old: string; new: string; from: File; to: File; lists: Named[]; rows: string[]; started: number }
+    answer: { report: string; text: string }
+  }
   level: { ask: { old: string; new: string; list: List }; answer: Verdict }
   /** A miner looks for new lists. It plays the public collection, which strangers wrote, so it happens here too. */
   search: {
@@ -55,6 +67,7 @@ class Player {
   entry({ lists }: { lists: unknown[] }): Look[] {
     let left = BUDGET
     return lists.map((raw) => {
+      if (isNote(raw)) return { aside: true }
       let list: List
       try {
         list = checkList(this.spec, raw)
@@ -64,7 +77,7 @@ class Player {
       } catch (x: any) {
         return { bad: String(x.message).slice(0, 200) }
       }
-      const real = judge(this.world, list, this.spec)
+      const real = fair(this.world, list, this.spec)
       if (real.caught) {
         left += lengthOf(list)
         return { alarm: real.why! }
@@ -76,9 +89,9 @@ class Player {
   felt({ list }: { list: List }): number[] {
     return this.plays(list) ? [...this.hide.felt(this.world, list)] : []
   }
-  private plays(list: List): boolean {
+  private plays(list: List, spec = this.spec): boolean {
     try {
-      for (const s of checkList(this.spec, list)) if (s[0] !== 'wait') callOf(this.spec, s)
+      for (const s of checkList(spec, list)) if (s[0] !== 'wait') callOf(spec, s)
       return true
     } catch {
       return false
@@ -88,7 +101,7 @@ class Player {
     if (this.broken?.place !== place) this.broken = { place, spec: this.hide.planted(place) }
     const real = truth ? { work: truth.work, held: new Map(truth.held) } : onReal(this.world, list)
     return {
-      caught: judge(this.world, list, this.broken.spec, real).caught,
+      caught: fair(this.world, list, this.broken.spec, real).caught,
       truth: truth ?? { work: real.work, held: [...real.held] },
     }
   }
@@ -113,14 +126,41 @@ class Player {
     const s = this.hide.sites[place]!
     return { where: s.name, bug: s.kind }
   }
-  async level({ old, new: next, list }: Questions['level']['ask']): Promise<Verdict> {
+  private async both(old: string, next: string): Promise<{ old: Spec; next: Spec; world: Chain }> {
     const key = `${old}\n${next}`
     if (this.pair?.key !== key) {
       const a = await load(old),
         b = await load(next)
       this.pair = { key, old: a.spec, next: b.spec, world: makeWorld(a.spec, true) }
     }
-    return verdict([compare(this.pair.world, this.pair.old, this.pair.next, list)])
+    return this.pair
+  }
+  async level({ old, new: next, list }: Questions['level']['ask']): Promise<Verdict> {
+    const p = await this.both(old, next)
+    return verdict([compare(p.world, p.old, p.next, list)])
+  }
+  async fixed({ old, new: next, list }: Questions['fixed']['ask']): Promise<boolean> {
+    const p = await this.both(old, next),
+      plays = (spec: Spec) => this.plays(list, spec)
+    if (!plays(p.old) || !fair(p.world, list, p.old).caught) return false
+    return !plays(p.next) || !fair(makeWorld(p.next, true), list, p.next).caught // an action that is gone can do no harm
+  }
+  async row({ old, new: next, list }: Questions['row']['ask']): Promise<string> {
+    const p = await this.both(old, next)
+    return freeze(compare(p.world, p.old, p.next, list))
+  }
+  async page(q: Questions['page']['ask']): Promise<Questions['page']['answer']> {
+    const p = await this.both(q.old, q.new),
+      side = (f: File, spec: Spec) => ({ ...f, version: Number((spec.api.consts.system!.version as any).specVersion) }),
+      r = report(
+        p.world,
+        p.old,
+        p.next,
+        q.lists,
+        q.rows.map((x) => thaw(x) as Compared),
+      ),
+      seconds = (Date.now() - q.started) / 1000
+    return { report: freeze(r), text: page(r, side(q.from, p.old), side(q.to, p.next), seconds, p.next) }
   }
 }
 if (import.meta.main) {

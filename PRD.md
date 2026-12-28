@@ -22,13 +22,13 @@ Miners send short lists of ordinary money actions; validators play them on a pri
 4. **Hide.** The same random number shuffles every hiding place in the money code. Validators walk that order and hide one small bug at each place where it would change at least one number during some list. A round hides up to 40 this way and stops early once 8 have been caught. One play per list settles that for every place at once, exactly, so validators never waste time on bugs a list cannot catch.
 5. **Play.** Each list runs on the real code and on the broken copies. A bug counts as caught when the books stop adding up, somebody ends up with different money, or the chain stops.
 6. **Pay.** The first 8 bugs that somebody catches pay one eighth each. A bug pays once, to the earliest committed list that catches it, and only if the public collection of old lists does not already catch it.
-7. **Keep.** Every sound list the chain opened joins the public collection, which any developer can run against the next release.
+7. **Keep.** Every sound list the chain opened joins the public collection. Nobody keeps it for the others: every validator works it out from the chain's own history, so all of them hold the same one (`npm run collection`). `npm run compare` plays all of it on the next release.
 
 ## 4. Why the scoring is hard to cheat
 
 | Attempt | What happens |
 |---|---|
-| Copy another miner | Entries are locked until the close, and each box names its author, so a copied box is void. Once a round is open, all its sound lists are in the public collection and earn nothing, even the ones that were not paid |
+| Copy another miner | Entries are locked until the close, and each box names its author, so a copied box is void. Once a round is open, all its sound lists are in the public collection, and what the collection catches earns nothing, even if that list was never paid |
 | Run many identities | A bug pays once, however many identities catch it |
 | Guess the hidden bugs | They are chosen by a public random number that does not exist until entries are closed |
 | Validator tells a friend | The validator does not know the bugs before the close either |
@@ -41,24 +41,26 @@ If no list catches a hidden bug, its share goes to the owner key, which the chai
 
 Half the hidden bugs go only to places the public collection has never touched. Without this, a growing collection would leave nothing to earn; with it, a miner who opens new ground is paid for exactly that.
 
-When a release is waiting to be signed, up to half the round goes to it. The first miner whose list shows the release is worse than the public collection already shows (money moves, books off, chain stops) earns one sixth for each level.
+When a release is waiting to be signed, up to half the round goes to it. The first miner whose list shows the release is worse than the public collection already shows (money moves, books off, chain stops) earns one sixth of the round for each level. The hidden bugs share what is left.
 
 ## 5. When a list breaks the real code
 
 This is the jackpot and the danger. The list must not become a public recipe.
 
-1. The miner runs the same free engine locally, so it knows first.
-2. It locks the list with the Bittensor team's public key and commits the hash on chain, which fixes who was first.
-3. Validators see only that a locked report exists.
-4. When a release fixes the problem, the list is opened. Anyone can check that it breaks the old release and passes the new one. That check releases the reward. No one has to be trusted, including us.
+1. The miner runs the same free engine locally, so it knows first. Its program keeps the list in a private file and never sends it as an ordinary entry, because the chain opens those to everybody.
+2. It puts only a fingerprint of the list, the miner's name and a secret number into its next entry. The chain records who had it and when.
+3. The miner tells the Bittensor team in private. That is the only way to earn: nothing is paid until a release fixes it.
+4. When a release does, the miner's program opens the list. Every validator plays it on the code that ran before and on the code that runs now. If it broke the first, no longer breaks the second, and was locked in before the fixed code was built, it earns half that round. Each release pays one such find. No one has to be trusted, including us.
 
-If an ordinary entry turns out to break the real code, the validator software withholds the list from every public record and seals it the same way.
+A list that breaks the real code and is sent open anyway earns nothing, and the validator leaves it out of every record it writes. The chain has already shown it by then; no software can undo that, which is why the miner's program refuses to send it.
 
 ## 5b. Comparing two releases
 
 Two copies of the same practice network, not a copy of everybody's real accounts. One keeps the old release, one takes the upgrade the way the real network does, one-off work included. The same list plays on both. The report names everyone whose money differs, every action that now gets a different answer, and any book that moved.
 
-Checked against history: between v507 and v508 it finds the team's own 16 December fix (books 148 and 150 units out become exactly 0). Between v602 and v603 it reports nothing on all 21 lists. Between v600 and v601 it reports two actions that cost slightly more; that release announced tunable fees.
+Checked against history: between v507 and v508 it finds the team's own 16 December fix (books 148 and 150 units out become exactly 0). Between v602 and v603 it reports nothing. Between v600 and v601 the miners' lists find that release's main money change, which our own lists missed: a loan that was allowed is now refused, and some fees went up. The team had announced both.
+
+The lists come from strangers and this may be a keyholder's own computer, so they only ever run inside the same locked-down players the validator uses.
 
 The code is public on GitHub before the proposal. Never say nobody could have looked earlier.
 
@@ -90,6 +92,7 @@ All read from the chain's own state after every block.
 - Every attack in section 4 has a named test.
 - A live test network subnet with at least one validator and several miners, scored by this mechanism.
 - An outside check: the collection offered to the Bittensor team as a regression pack.
+- The miners' lists show something on a real release that our own lists did not.
 
 ## 9. Who pays when emissions stop
 

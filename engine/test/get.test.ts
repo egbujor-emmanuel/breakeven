@@ -22,10 +22,15 @@ test('a release that does not match its fingerprint is never saved', async (t) =
     fs.rmSync(dir, { recursive: true })
   })
   await assert.rejects(get('v1', dir, from), /does not match/)
-  assert.deepEqual(fs.readdirSync(dir), [])
+  assert.deepEqual(fs.readdirSync(dir), ['v1.digest.json'])
   body = good
   assert.equal(await get('v1', dir, from), 'downloaded')
   assert.deepEqual(fs.readFileSync(path.join(dir, 'v1.wasm')), good)
   assert.equal(await get('v1', dir, from), 'already here')
   await assert.rejects(get('../v1', dir, from), /not a release name/)
+  // With the fingerprint of the unpacked file published too, a copy that was changed afterwards is replaced.
+  fs.writeFileSync(path.join(dir, 'v2.digest.json'), JSON.stringify({ name: 'v2', sha256: digest, unpacked: digest }))
+  fs.writeFileSync(path.join(dir, 'v2.wasm'), 'altered later')
+  assert.equal(await get('v2', dir, from), 'downloaded')
+  assert.deepEqual(fs.readFileSync(path.join(dir, 'v2.wasm')), good)
 })

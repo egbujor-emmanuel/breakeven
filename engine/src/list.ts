@@ -62,7 +62,8 @@ export function checkList(spec: Spec, raw: unknown): List {
       continue
     }
     if (!isPerson(s[0])) fail(`nobody here is called ${s[0].slice(0, 40)}`)
-    const [pallet = '', call = ''] = String(s[1]).split('.')
+    const [pallet = '', call = '', ...more] = String(s[1]).split('.')
+    if (more.length) fail('an action is written pallet.action')
     const f: any =
       (OPEN_PALLETS as readonly string[]).includes(pallet) && Object.hasOwn(spec.api.tx[pallet] ?? {}, call)
         ? (spec.api.tx[pallet] as any)[call]

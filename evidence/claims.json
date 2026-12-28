@@ -8,5 +8,5 @@
   {"claim": "Over 11 releases the middle wait was 22 minutes and 8 were live within the hour", "file": "evidence/releases/signing-window.txt", "check": "window"},
   {"claim": "A browser and Node reach the same state", "file": "evidence/browser/same-answer.txt", "contains": ["e607a4bd"]},
   {"claim": "Lighthouse 100 in four categories", "file": "evidence/site/lighthouse.json", "check": "lighthouse"},
-  {"claim": "Specialists caught 70 of 239 hidden bugs, a general tool 48, with the same budget", "file": "evidence/contest-2/result.txt", "contains": ["239 hidden bugs", "one       caught 48", "copies    caught 47", "crowd     caught 70", "informed  caught 66", "crowd only 22, one only 0"]}
+  {"claim": "Specialists caught 71 of 240 hidden bugs, a general tool 49, with the same budget", "file": "evidence/contest-2/result.txt", "contains": ["240 hidden bugs", "one       caught 49", "copies    caught 48", "crowd     caught 71", "informed  caught 67", "crowd only 22, one only 0"]}
 ]

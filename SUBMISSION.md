@@ -22,7 +22,7 @@ NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the 
 | Incentive mechanism | 30 | Entries are locked until a random number arrives, and the same number hides the mistakes, so nobody knows the answers early, including us. Each mistake pays once. Unearned shares are burned. Half the mistakes go where the collection has never been, so there is always something new to earn. Every attack has a named test in [THREAT_MODEL.md](THREAT_MODEL.md) |
 | Technical execution | 25 | Live on subnet 809. The chain itself opens entries and votes. The engine runs Bittensor's released code in Node and in a browser. A full round is rehearsed on the real v603 code in the tests |
 | Market relevance | 15 | Every Bittensor release needs this answer before it is signed. The report on 507 to 508 shows the team's own December fix working |
-| Suitability for Bittensor | 10 | Knowing the chain is what earns: with the same budget, four specialists we wrote caught 70 of 239 hidden mistakes and a general tool 48 ([evidence/contest-2](evidence/contest-2)). A subnet is a way to pay many people who each know one corner |
+| Suitability for Bittensor | 10 | Knowing the chain is what earns: with the same budget, four specialists we wrote caught 71 of 240 hidden mistakes and a general tool 49 ([evidence/contest-2](evidence/contest-2)). A subnet is a way to pay many people who each know one corner |
 | Scalability and economic sustainability | 10 | Every entry has the same size limit, so each extra miner costs a validator about 23 seconds a round on a small laptop, which leaves room for more than 100 miners there ([measured](evidence/scale/README.md)). Customers pay for private rounds; see below |
 | Go-to-market | 10 | See below |
 

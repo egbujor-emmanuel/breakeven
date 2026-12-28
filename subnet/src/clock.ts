@@ -6,3 +6,7 @@ export const closes = (k: number): number => k * STEP
 export const closeTime = (k: number): number => timeOf(closes(k))
 /** The round that is open for entries now. */
 export const openRound = (now = Date.now() / 1000): number => Math.floor((roundAt(now) - 1) / STEP) + 1
+/** Everybody reads a round at the same moment: the chain as it stood four minutes after the close. The chain opens entries about 24 seconds after it.
+ *  A validator that is early, late or new therefore sees exactly the same entries. */
+export const GRACE = 240
+export const readTime = (k: number): number => closeTime(k) + GRACE
