@@ -1,16 +1,18 @@
-/** Starts players with nothing they could steal or damage: no keys, no environment, read-only access to this repo. */
+/** Starts players with nothing they could steal or damage: no keys, no environment, read-only access to the code they run. */
 import { spawn } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Do, Questions } from './player.ts'
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url))), MAX_ANSWER = 8 << 20, ROOM = 700 * 2 ** 20, PLAYER = fileURLToPath(new URL('./player.ts', import.meta.url))
+/** What a player needs to read. The rest of the folder stays shut, above all `private`, where lists that break the real chain are kept. */
+const READS = ['engine', 'subnet', 'node_modules', 'runtimes'].map((d) => path.join(ROOT, d, '*')).concat(path.join(ROOT, 'package.json')).map((f) => `--allow-fs-read=${f}`)
 interface Waiting { done(v: any): void; fail(e: Error): void }
-export interface Process { ask(question: unknown): Promise<any>; stop(why?: string): void }
+export interface Process { ask(question: unknown): Promise<any>; stop(why?: string): void; readonly dead: boolean }
 
 /** One locked-down process. It answers one question at a time; anything unexpected ends it. */
 export function start(script: string): Process {
-  const p = spawn(process.execPath, ['--permission', `--allow-fs-read=${path.join(ROOT, '*')}`, '--max-old-space-size=1500', '--disable-warning=ExperimentalWarning', script], { cwd: ROOT, env: process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot ?? '' } : {}, stdio: ['pipe', 'pipe', 'pipe'] })
+  const p = spawn(process.execPath, ['--permission', ...READS, '--max-old-space-size=1500', '--disable-warning=ExperimentalWarning', script], { cwd: ROOT, env: process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot ?? '' } : {}, stdio: ['pipe', 'pipe', 'pipe'] })
   let out = '', err = '', waiting: Waiting | null = null, over: Error | null = null
   const stop = (why = 'stopped') => { over ??= new Error(why); p.kill(); waiting?.fail(over); waiting = null }
   p.stdout.setEncoding('utf8').on('data', (d: string) => {
@@ -19,11 +21,13 @@ export function start(script: string): Process {
     try { w.done(JSON.parse(line)) } catch { w.fail(new Error('the player did not answer in JSON')) }
   })
   p.stderr.on('data', (d) => { if (err.length < 4000) err += d }); p.stdin.on('error', () => {}); p.on('error', (e) => stop(e.message)); p.on('close', (code) => stop(`the player stopped (${code}): ${err.slice(0, 600)}`))
-  return { stop, ask: (question) => new Promise((done, fail) => { if (over) return fail(over); if (waiting) return fail(new Error('one question at a time')); waiting = { done, fail }; p.stdin.write(JSON.stringify(question) + '\n') }) }
+  return { stop, get dead() { return over !== null }, ask: (question) => new Promise((done, fail) => { if (over) return fail(over); if (waiting) return fail(new Error('one question at a time')); const line = JSON.stringify(question) + '\n'; waiting = { done, fail }; p.stdin.write(line) }) }
 }
 /** As many players as this computer has spare cores and memory for. */
 export const spare = (): number => Math.max(1, Math.min(os.availableParallelism() - 1, Math.floor(os.freemem() / ROOM)))
-/** Several players sharing one queue of questions. The answers do not depend on how many there are. */
+/** Several players sharing one queue of questions. The answers do not depend on how many there are.
+ *  A player that dies is replaced and the question is asked once more. If that one dies too, the question is to blame: `Fatal`. */
+export class Fatal extends Error {}
 export class Team {
   private idle: Process[] = []; private all: Process[] = []; private queue: (() => void)[] = []; private over: Error | null = null; private stopper: NodeJS.Timeout
   /** How many hiding places the live code has. */
@@ -31,7 +35,12 @@ export class Team {
   readonly size: number; private code: string; private script: string
   constructor(size: number, code: string, seconds: number, script = PLAYER) { this.size = size; this.code = code; this.script = script; this.stopper = setTimeout(() => this.stop(`the players took longer than ${seconds} seconds`), seconds * 1000) }
   async ask<K extends Do>(what: K, ask: Questions[K]['ask']): Promise<Questions[K]['answer']> {
-    const p = await this.take(); try { return await p.ask({ do: what, ...ask }) } finally { this.idle.push(p); this.queue.shift()?.() }
+    for (let again = true; ; again = false) {
+      const p = await this.take()
+      try { return await p.ask({ do: what, ...ask }) }
+      catch (e: any) { if (this.over) throw this.over; if (!p.dead) throw e; if (!again) throw new Fatal(e.message) }
+      finally { if (p.dead) this.all.splice(this.all.indexOf(p), 1); else this.idle.push(p); this.queue.shift()?.() }
+    }
   }
   async open(): Promise<number> { this.idle.push(await this.take()); return this.places }
   private async take(): Promise<Process> {

@@ -1,0 +1,8 @@
+/** Stands in for a player with a flaw: some lists make it die. Everything else it answers at once. */
+import { createInterface } from 'node:readline'
+const dies = (l: any, when: string) => l?.[0]?.[0] === when
+for await (const line of createInterface({ input: process.stdin })) {
+  const q = JSON.parse(line); if ((q.lists ?? []).some((l: any) => dies(l, 'dies at once')) || (q.do === 'catch' && dies(q.list, 'dies later'))) process.exit(9)
+  const a = { open: { places: 4 }, entry: q.lists?.map((list: any) => ({ list, felt: [0, 1, 2, 3] })), felt: [], catch: { caught: true, truth: { work: 1, held: [] } }, name: { where: 'here', bug: 'a bug' } }[q.do as string]
+  process.stdout.write(JSON.stringify(a) + '\n')
+}

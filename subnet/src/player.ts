@@ -1,4 +1,4 @@
-/** Plays strangers' lists. Started by the validator as its own locked-down process: reads this repo, writes nothing, starts nothing, and never sees a key.
+/** Plays strangers' lists. Started by the validator as its own locked-down process: reads the code it runs, writes nothing, starts nothing, and never sees a key.
  *  One question a line comes in, one answer a line goes out. It knows nothing about miners or pay; the referee does that. */
 import fs from 'node:fs'
 import { createInterface } from 'node:readline'

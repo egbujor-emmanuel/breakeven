@@ -5,6 +5,9 @@ import { LIMITS, type List } from '../../engine/src/list.ts'
 import { lock, ROOM } from './lock.ts'
 
 export const MAX_LISTS = 12, BOXES = 3
+/** An honest entry nests six deep at most. Thousands of brackets inside each other would stop the programs that read it. */
+const DEEPEST = 10
+function depth(text: string): number { let now = 0, most = 0; for (const c of text) if (c === '[' || c === '{') most = Math.max(most, ++now); else if (c === ']' || c === '}') now--; return most }
 /** All the lists of an entry together. It keeps the work per miner the same however many lists they send, and rewards the short list. */
 export const BUDGET = 240
 const HEAD = 14, SPACE = ROOM - HEAD
@@ -26,6 +29,7 @@ export function unpack(boxes: readonly Uint8Array[], round: number, hotkey: stri
   b.forEach((x, i) => { if (x.length <= HEAD) no('empty box'); if (x.readUInt32LE(0) !== round) no('made for another round'); if (x[4] !== i || x[5] !== b.length) no('boxes missing or out of order'); if (!x.subarray(6, HEAD).equals(me)) no('made by somebody else') })
   let text: string
   try { text = inflateRawSync(Buffer.concat(b.map((x) => x.subarray(HEAD))), { dictionary: WORDS, maxOutputLength: MAX_LISTS * (LIMITS.bytes + 2) }).toString('utf8') } catch { return no('cannot be unsqueezed, or far too large') }
+  if (depth(text) > DEEPEST) return no('lists nested too deep')
   let lists: unknown; try { lists = JSON.parse(text) } catch { return no('not a list') }
   if (!Array.isArray(lists) || !lists.length || lists.length > MAX_LISTS) return no(`an entry holds 1 to ${MAX_LISTS} lists`)
   return lists

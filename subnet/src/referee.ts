@@ -2,8 +2,8 @@
 import { keep, score, type Entry, type Paid } from '../../engine/src/round.ts'
 import type { List } from '../../engine/src/list.ts'
 import type { Verdict } from '../../engine/src/report.ts'
-import type { Truth } from './player.ts'
-import { spare, Team } from './sandbox.ts'
+import type { Look, Truth } from './player.ts'
+import { Fatal, spare, Team } from './sandbox.ts'
 
 export interface Job { seed: string; quota: number; tries: number; code: string; known: List[]; entries: { miner: number; block: number; index: number; lists: unknown[] }[]; release?: { old: string; new: string } | null }
 export interface Raise { level: Verdict; miner: number; list: number }
@@ -22,11 +22,11 @@ export const COLLECTION = 200
 export const earners = (a: Pick<Answer, 'paid' | 'release'>): { miner: number; list: number }[] => [...new Map([...a.paid, ...(a.release?.raised ?? [])].map((p) => [`${p.miner}/${p.list}`, { miner: p.miner, list: p.list }])).values()]
 const LEVELS: readonly Verdict[] = ['same', 'money moves', 'books off', 'chain stops'], RELEASE_SLICE = 1 / 6
 
-export async function playRound(job: Job, seconds: number, players = spare()): Promise<Answer> { const team = new Team(players, job.code, seconds); try { return await referee(job, team) } finally { team.stop() } }
+export async function playRound(job: Job, seconds: number, players = spare(), script?: string): Promise<Answer> { const team = new Team(players, job.code, seconds, script); try { return await referee(job, team) } finally { team.stop() } }
 
 async function referee(job: Job, team: Team): Promise<Answer> {
   const places = await team.open(), out: Pick<Answer, 'void' | 'alarms'> = { void: [], alarms: [] }, number = new Map<List, number>(), felt = new Map<List, Set<number>>()
-  const looks = await Promise.all(job.entries.map((e) => team.ask('entry', { lists: e.lists }))), entries: Entry[] = job.entries.map((e, n) => ({
+  const looks = await Promise.all(job.entries.map((e) => team.ask('entry', { lists: e.lists }).catch((x): Look[] => { if (x instanceof Fatal) return e.lists.map(() => ({ bad: 'the entry stopped the program that plays it' })); throw x }))), entries: Entry[] = job.entries.map((e, n) => ({
     ...e, lists: looks[n]!.flatMap((look, i) => {
       if ('bad' in look) { out.void.push({ miner: e.miner, list: i, why: look.bad }); return [] }
       if ('alarm' in look) { out.alarms.push({ miner: e.miner, list: i, why: look.alarm }); return [] }
@@ -47,7 +47,7 @@ function catcher(team: Team): (lists: readonly List[], place: number) => Promise
   return async (lists, place) => {
     let best = lists.length, next = 0
     await Promise.all(Array.from({ length: Math.min(team.size, lists.length) }, async () => {
-      while (next < best) { const i = next++, list = lists[i]!, a = await team.ask('catch', { place, list, truth: truths.get(list) ?? null }); truths.set(list, a.truth); if (a.caught && i < best) best = i }
+      while (next < best) { const i = next++, list = lists[i]!, a = await team.ask('catch', { place, list, truth: truths.get(list) ?? null }).catch((x) => { if (x instanceof Fatal) return null; throw x }); if (!a) continue; truths.set(list, a.truth); if (a.caught && i < best) best = i }
     }))
     return best < lists.length ? best : -1
   }
