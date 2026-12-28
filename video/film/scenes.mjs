@@ -16,7 +16,7 @@ const SCENES = {
   async releases(r) {
     const a = 0.3, b = a + L('s3-0') + GAP, c = b + L('s3-1') + GAP, at = (id, t0, f) => t0 + L(id) * f;
     await r.go({ tags: a + 0.7, keys: b, sign: at('s3-1', b, 0.22), waits: at('s3-1', b, 0.55), mid: at('s3-1', b, 0.8) });
-    await r.until(a); r.say('s3-0'); for (let i = 0; i < 13; i++) r.sound('key', a + 0.7 + i * 0.17); await r.point([150, 190], { s: 0.6 }); await r.point([1090, 190], { s: 2.2 }); await r.until(b); r.say('s3-1'); await r.point('#k1', { dx: 0.8, s: 0.6 }); await r.until(at('s3-1', b, 0.38)); await r.point('#k2', { dx: 0.8, s: 0.4 }); await r.until(at('s3-1', b, 0.62)); r.sound('pop', at('s3-1', b, 0.8)); await r.point('#mid', { dy: 0.85, s: 0.6 }); await r.until(c); const v = r.say('s3-2'); await r.point([700, 560], { s: 1.2 }); await r.until(v.end + 0.4);
+    await r.until(a); r.say('s3-0'); for (let i = 0; i < 13; i++) r.sound('key', a + 0.7 + i * 0.17); await r.point([150, 236], { s: 0.6 }); await r.point([1090, 236], { s: 2.2 }); await r.until(b); r.say('s3-1'); await r.point('#k1', { dx: 0.8, s: 0.6 }); await r.until(at('s3-1', b, 0.38)); await r.point('#k2', { dx: 0.8, s: 0.4 }); await r.until(at('s3-1', b, 0.62)); r.sound('pop', at('s3-1', b, 0.8)); await r.point('#mid', { dy: 0.85, s: 0.6 }); await r.until(c); const v = r.say('s3-2'); await r.point([820, 610], { s: 1.2 }); await r.until(v.end + 0.4);
   },
   // The page moves on to two real releases.
   async answer(r) {
@@ -55,7 +55,7 @@ const SCENES = {
   },
   async contest(r) {
     const a = 0.3, b = a + L('s11-0') + 0.35, c = b + L('s11-1') + GAP; await r.go({ one: b + 1.6, crowd: c + 0.45 });
-    await r.until(a); r.say('s11-0'); await r.point('#q', { dx: 0.7, s: 0.7 }); await r.until(b); r.say('s11-1'); await r.until(b + 1.6); await r.point('#one .num', { dx: 1.25, dy: 0.7, s: 1 }); r.sound('pop', b + 2.9); await r.until(c); const v = r.say('s11-2'); await r.point('#crowd .num', { dx: 1.25, dy: 0.7, s: 1 }); r.sound('pop', c + 1.75); await r.until(v.end + 0.9);
+    await r.until(a); r.say('s11-0'); await r.point('#q', { dx: 0.7, s: 0.7 }); await r.until(b); r.say('s11-1'); await r.until(b + 1.6); await r.point('#one .track', { dx: 0.13, dy: 1.15, s: 1 }); r.sound('pop', b + 2.9); await r.until(c); const v = r.say('s11-2'); await r.point('#crowd .track', { dx: 0.22, dy: 1.15, s: 1 }); r.sound('pop', c + 1.75); await r.until(v.end + 0.9);
   },
   async end(r) { const a = 0.45, b = a + L('s12-0') + 0.4; await r.go({ level: 0.1, line: b, net: b + 1.6 }); r.sound('stamp', 0.12); await r.until(a); r.say('s12-0'); await r.until(b); const v = r.say('s12-1'); await r.until(v.end + 1.8); },
 };
