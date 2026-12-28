@@ -17,3 +17,4 @@ All five keys are ours. The first round with entries is 19567.
 - 8 mistakes hidden. 3 caught, by 3 different miners, each paid one eighth. 5 missed, so five eighths go to the key that burns.
 - The vote is locked on the chain since block 8760121 and opens at block 8760305.
 - Full record, with every list and the random number that chose the mistakes: `rounds/19567.json`.
+- The chain opened the vote by itself. Read back at block 8760313: burn 65535, miners 1, 3 and 4 with 13107 each. Exactly what the validator locked.
