@@ -58,6 +58,9 @@ export class Chain {
   onClose: ((s: Session) => void) | null = null
   private run(method: string, args: Bytes = new Uint8Array(0)): Bytes { return (this.session ?? new Session(this.spec.runtime, this.store)).call(method, args) }
 
+  /** Ask the runtime questions without changing anything. */
+  asking(): (method: string, args: Bytes) => Bytes { const s = new Session(this.spec.runtime, this.store.fork()); return (m, a) => s.call(m, a) }
+
   start(patch: object): void {
     const reply = this.run('GenesisBuilder_get_preset', Uint8Array.of(0))
     const preset = JSON.parse(new TextDecoder().decode(compactStripLength(reply.subarray(1))[1]))
@@ -110,6 +113,7 @@ export class Chain {
     const p = toKey(e.keyPrefix())
     for (const k of this.store.withPrefix(p)) yield [k.slice(p.length), this.store.get(k)!]
   }
+  forget(section: string, item: string): void { this.store.set(toKey(compactStripLength(this.entry(section, item)())[1]), undefined) }
   has(section: string, item: string): boolean { return !!this.entry(section, item) }
 }
 export { ChainPanic }

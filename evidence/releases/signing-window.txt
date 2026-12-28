@@ -1,0 +1,13 @@
+head 9820688 live version 603
+v603 proposed 9816407 live 9816432 blocks 25 hours 0.1
+v602 proposed 9780916 live 9781144 blocks 228 hours 0.8
+v601 proposed 9773817 live 9773892 blocks 75 hours 0.3
+v600 proposed 9751532 live 9751811 blocks 279 hours 0.9
+v509 proposed 9750386 live 9750433 blocks 47 hours 0.2
+v508 proposed 9737420 live 9737440 blocks 20 hours 0.1
+v506 proposed 9728940 live 9729425 blocks 485 hours 1.6
+v501 proposed 9693847 live 9693957 blocks 110 hours 0.4
+v500 proposed 9687346 live 9693957 blocks 6611 hours 22.0
+v499 proposed 9652531 live 9679903 blocks 27372 hours 91.2
+v498 proposed 9636379 live 9638795 blocks 2416 hours 8.1
+v497 proposed 9586950 live 9587045 blocks 95 hours 0.3

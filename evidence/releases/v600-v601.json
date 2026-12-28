@@ -1,0 +1,163 @@
+[
+ {
+  "name": "nothing happens",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "staking 1",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "staking 2",
+  "stopped": null,
+  "changes": [
+   {
+    "who": "Dave",
+    "what": "coins",
+    "before": "998047686155926",
+    "after": "998047686068426"
+   }
+  ],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "staking 3",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "staking 4",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "staking 5",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "lending 1",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "lending 2",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "lending 3",
+  "changes": [],
+  "answers": [],
+  "books": [],
+  "stopped": "not possible on the old release: there is no action called lending.closeBuyLongV2"
+ },
+ {
+  "name": "lending 4",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "lending 5",
+  "stopped": null,
+  "changes": [
+   {
+    "who": "Ferdie",
+    "what": "coins",
+    "before": "999599997314430",
+    "after": "999599997235680"
+   }
+  ],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "rewards 1",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "rewards 2",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "rewards 3",
+  "changes": [],
+  "answers": [],
+  "books": [],
+  "stopped": "not possible on the old release: there is no action called subtensorModule.redeemBasket"
+ },
+ {
+  "name": "rewards 4",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "rewards 5",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "lifecycle 1",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "lifecycle 2",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "lifecycle 3",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "lifecycle 4",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ },
+ {
+  "name": "lifecycle 5",
+  "stopped": null,
+  "changes": [],
+  "answers": [],
+  "books": []
+ }
+]

@@ -4,16 +4,18 @@ import { LIMITS } from './list.ts'
 
 export const NETS = [1, 2, 3] as const
 const ADMIN = 'Admin'
-export function makeWorld(spec: Spec, extraAdmin: (spec: Spec) => { toU8a(): Uint8Array }[] = () => []): Chain {
+/** `settled`: first run every one-off change earlier releases made, as the real network already has, so an upgrade only does its own. */
+export function makeWorld(spec: Spec, settled = false): Chain {
   const A = (n: string) => spec.address(n), tx = spec.api.tx as any, q = tx.subtensorModule, adm = tx.adminUtils, people = [...LIMITS.people, ADMIN]
   const c = new Chain(spec)
   c.start({
     balances: { balances: people.map((n) => [A(n), START_COINS]) }, subtensorModule: { balancesIssuance: START_COINS * people.length, startCallDelay: 0 },
     aura: { authorities: [A('Author')] }, sudo: { key: A(ADMIN) }, evmChainId: { chainId: 42 },
   })
+  if (settled) { c.forget('system', 'lastRuntimeUpgrade'); c.block(); c.forget('subtensorModule', 'networkRegistrationStartBlock') } // one old change also paused new subnets for a while; that pause is long over
   const must = (label: string, acts: Act[]) => { const r = c.block(acts), bad = r.findIndex((x) => x !== 'ok'); const no = c.adminErrors(); if (bad >= 0 || no.length) throw new Error(`world: ${label} ${bad} ${r[bad]} ${no}`) }
   const root = (calls: any[]): Act[] => calls.filter(Boolean).map((x) => [ADMIN, tx.sudo.sudo(x)])
-  must('limits', root([adm.sudoSetAdminFreezeWindow?.(0), adm.sudoSetNetworkRateLimit?.(0), adm.sudoSetTxRateLimit?.(0), q.setPendingChildkeyCooldown(1), adm.sudoSetSubtokenEnabled(0, true), adm.sudoSetBasketTradingEnabled?.(true), tx.lending?.setIsShortingEnabled(true), tx.lending?.setIsLongingEnabled(true), tx.lending?.setIsBuyLongingEnabled?.(true), ...extraAdmin(spec)]))
+  must('limits', root([adm.sudoSetAdminFreezeWindow?.(0), adm.sudoSetNetworkRateLimit?.(0), adm.sudoSetTxRateLimit?.(0), q.setPendingChildkeyCooldown(1), adm.sudoSetSubtokenEnabled(0, true), adm.sudoSetBasketTradingEnabled?.(true), tx.lending?.setIsShortingEnabled(true), tx.lending?.setIsLongingEnabled(true), tx.lending?.setIsBuyLongingEnabled?.(true)]))
   must('open 2', [['Alice', q.registerNetwork(A('Alice_hk'))]]); must('open 3', [['Bob', q.registerNetwork(A('Bob_hk'))]])
   must('start', [['Alice', q.startCall(2)], ['Bob', q.startCall(3)]])
   must('pace', root([2, 3].flatMap((n) => [adm.sudoSetTempo(n, 6), adm.sudoSetWeightsSetRateLimit?.(n, 0), adm.sudoSetCommitRevealWeightsEnabled?.(n, false), adm.sudoSetMinAllowedWeights?.(n, 1)])))
