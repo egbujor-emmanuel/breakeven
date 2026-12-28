@@ -1,0 +1,10 @@
+60 hidden bugs
+one       caught 15 {"different":14,"money":1} 
+copies    caught 14 {"different":13,"money":1} 
+crowd     caught 19 {"different":18,"money":1} by miner 11/3/3/2
+informed  caught 20 {"different":19,"money":1} 
+crowd only 5, one only 1, chance of this if equal 0.2188
+crowd only 6, copies only 1, chance of this if equal 0.1250
+crowd only 0, informed only 1, chance of this if equal 1.0000
+informed only 5, one only 0, chance of this if equal 0.0625
+caught by nobody 40

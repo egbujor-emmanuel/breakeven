@@ -5,6 +5,9 @@
  *  - crowd   : four specialists, each knowing one corner of Bittensor
  *  - informed: one tool that starts with everything all four specialists know (the ceiling for a single searcher)
  *  - bugs are drawn by seed, only after all entries are locked, from places any side's entries reach.
+ *  Round 1: 60 bugs. Crowd 19, one tool 15: too close to call (sign test 0.22).
+ *  Round 2, fixed before it ran: the next 240 bugs of the same draw, same locked entries, counted on their own.
+ *            The crowd wins only if it catches more than the one tool with chance below 0.05. No further rounds after it.
  *  node contest.ts search <side> <miner>   |   feel <part> <parts>   |   score <part> <parts> <bugs> */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -58,15 +61,15 @@ function feel(part: number, parts: number): void {
   for (const f of files) (JSON.parse(fs.readFileSync(path.join(out, f + '.json'), 'utf8')).entries as Entry[]).forEach((e, i) => { const to = path.join(out, 'felt', `${f}-${i}.json`); if (k++ % parts === part && !fs.existsSync(to)) { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, JSON.stringify([...hideout.felt(world, e.list)])) } })
   console.log('felt done', secs())
 }
-function score(part: number, parts: number, bugs: number): void {
+function score(part: number, parts: number, bugs: number, skip = 0): void {
   const sides = Object.entries(SIDES).map(([side, m]) => ({ side, entries: Array.from({ length: m }, (_, i) => (JSON.parse(fs.readFileSync(path.join(out, `${side}-${i}.json`), 'utf8')).entries as Entry[]).map((e, j) => ({ ...e, miner: i, set: new Set<number>(JSON.parse(fs.readFileSync(path.join(out, 'felt', `${side}-${i}-${j}.json`), 'utf8'))), real: undefined as Map<string, string> | undefined }))).flat() }))
   const reach = [...new Set(sides.flatMap((s) => s.entries.flatMap((e) => e.seen)))].sort((x, y) => x - y), r = rng(BUG_SEED), drawn = new Set<number>()
   while (drawn.size < Math.min(bugs, reach.length)) drawn.add(reach[r(reach.length)]!)
-  const file = path.join(out, `score-${part}.jsonl`); if (!fs.existsSync(file)) fs.writeFileSync(file, '')
+  const file = path.join(out, `${skip ? 'round2' : 'score'}-${part}.jsonl`); if (!fs.existsSync(file)) fs.writeFileSync(file, '')
   const done = new Set(fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l).id as number)) // a restart carries on; the seed draws the same bugs
   let k = 0
   for (const id of drawn) {
-    if (k++ % parts !== part || done.has(id)) continue
+    if (k++ < skip || (k - 1) % parts !== part || done.has(id)) continue
     const broken = hideout.planted(id), row: Record<string, unknown> = { id, fn: hideout.sites[id]!.name }
     for (const s of sides) {
       let hit: unknown = null, tried = 0
@@ -78,4 +81,4 @@ function score(part: number, parts: number, bugs: number): void {
 }
 if (mode === 'search') search(a as keyof typeof SIDES, Number(b))
 else if (mode === 'feel') feel(Number(a), Number(b))
-else if (mode === 'score') score(Number(a), Number(b), Number(n))
+else if (mode === 'score') score(Number(a), Number(b), Number(n), Number(process.argv[6] ?? 0))

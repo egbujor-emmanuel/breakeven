@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), 'out'), sides = ['one', 'copies', 'crowd', 'informed'] as const
 type Row = { id: number; fn: string } & Record<(typeof sides)[number], { tried: number; hit: { miner: number; why: string } | null }>
-const rows: Row[] = [0, 1, 2].flatMap((p) => fs.readFileSync(path.join(out, `score-${p}.jsonl`), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)))
+const rows: Row[] = [0, 1, 2].flatMap((p) => fs.readFileSync(path.join(out, `${process.argv[2] ?? 'score'}-${p}.jsonl`), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)))
 if (new Set(rows.map((r) => r.id)).size !== rows.length) throw new Error('a bug was scored twice')
 const got = (s: (typeof sides)[number]) => rows.filter((r) => r[s].hit).length
 /** Exact two-sided sign test on the bugs only one of the two sides caught. */
