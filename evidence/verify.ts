@@ -10,6 +10,7 @@ const CHECKS: Record<string, (text: string) => void> = {
     const blocks = [...t.matchAll(/^(v\d+) proposed \d+ live \d+ blocks (\d+)/gm)].filter((m) => m[1] !== REPLACED).map((m) => Number(m[2])).sort((a, b) => a - b), minutes = (b: number) => (b * BLOCK_SECONDS) / 60
     assert.equal(blocks.length, 11); assert.equal(Math.round(minutes(blocks[5]!)), 22); assert.equal(blocks.filter((b) => minutes(b) <= 60).length, 8)
   },
+  scale: (t) => { const s = (run: string) => Number(new RegExp(`^${run}: (\\d+) s`, 'm').exec(t)![1]); const each = (s('12 miners, 3 players') - s('4 miners, 3 players')) / 8; assert.equal(Math.round(each), 23); assert.ok((3000 - s('4 miners, 3 players')) / each + 4 > 100) },
   lighthouse: (t) => assert.deepEqual(Object.values(JSON.parse(t).scores), [100, 100, 100, 100]),
 }
 let bad = 0

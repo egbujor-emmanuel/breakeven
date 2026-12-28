@@ -23,7 +23,7 @@ NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the 
 | Technical execution | 25 | Live on subnet 809. The chain itself opens entries and votes. The engine runs Bittensor's released code in Node and in a browser. A full round is rehearsed on the real v603 code in the tests |
 | Market relevance | 15 | Every Bittensor release needs this answer before it is signed. The report on 507 to 508 shows the team's own December fix working |
 | Suitability for Bittensor | 10 | Knowing the chain is what earns: with the same budget, four specialists we wrote caught 70 of 239 hidden mistakes and a general tool 48 ([evidence/contest-2](evidence/contest-2)). A subnet is a way to pay many people who each know one corner |
-| Scalability and economic sustainability | 10 | Every entry has the same size limit and the replaying splits over processor cores, so a round's work grows in step with the number of miners. Customers pay for private rounds; see below |
+| Scalability and economic sustainability | 10 | Every entry has the same size limit, so each extra miner costs a validator about 23 seconds a round on a small laptop, which leaves room for more than 100 miners there ([measured](evidence/scale/README.md)). Customers pay for private rounds; see below |
 | Go-to-market | 10 | See below |
 
 ## Go-to-market
