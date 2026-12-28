@@ -53,7 +53,7 @@ flowchart LR
   K --> S[One page for the people who sign]
 ```
 
-1. Miners lock up to 12 lists on the Bittensor chain. A list is names, amounts and waits, never a program.
+1. Miners lock up to 12 lists, 240 blocks long in all, on the Bittensor chain. A list is names, amounts and waits, never a program.
 2. Every 90 minutes a public random number opens all entries at once, and picks which single instructions to break in copies of the real code.
 3. Validators play every list on the real code and on the broken copies.
 4. Each mistake pays once, to the first list that catches it and only if the public collection does not. A share nobody earned is burned.

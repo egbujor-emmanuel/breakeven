@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { order, score, seal, type Entry, type Play } from '../src/round.ts'
+import { order, score, seal, type Entry, type Play, keep } from '../src/round.ts'
 import type { List } from '../src/list.ts'
 
 /** A list here is just the places it catches (as waits), so the paying rules can be tested without a chain. */
@@ -33,3 +33,8 @@ test('a bug that is reached but missed burns its share', () => { const r = score
 test('no entries burns the whole round', () => assert.equal(score([], [], play, o).burned, 1))
 test('changing one number in a list changes the seal', () => assert.notEqual(seal([l(1, 2)], 's'), seal([l(1, 3)], 's')))
 test('the same list with a different salt has a different seal', () => assert.notEqual(seal([l(1)], 'a'), seal([l(1)], 'b')))
+test('a full collection keeps the lists that together reach the most, then the newest', () => {
+  const S = (...n: number[]) => new Set(n), reach = [S(1), S(1, 2, 3), S(4), S(2, 3), S(1, 4), S(3)]
+  assert.deepEqual(keep(reach, 6), [0, 1, 2, 3, 4, 5]); assert.deepEqual(keep(reach, 2), [1, 2]); assert.deepEqual(keep(reach, 4), [1, 2, 4, 5])
+  const got = new Set(keep(reach, 2).flatMap((i) => [...reach[i]!])); assert.deepEqual([...got].sort(), [1, 2, 3, 4], 'nothing the full collection reached is lost')
+})

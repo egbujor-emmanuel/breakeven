@@ -2,16 +2,19 @@
  *  A person who knows one corner of Bittensor should beat it by adding their own starting lists. */
 import type { Chain, Spec } from '../../engine/src/chain.ts'
 import { judge } from '../../engine/src/judge.ts'
-import type { List } from '../../engine/src/list.ts'
+import { lengthOf, type List } from '../../engine/src/list.ts'
 import type { Hideout } from '../../engine/src/planted.ts'
 import { actions, mutate, randomList, rng } from '../../engine/src/random.ts'
-import { MAX_LISTS, pack } from './entry.ts'
+import { BUDGET, MAX_LISTS, pack } from './entry.ts'
 
 export interface Found { list: List; fresh: Set<number> }
-/** Lists that together feel the most new places, most useful first. */
-export function pickBest(found: readonly Found[], most: number): List[] {
-  const left = [...found], got = new Set<number>(), out: List[] = [], gain = (f: Found) => { let n = 0; for (const p of f.fresh) if (!got.has(p)) n++; return n }
-  while (out.length < most && left.length) { const best = left.reduce((a, b) => (gain(b) > gain(a) ? b : a)); if (!gain(best)) break; out.push(best.list); for (const p of best.fresh) got.add(p); left.splice(left.indexOf(best), 1) }
+/** Lists that together feel the most new places for their length, most useful first, within one entry's budget. */
+export function pickBest(found: readonly Found[], most: number, budget = BUDGET): List[] {
+  const got = new Set<number>(), out: List[] = [], worth = (f: Found) => { let n = 0; for (const p of f.fresh) if (!got.has(p)) n++; return n / lengthOf(f.list) }; let room = budget, left = [...found]
+  while (out.length < most) {
+    left = left.filter((f) => lengthOf(f.list) <= room && worth(f) > 0); if (!left.length) break
+    const best = left.reduce((a, b) => (worth(b) > worth(a) ? b : a)); out.push(best.list); room -= lengthOf(best.list); for (const p of best.fresh) got.add(p); left = left.filter((f) => f !== best)
+  }
   return out
 }
 export function search(o: { spec: Spec; world: Chain; hide: Hideout; known: readonly List[]; seeds: readonly List[]; menu?: RegExp; seed: number; seconds: number; say?: (s: string) => void }): { send: List[]; jackpot: List[] } {

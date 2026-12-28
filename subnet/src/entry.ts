@@ -5,6 +5,8 @@ import { LIMITS, type List } from '../../engine/src/list.ts'
 import { lock, ROOM } from './lock.ts'
 
 export const MAX_LISTS = 12, BOXES = 3
+/** All the lists of an entry together. It keeps the work per miner the same however many lists they send, and rewards the short list. */
+export const BUDGET = 240
 const HEAD = 14, SPACE = ROOM - HEAD
 /** Words every entry repeats. Both sides start from the same dictionary, so an entry only pays for what is new in it. Never change it: old entries need it. */
 const WORDS = Buffer.from('[["Alice","Bob","Charlie","Dave","Eve","Ferdie","@Bob","@Alice_h2","@Alice_hk","@Bob_hk","@Charlie_hk","@Dave_hk","@Ferdie_hk","@Eve_hk","balances.transferKeepAlive","crowdloan.create","crowdloan.contribute","crowdloan.finalize","lending.openShortWithRootStake","lending.openBuyLong","lending.closeBuyLongV2","lending.openLong","lending.closeLong","lending.openShort","lending.closeShort","subtensorModule.setChildren","subtensorModule.setWeights","subtensorModule.registerNetwork","subtensorModule.burnedRegister","subtensorModule.startCall","subtensorModule.swapHotkey","subtensorModule.claimRoot","subtensorModule.stakeIntoBasket","subtensorModule.redeemBasket","subtensorModule.unstakeAllAlpha","subtensorModule.unstakeAll","subtensorModule.lockStake","subtensorModule.moveLock","subtensorModule.addStakeBurn","subtensorModule.burnAlpha","subtensorModule.transferStake","subtensorModule.swapStakeLimit","subtensorModule.removeStakeFullLimit","subtensorModule.removeStake","subtensorModule.addStake",2,3,"000000000",null,true,false,0],["wait",7]],[["Eve","subtensorModule.')

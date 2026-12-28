@@ -45,3 +45,16 @@ export function score(entries: readonly Entry[], known: readonly List[], play: P
   for (const p of res.paid) tally.set(p.miner, (tally.get(p.miner) ?? 0) + 1)
   return { ...res, shares: new Map([...tally].map(([m, n]) => [m, n / o.quota])), burned: 1 - res.paid.length / o.quota }
 }
+
+/** A collection that only grows would one day take longer to replay than a round lasts. This keeps the `most` that together reach the most of the code,
+ *  then the newest. `reach`: where each list goes, oldest first. The answer is in the same order, and the same on every machine. */
+export function keep(reach: readonly ReadonlySet<number>[], most: number): number[] {
+  if (reach.length <= most) return reach.map((_, i) => i)
+  const got = new Set<number>(), out = new Set<number>(), gain = (i: number) => { let n = 0; for (const p of reach[i]!) if (!got.has(p)) n++; return n }
+  while (out.size < most) {
+    let best = -1, top = 0; for (let i = 0; i < reach.length; i++) if (!out.has(i)) { const n = gain(i); if (n > top) { best = i; top = n } }
+    if (best < 0) break; out.add(best); for (const p of reach[best]!) got.add(p)
+  }
+  for (let i = reach.length - 1; i >= 0 && out.size < most; i--) out.add(i)
+  return [...out].sort((a, b) => a - b)
+}

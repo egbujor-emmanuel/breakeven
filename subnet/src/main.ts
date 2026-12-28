@@ -17,10 +17,10 @@ import { hotkey } from './keys.ts'
 import { sendEntry, sortOut } from './miner.ts'
 import { live } from './net.ts'
 import { playRound } from './sandbox.ts'
-import { gather, job, learned, publicRecord, vote } from './validator.ts'
+import { gather, job, grown, publicRecord, vote } from './validator.ts'
 import { search } from './search.ts'
 import { Hideout } from '../../engine/src/planted.ts'
-import { QUIET } from './miner.ts'
+import { fits, QUIET } from './miner.ts'
 import { liveCode, waiting } from './watch.ts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url)), CODE = path.join(ROOT, 'runtimes'), TEST = 'wss://test.finney.opentensor.ai:443'
@@ -36,7 +36,7 @@ async function mine(netuid: number, keyFile: string, listFile: string, url: stri
   const { send, jackpot, bad } = sortOut(spec, makeWorld(spec, true), raw); for (const b of bad) say('left out:', b)
   if (jackpot.length) { const f = path.join(ROOT, 'private', `jackpot-${Date.now()}.json`); save(f, jackpot); say(`${jackpot.length} of your lists break the live chain code. Not sent. Saved in ${f}. Report them to the Bittensor team and tell nobody else.`) }
   if (!send.length) return say('nothing to send')
-  const net = await live(url, key); try { const r = await sendEntry(net, netuid, key.address, send); say(`round ${r.round}: ${r.answer === 'ok' ? `${Math.min(12, send.length)} lists locked on chain in ${r.bytes} bytes; they open ${new Date(closeTime(r.round) * 1000).toLocaleTimeString('en-GB')}` : 'refused: ' + r.answer}`) } finally { await net.close() }
+  const net = await live(url, key); try { const r = await sendEntry(net, netuid, key.address, send); say(`round ${r.round}: ${r.answer === 'ok' ? `${fits(send).length} of ${send.length} lists locked on chain in ${r.bytes} bytes; they open ${new Date(closeTime(r.round) * 1000).toLocaleTimeString('en-GB')}` : 'refused: ' + r.answer}`) } finally { await net.close() }
 }
 interface Member { key: string; about?: string; lists?: string }
 /** One entry a round for each member, one after another, so several miners can share a small computer. */
@@ -62,7 +62,7 @@ async function settle(net: Awaited<ReturnType<typeof live>>, netuid: number, rou
   for (let i = 1; v.answer !== 'ok' && i < VOTES; i++) { say('vote refused:', v.answer); await rest(PAUSE * 1000 * i); v = await vote(net, netuid, me, new Map(a.shares), g.owner) }
   save(path.join(data, 'records', `${round}.json`), publicRecord(round, g, a, w.live.sha256, known, v))
   if (a.alarms.length) save(path.join(ROOT, 'private', `alarm-${netuid}-${round}.json`), a.alarms.map((x) => ({ ...x, hotkey: g.hotkeys.get(x.miner), list: g.entries.find((e) => e.uid === x.miner)!.lists[x.list] })))
-  save(path.join(data, 'collection.json'), [...known, ...learned(g, a)]); say(`round ${round}: ${a.paid.length} bugs paid, ${a.missed.length} missed, ${a.alarms.length} alarms, vote ${v.answer}`)
+  save(path.join(data, 'collection.json'), grown(g, a, known)); say(`round ${round}: ${a.paid.length} bugs paid, ${a.missed.length} missed, ${a.alarms.length} alarms, vote ${v.answer}`)
 }
 async function validate(netuid: number, keyFile: string, url: string): Promise<never> {
   const key = await hotkey(keyFile), data = path.join(ROOT, 'data', String(netuid))

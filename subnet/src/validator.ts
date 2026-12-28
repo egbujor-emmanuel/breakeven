@@ -6,7 +6,7 @@ import { unpack } from './entry.ts'
 import { opensAt } from './epoch.ts'
 import { lock, realPulse, roundAt } from './lock.ts'
 import { whole, type Net } from './net.ts'
-import type { Answer, Job } from './player.ts'
+import { earners, type Answer, type Job } from './player.ts'
 import { toWeights } from './weights.ts'
 
 export interface Sent { uid: number; hotkey: string; block: number; index: number; lists: unknown[] }
@@ -60,4 +60,5 @@ export function publicRecord(round: number, g: Gathered, a: Answer, code: string
   }
 }
 /** Lists that earned something join the public collection. */
-export const learned = (g: Gathered, a: Answer): List[] => { const seen = new Set<string>(); return [...a.paid, ...(a.release?.raised ?? [])].flatMap((p) => { const k = `${p.miner}/${p.list}`; if (seen.has(k)) return []; seen.add(k); return [g.entries.find((e) => e.uid === p.miner)!.lists[p.list] as List] }) }
+export const learned = (g: Gathered, a: Answer): List[] => earners(a).map((p) => g.entries.find((e) => e.uid === p.miner)!.lists[p.list] as List)
+export const grown = (g: Gathered, a: Answer, known: readonly List[]): List[] => { const all = [...known, ...learned(g, a)]; return a.keep ? a.keep.map((i) => all[i]!) : all }

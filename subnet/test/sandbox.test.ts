@@ -17,3 +17,8 @@ test('a real round: honest miners are paid, junk is void, a late copy earns noth
   assert.equal(a.paid.length + a.missed.length, 3); assert.ok(a.paid.length > 0); assert.ok(a.paid.every((p) => p.miner === 3)); assert.deepEqual(a.void.map((v) => v.miner), [9, 9]); assert.deepEqual(a.alarms, []); assert.equal(a.release, null)
   assert.ok(Math.abs(a.shares[0]![1] - a.paid.length / 3) < 1e-9)
 })
+test('an entry gets a fixed amount of a validator\'s time: lists past the budget are void, whatever else they contain', async () => {
+  const stake = (n: number) => [['Dave', 'subtensorModule.removeStake', '@Dave_hk', 2, 70000000000 + n], ['wait', 39], ['wait', 40]]
+  const a = await playRound({ seed: 'budget', quota: 1, code, known: [], entries: [{ miner: 7, block: 1, index: 0, lists: [stake(0), stake(1), stake(2), [['wait', 1]]] }] }, 100)
+  assert.deepEqual(a.void, [{ miner: 7, list: 3, why: 'the entry is longer than 240 blocks' }])
+})

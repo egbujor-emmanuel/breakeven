@@ -6,6 +6,8 @@ export type Step = readonly ['wait', number] | readonly [who: string, action: st
 export type List = readonly Step[]
 
 export const LIMITS = { steps: 60, blocks: 120, wait: 40, bytes: 8_000, vector: 16, people: ['Alice', 'Bob', 'Charlie', 'Dave', 'Eve', 'Ferdie'] } as const
+/** How long a list keeps a validator busy: one for each action, one for each block waited. */
+export const lengthOf = (l: List): number => l.reduce((n, s) => n + (s[0] === 'wait' ? s[1] : 1), 0)
 /** Only parts of the chain where people move money. Nobody gets the admin key. */
 export const OPEN_PALLETS = ['subtensorModule', 'balances', 'lending', 'crowdloan', 'swap', 'limitOrders', 'proxy'] as const
 

@@ -17,7 +17,7 @@ Miners send short lists of ordinary money actions; validators play them on a pri
 ## 3. One round
 
 1. **Open.** Rounds follow drand, the public random clock. Round k closes the moment random number k × 1,800 is published, every 90 minutes.
-2. **Lock.** A miner locks up to 12 lists to that future number and puts them on the Bittensor chain itself (`Commitments`, free, about 400 bytes). Nobody can read them yet, not even the validators.
+2. **Lock.** A miner locks up to 12 lists, 240 blocks long in all, to that future number and puts them on the Bittensor chain itself (`Commitments`, free, about 400 bytes). Nobody can read them yet, not even the validators.
 3. **Open by itself.** When the number is published, the chain opens every entry in its next blocks. Miners run no server and open no port. Nobody can hold back an entry, and every validator reads the same one.
 4. **Hide.** The same random number shuffles every hiding place in the money code. Validators walk that order and hide one small bug at each place where it would change at least one number during some list, up to the round's quota. One play per list settles that for every place at once, exactly, so validators never waste time on bugs a list cannot catch.
 5. **Play.** Each list runs on the real code and on the broken copies. A bug counts as caught when the books stop adding up, somebody ends up with different money, or the chain stops.
