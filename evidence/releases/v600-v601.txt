@@ -1,7 +1,8 @@
 v600 -> v601
 Books balance. Some people end up with a different amount.
 
-Played 18 lists of money actions on both releases, from the same starting point, in 31 seconds.
+Played 18 lists of money actions on both releases, from the same starting point, in 28 seconds.
+The new release accepted 45 of the 47 actions; a refused action is part of the test too.
 
 Do the books balance on the new release?
   Yes, on every list.

@@ -1,16 +1,20 @@
 v507 -> v508
 Books balance. Some people end up with a different amount.
 
-Played 16 lists of money actions on both releases, from the same starting point, in 29 seconds.
+Played 16 lists of money actions on both releases, from the same starting point, in 36 seconds.
+The new release accepted 39 of the 40 actions; a refused action is part of the test too.
 
 Do the books balance on the new release?
   Yes, on every list.
-  Fixed by this release: subnet 2 was out by 138 of the smallest units, now exact.
-  Fixed by this release: subnet 3 was out by 146 of the smallest units, now exact.
+  Fixed by this release: subnet 2 was out by 148 of the smallest units, now exact.
+  Fixed by this release: subnet 3 was out by 150 of the smallest units, now exact.
 
 Whose money changes?
-  Even with nobody doing anything, 9 balances move slightly. Largest: Alice, stake on subnet 2 with Alice, by 17 of the smallest units.
-  No action adds anything beyond that.
+  Even with nobody doing anything, 10 balances move slightly. Largest: Alice, stake on subnet 2 with Alice, by 20 of the smallest units.
+  Eve ends with 0.000028778 less: TAO in the wallet, 996,396.847040678 -> 996,396.8470119. Shortest way to see it:
+    1. Eve borrows 200 of subnet 2's coins to sell, putting down 0.3 TAO
+    2. wait 8 blocks
+    3. Eve closes the loan on subnet 2
 
 New actions: adminUtils.sudoSetPoolLiquidityTaxBps, adminUtils.sudoSetStakerYieldHalfLifeBlocks, adminUtils.sudoSetTaoRemovalMode, lending.openShortWithRootStake
 1 more list uses an action the old release does not have. Played on the new release only, books checked.

@@ -28,6 +28,7 @@ export function makeWorld(spec: Spec, settled = false): Chain {
   must('root', [['Alice', q.rootRegister(A('Alice_hk'))]])
   must('stake', ['Alice', 'Charlie', 'Dave', 'Eve'].flatMap((n, i) => [[n, q.addStake(A(n + '_hk'), 2, (i + 3) * 400e9)], [n, q.addStake(A(n + '_hk'), 3, (i + 1) * 300e9)]] as Act[]))
   must('root stake', [['Alice', q.addStake(A('Alice_hk'), 0, 900e9)], ['Ferdie', q.addStake(A('Alice_hk'), 0, 400e9)]])
+  if (settled) must('price', [['Bob', q.addStake(A('Alice_hk'), 2, 11_000e9)], ['Bob', q.addStake(A('Bob_hk'), 3, 5_000e9)]]) // settled pools start cheaper; without this, loans fall under the chain's minimum size and are never compared
   for (let i = 0; i < 20; i++) c.block()
   return c
 }

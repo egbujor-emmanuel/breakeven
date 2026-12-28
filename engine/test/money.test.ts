@@ -5,7 +5,7 @@ import { Chain, PEOPLE, START_COINS, type Act } from '../src/chain.ts'
 import { gaps, holdings } from '../src/rules.ts'
 import { play, type List } from '../src/list.ts'
 import { makeWorld, NETS } from '../src/world.ts'
-import { judge, realHoldings } from '../src/judge.ts'
+import { judge, onReal } from '../src/judge.ts'
 import { Hideout } from '../src/planted.ts'
 import { spec as load, wasm } from './kit.ts'
 
@@ -28,4 +28,4 @@ const busy: List = [['Dave', 'lending.openLong', 2, 12000000000, 30000000000, '@
 test('an open long is counted, so honest borrowing raises no alarm', () => { const c = world.fork(), v = judge(world, busy, spec); assert.equal(v.why, null); assert.ok(v.told.every((t) => t.answer === 'ok')); play(c, busy.slice(0, 1)); assert.ok([...c.table('lending', 'longPositions')].length === 1) })
 test('the same list always ends the same way', () => { const [a, b] = [0, 1].map(() => { const c = world.fork(); play(c, busy); return holdings(c) }); assert.deepEqual(a, b) })
 test('playing a list never changes the starting world', () => { const before = holdings(world); judge(world, busy, spec); assert.deepEqual(holdings(world), before) })
-test('hiding a bug never changes the real code', () => { const w = wasm('v603'), copy = w.slice(), h = new Hideout(spec, w); h.planted(0); h.planted(h.sites.length - 1); assert.deepEqual(w, copy); assert.equal(judge(world, busy, spec, realHoldings(world, busy)).why, null); assert.equal(NETS.length, 3) })
+test('hiding a bug never changes the real code', () => { const w = wasm('v603'), copy = w.slice(), h = new Hideout(spec, w); h.planted(0); h.planted(h.sites.length - 1); assert.deepEqual(w, copy); assert.equal(judge(world, busy, spec, onReal(world, busy)).why, null); assert.equal(NETS.length, 3) })

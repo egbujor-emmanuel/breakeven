@@ -3,7 +3,7 @@ import { TypeRegistry, Metadata, expandMetadata } from '@polkadot/types'
 import { Keyring } from '@polkadot/keyring'
 import { waitReady } from '@polkadot/wasm-crypto'
 import { compactToU8a, bnToU8a, stringToU8a, compactStripLength } from '@polkadot/util'
-import { Runtime, Session } from './runtime.ts'
+import { Runtime, Session, type Work } from './runtime.ts'
 import { Store, toKey } from './store.ts'
 import { concat, ChainPanic, type Bytes } from './host.ts'
 
@@ -50,13 +50,15 @@ export class Chain {
   store: Store
   height = 0
   time = CLOCK_START
+  /** Shared by every block this copy makes. A fresh copy starts at zero. */
+  work: Work = { used: 0, max: Infinity }
   constructor(spec: Spec, store = new Store()) { this.spec = spec; this.store = store }
 
   fork(spec = this.spec): Chain { const c = new Chain(spec, this.store.fork()); c.height = this.height; c.time = this.time; return c }
   private session: Session | null = null
   /** Called with each block's instance before it is thrown away. */
   onClose: ((s: Session) => void) | null = null
-  private run(method: string, args: Bytes = new Uint8Array(0)): Bytes { return (this.session ?? new Session(this.spec.runtime, this.store)).call(method, args) }
+  private run(method: string, args: Bytes = new Uint8Array(0)): Bytes { return (this.session ?? new Session(this.spec.runtime, this.store, this.work)).call(method, args) }
 
   /** Ask the runtime questions without changing anything. */
   asking(): (method: string, args: Bytes) => Bytes { const s = new Session(this.spec.runtime, this.store.fork()); return (m, a) => s.call(m, a) }
@@ -69,7 +71,7 @@ export class Chain {
   }
 
   open(): void {
-    this.height++; this.time += BLOCK_MS; this.session = new Session(this.spec.runtime, this.store)
+    this.height++; this.time += BLOCK_MS; this.session = new Session(this.spec.runtime, this.store, this.work)
     const slot = bnToU8a(BigInt(this.time / BLOCK_MS), { bitLength: 64, isLe: true })
     const digest = concat(Uint8Array.of(4, 6), stringToU8a('aura'), compactToU8a(8), slot)
     this.run('Core_initialize_block', concat(new Uint8Array(32).fill(this.height & 255), compactToU8a(this.height), new Uint8Array(64), digest))

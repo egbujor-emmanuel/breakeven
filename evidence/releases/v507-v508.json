@@ -29,72 +29,76 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "835033874626",
-     "after": "835033874651"
+     "before": "833706283348",
+     "after": "833706283371"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291005053631",
-     "after": "291005053638"
+     "before": "286049241587",
+     "after": "286049241595"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "346080515019",
+     "after": "346080515026"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "7633720144",
-     "after": "7633720147"
+     "before": "1224885080005",
+     "after": "1224885080026"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "517234903219",
-     "after": "517234903234"
+     "before": "515885717250",
+     "after": "515885717265"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "484969557899",
-     "after": "484969557910"
+     "before": "483330740214",
+     "after": "483330740225"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "327919185128",
-     "after": "327919185142"
+     "before": "327063821423",
+     "after": "327063821435"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "567132406714",
-     "after": "567132406725"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 2 with Eve_hk",
-     "before": "117923046",
-     "after": "117923048"
+     "before": "565215942884",
+     "after": "565215942896"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "557833665817",
-     "after": "557833665830"
+     "before": "555948624453",
+     "after": "555948624467"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-142",
+     "before": "-150",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-149",
+     "before": "-160",
      "after": "0"
     }
    ]
@@ -133,72 +137,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    3,
+    3
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834397068728",
-     "after": "834397068753"
+     "before": "833228373363",
+     "after": "833228373383"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291005053631",
-     "after": "291005053638"
+     "before": "286049241587",
+     "after": "286049241595"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345929011436",
+     "after": "345929011442"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "7633720144",
-     "after": "7633720147"
+     "before": "1224885080005",
+     "after": "1224885080026"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516839361986",
-     "after": "516839362000"
+     "before": "515609954246",
+     "after": "515609954259"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "484969557899",
-     "after": "484969557910"
+     "before": "483330740214",
+     "after": "483330740225"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "257304444923",
-     "after": "257304444934"
+     "before": "256582840130",
+     "after": "256582840141"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "567132406714",
-     "after": "567132406725"
+     "before": "565215942884",
+     "after": "565215942896"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214934593159",
-     "after": "214934593169"
+     "before": "214423327430",
+     "after": "214423327441"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "557833665817",
-     "after": "557833665830"
+     "before": "555948624453",
+     "after": "555948624467"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-146",
+     "before": "-154",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-149",
+     "before": "-160",
      "after": "0"
     }
    ]
@@ -228,60 +242,70 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "828708648424",
-     "after": "828708648434"
+     "before": "827740518556",
+     "after": "827740518562"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "290521673221",
-     "after": "290521673227"
+     "before": "285246657713",
+     "after": "285246657716"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "344874275962",
+     "after": "344874275965"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "6541929241",
-     "after": "6541929242"
+     "before": "1219292494673",
+     "after": "1219292494679"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "326280684936",
-     "after": "326280684940"
+     "before": "325672636968",
+     "after": "325672636970"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "566190358829",
-     "after": "566190358837"
+     "before": "563630085853",
+     "after": "563630085858"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214024307623",
-     "after": "214024307626"
+     "before": "213625457642",
+     "after": "213625457645"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "556907063812",
-     "after": "556907063819"
+     "before": "554388769242",
+     "after": "554388769246"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-111",
+     "before": "-116",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-122",
+     "before": "-123",
      "after": "0"
     }
    ]
@@ -321,72 +345,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    3,
+    3
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834248074050",
-     "after": "834248074070"
+     "before": "833099641313",
+     "after": "833099641334"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "290994119249",
-     "after": "290994119256"
+     "before": "286039742108",
+     "after": "286039742116"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345888234730",
+     "after": "345888234736"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "7633513560",
-     "after": "7633513563"
+     "before": "1224844490626",
+     "after": "1224844490647"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516746900665",
-     "after": "516746900679"
+     "before": "515535739492",
+     "after": "515535739506"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "484951335389",
-     "after": "484951335400"
+     "before": "483314689167",
+     "after": "483314689177"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "322572080747",
-     "after": "322572080759"
+     "before": "321810132016",
+     "after": "321810132026"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "567123695426",
-     "after": "567123695439"
+     "before": "565210326496",
+     "after": "565210326509"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214896141878",
-     "after": "214896141885"
+     "before": "214392464232",
+     "after": "214392464239"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "557812705469",
-     "after": "557812705481"
+     "before": "555930161820",
+     "after": "555930161833"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-139",
+     "before": "-152",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-148",
+     "before": "-159",
      "after": "0"
     }
    ]
@@ -434,7 +468,11 @@
    "why": "there is no action called subtensorModule.addStakeAndLock",
    "changes": [],
    "answers": [],
-   "books": []
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ]
   },
   {
    "name": "lending 1",
@@ -464,72 +502,88 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834236881085",
-     "after": "834236881109"
+     "before": "833105849909",
+     "after": "833105849928"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291738571389",
-     "after": "291738571400"
+     "before": "286049241587",
+     "after": "286049241595"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345890195597",
+     "after": "345890195603"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "8732934502",
-     "after": "8732934508"
+     "before": "1224885080005",
+     "after": "1224885080026"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516739945730",
-     "after": "516739945746"
+     "before": "515539308230",
+     "after": "515539308244"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "486191989533",
-     "after": "486191989551"
+     "before": "483330740214",
+     "after": "483330740225"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "327605389493",
-     "after": "327605389504"
+     "before": "326844203290",
+     "after": "326844203302"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "568561940968",
-     "after": "568561940985"
+     "before": "565215942884",
+     "after": "565215942896"
+    },
+    {
+     "who": "Eve",
+     "what": "coins",
+     "before": "996396847040678",
+     "after": "996396847011900"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214893249572",
-     "after": "214893249583"
+     "before": "214393948337",
+     "after": "214393948345"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "559239761333",
-     "after": "559239761351"
+     "before": "555948624453",
+     "after": "555948624467"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-150",
+     "before": "-155",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-161",
+     "before": "-162",
      "after": "0"
     }
    ]
@@ -561,72 +615,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834304373204",
-     "after": "834304373227"
+     "before": "833157605722",
+     "after": "833157605739"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291738571389",
-     "after": "291738571400"
+     "before": "286049241587",
+     "after": "286049241595"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345906612094",
+     "after": "345906612100"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "8732934502",
-     "after": "8732934508"
+     "before": "1224885080005",
+     "after": "1224885080026"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516781887547",
-     "after": "516781887564"
+     "before": "515569186490",
+     "after": "515569186505"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "486191989533",
-     "after": "486191989551"
+     "before": "483330740214",
+     "after": "483330740225"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "327478512995",
-     "after": "327478513008"
+     "before": "326733727329",
+     "after": "326733727339"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "568561940968",
-     "after": "568561940985"
+     "before": "565215942884",
+     "after": "565215942896"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214910691642",
-     "after": "214910691651"
+     "before": "214406373614",
+     "after": "214406373624"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "559239761333",
-     "after": "559239761351"
+     "before": "555948624453",
+     "after": "555948624467"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-150",
+     "before": "-154",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-161",
+     "before": "-162",
      "after": "0"
     }
    ]
@@ -669,7 +733,11 @@
    "why": "there is no action called lending.closeBuyLongV2",
    "changes": [],
    "answers": [],
-   "books": []
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ]
   },
   {
    "name": "lending 4",
@@ -696,78 +764,88 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834236881085",
-     "after": "834236881109"
+     "before": "836073863061",
+     "after": "836073863087"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291424573304",
-     "after": "291424573315"
+     "before": "285997920749",
+     "after": "285997920756"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "346487266376",
+     "after": "346487266385"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "8725868079",
-     "after": "8725868083"
+     "before": "1224665708579",
+     "after": "1224665708598"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516739945730",
-     "after": "516739945746"
+     "before": "516625972272",
+     "after": "516625972292"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "485668701329",
-     "after": "485668701344"
+     "before": "483244024591",
+     "after": "483244024599"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "327605389493",
-     "after": "327605389504"
+     "before": "327533132025",
+     "after": "327533132037"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "567949998025",
-     "after": "567949998040"
+     "before": "565114536020",
+     "after": "565114536034"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214893249572",
-     "after": "214893249583"
+     "before": "214845852177",
+     "after": "214845852188"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "559009636989",
-     "after": "559009637004"
+     "before": "555949663772",
+     "after": "555949663782"
     },
     {
      "who": "Ferdie",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "317368059142",
-     "after": "317368059149"
+     "before": "125219265884",
+     "after": "125219265887"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-161",
+     "before": "-169",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-167",
+     "before": "-166",
      "after": "0"
     }
    ]
@@ -803,7 +881,11 @@
    "why": "there is no action called lending.openShortWithRootStake",
    "changes": [],
    "answers": [],
-   "books": []
+   "books": [],
+   "accepted": [
+    2,
+    2
+   ]
   },
   {
    "name": "rewards 1",
@@ -834,72 +916,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834236881085",
-     "after": "834236881108"
+     "before": "833105849907",
+     "after": "833105849926"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291738571389",
-     "after": "291738571400"
+     "before": "286049241587",
+     "after": "286049241595"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345890195596",
+     "after": "345890195602"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "8732934502",
-     "after": "8732934508"
+     "before": "1224885080005",
+     "after": "1224885080026"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516641634180",
-     "after": "516641634196"
+     "before": "515456268102",
+     "after": "515456268117"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "486191989533",
-     "after": "486191989551"
+     "before": "483330740214",
+     "after": "483330740225"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "327703701044",
-     "after": "327703701055"
+     "before": "326927243415",
+     "after": "326927243426"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "568561940968",
-     "after": "568561940985"
+     "before": "565215942884",
+     "after": "565215942896"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214893249572",
-     "after": "214893249583"
+     "before": "214393948337",
+     "after": "214393948344"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "559239761333",
-     "after": "559239761351"
+     "before": "555948624453",
+     "after": "555948624467"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-149",
+     "before": "-154",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-161",
+     "before": "-162",
      "after": "0"
     }
    ]
@@ -944,72 +1036,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834236881085",
-     "after": "834236881109"
+     "before": "833105849906",
+     "after": "833105849926"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291738571389",
-     "after": "291738571400"
+     "before": "286049241587",
+     "after": "286049241595"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345890195596",
+     "after": "345890195603"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "8732934502",
-     "after": "8732934508"
+     "before": "1224885080005",
+     "after": "1224885080026"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516739945730",
-     "after": "516739945746"
+     "before": "515539308229",
+     "after": "515539308243"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "486191989533",
-     "after": "486191989551"
+     "before": "483330740214",
+     "after": "483330740225"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "327605389493",
-     "after": "327605389504"
+     "before": "326844203290",
+     "after": "326844203299"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "568561940968",
-     "after": "568561940985"
+     "before": "565215942884",
+     "after": "565215942896"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214893249572",
-     "after": "214893249583"
+     "before": "214393948337",
+     "after": "214393948344"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "559239761333",
-     "after": "559239761351"
+     "before": "555948624453",
+     "after": "555948624467"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-150",
+     "before": "-153",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-161",
+     "before": "-162",
      "after": "0"
     }
    ]
@@ -1051,7 +1153,11 @@
    "why": "there is no action called subtensorModule.redeemBasket",
    "changes": [],
    "answers": [],
-   "books": []
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ]
   },
   {
    "name": "rewards 4",
@@ -1084,72 +1190,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    3
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "831086176022",
-     "after": "831086176036"
+     "before": "833111338282",
+     "after": "833111338300"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291005872579",
-     "after": "291005872586"
+     "before": "285607818367",
+     "after": "285607818371"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345891934826",
+     "after": "345891934833"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "7633737365",
-     "after": "7633737369"
+     "before": "1221916563277",
+     "after": "1221916563290"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "515455641759",
-     "after": "515455641768"
+     "before": "515542473626",
+     "after": "515542473639"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "484970922703",
-     "after": "484970922713"
+     "before": "482584877681",
+     "after": "482584877688"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "326791160004",
-     "after": "326791160011"
+     "before": "326846210105",
+     "after": "326846210115"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "567134002742",
-     "after": "567134002755"
+     "before": "564343717386",
+     "after": "564343717394"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214359154511",
-     "after": "214359154517"
+     "before": "214395264711",
+     "after": "214395264717"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "557835235676",
-     "after": "557835235687"
+     "before": "555090700023",
+     "after": "555090700032"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-132",
+     "before": "-145",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-145",
+     "before": "-149",
      "after": "0"
     }
    ]
@@ -1185,72 +1301,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    3,
+    3
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "831082293675",
-     "after": "831082293692"
+     "before": "833105849906",
+     "after": "833105849926"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291005053631",
-     "after": "291005053638"
+     "before": "285607374503",
+     "after": "285607374509"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345890195596",
+     "after": "345890195603"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "7633720144",
-     "after": "7633720147"
+     "before": "1221914666538",
+     "after": "1221914666552"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "515453229666",
-     "after": "515453229676"
+     "before": "515539308229",
+     "after": "515539308243"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "484969557899",
-     "after": "484969557910"
+     "before": "482584127695",
+     "after": "482584127703"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "326789630773",
-     "after": "326789630780"
+     "before": "326844203290",
+     "after": "326844203299"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "567132406714",
-     "after": "567132406725"
+     "before": "564342840341",
+     "after": "564342840348"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214358151410",
-     "after": "214358151417"
+     "before": "214393948337",
+     "after": "214393948344"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "557833665817",
-     "after": "557833665830"
+     "before": "555089837357",
+     "after": "555089837366"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-138",
+     "before": "-148",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-146",
+     "before": "-150",
      "after": "0"
     }
    ]
@@ -1284,72 +1410,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834240183429",
-     "after": "834240183453"
+     "before": "833108391248",
+     "after": "833108391266"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291738571389",
-     "after": "291738571400"
+     "before": "286049241587",
+     "after": "286049241595"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345891000233",
+     "after": "345891000239"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "8732934502",
-     "after": "8732934508"
+     "before": "1224885080005",
+     "after": "1224885080026"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516741993907",
-     "after": "516741993923"
+     "before": "515540772666",
+     "after": "515540772680"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "486191989533",
-     "after": "486191989551"
+     "before": "483330740214",
+     "after": "483330740225"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "327606688006",
-     "after": "327606688018"
+     "before": "326845131720",
+     "after": "326845131730"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "568561940968",
-     "after": "568561940985"
+     "before": "565215942884",
+     "after": "565215942896"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_h2",
-     "before": "211886600573",
-     "after": "211886600582"
+     "before": "211388209503",
+     "after": "211388209511"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_h2",
-     "before": "559239761333",
-     "after": "559239761351"
+     "before": "555948624453",
+     "after": "555948624467"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-150",
+     "before": "-151",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-161",
+     "before": "-162",
      "after": "0"
     }
    ]
@@ -1371,72 +1507,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    1,
+    1
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "831082293675",
-     "after": "831082293692"
+     "before": "833105849906",
+     "after": "833105849926"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291005053631",
-     "after": "291005053638"
+     "before": "285607374503",
+     "after": "285607374509"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345890195596",
+     "after": "345890195603"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "7633720144",
-     "after": "7633720147"
+     "before": "1221914666538",
+     "after": "1221914666552"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "515453229666",
-     "after": "515453229676"
+     "before": "515539308229",
+     "after": "515539308243"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "484969557899",
-     "after": "484969557910"
+     "before": "482584127695",
+     "after": "482584127703"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "567132406714",
-     "after": "567132406725"
+     "before": "564342840341",
+     "after": "564342840348"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_h2",
-     "before": "326789630773",
-     "after": "326789630780"
+     "before": "326844203290",
+     "after": "326844203299"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214358151410",
-     "after": "214358151417"
+     "before": "214393948337",
+     "after": "214393948344"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "557833665817",
-     "after": "557833665830"
+     "before": "555089837357",
+     "after": "555089837366"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-138",
+     "before": "-148",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-146",
+     "before": "-150",
      "after": "0"
     }
    ]
@@ -1478,72 +1624,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    4,
+    4
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834236881085",
-     "after": "834236881109"
+     "before": "833105849906",
+     "after": "833105849926"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291738571389",
-     "after": "291738571400"
+     "before": "286049241587",
+     "after": "286049241595"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345890195596",
+     "after": "345890195603"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "8732934502",
-     "after": "8732934508"
+     "before": "1224885080005",
+     "after": "1224885080026"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516739945730",
-     "after": "516739945746"
+     "before": "515539308229",
+     "after": "515539308243"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "486191989533",
-     "after": "486191989551"
+     "before": "483330740214",
+     "after": "483330740225"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "327605389493",
-     "after": "327605389504"
+     "before": "326844203290",
+     "after": "326844203299"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "568561940968",
-     "after": "568561940985"
+     "before": "565215942884",
+     "after": "565215942896"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214893249572",
-     "after": "214893249583"
+     "before": "214393948337",
+     "after": "214393948344"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "559239761333",
-     "after": "559239761351"
+     "before": "555948624453",
+     "after": "555948624467"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-157",
+     "before": "-161",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-169",
+     "before": "-168",
      "after": "0"
     }
    ]
@@ -1574,72 +1730,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "834236881085",
-     "after": "834236881109"
+     "before": "833105849906",
+     "after": "833105849926"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "291737822983",
-     "after": "291737822994"
+     "before": "286049136601",
+     "after": "286049136609"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345890195596",
+     "after": "345890195603"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "8732914871",
-     "after": "8732914875"
+     "before": "1224884630842",
+     "after": "1224884630864"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "516739945730",
-     "after": "516739945746"
+     "before": "515539308229",
+     "after": "515539308243"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "486190742289",
-     "after": "486190742305"
+     "before": "483330562820",
+     "after": "483330562833"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "327605389493",
-     "after": "327605389504"
+     "before": "326844203290",
+     "after": "326844203299"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "568560482418",
-     "after": "568560482435"
+     "before": "565215735439",
+     "after": "565215735450"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "214893249572",
-     "after": "214893249583"
+     "before": "214393948337",
+     "after": "214393948344"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "561192538510",
-     "after": "561192538529"
+     "before": "556688554316",
+     "after": "556688554329"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-156",
+     "before": "-158",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-164",
+     "before": "-169",
      "after": "0"
     }
    ]
@@ -1675,72 +1841,82 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    3,
+    3
+   ],
    "changes": [
     {
      "who": "Alice",
      "what": "stake on subnet 2 with Alice_hk",
-     "before": "827929410486",
-     "after": "827929410494"
+     "before": "827175124649",
+     "after": "827175124654"
     },
     {
      "who": "Alice",
      "what": "stake on subnet 3 with Alice_hk",
-     "before": "290271140058",
-     "after": "290271140061"
+     "before": "285165365483",
+     "after": "285165365486"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "344694674726",
+     "after": "344694674728"
     },
     {
      "who": "Bob",
      "what": "stake on subnet 3 with Bob_hk",
-     "before": "6537219089",
-     "after": "6537219090"
+     "before": "1218945317202",
+     "after": "1218945317208"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 2 with Charlie_hk",
-     "before": "514165897734",
-     "after": "514165897739"
+     "before": "513364704760",
+     "after": "513364704764"
     },
     {
      "who": "Charlie",
      "what": "stake on subnet 3 with Charlie_hk",
-     "before": "483746466626",
-     "after": "483746466631"
+     "before": "481837275350",
+     "after": "481837275354"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 2 with Dave_hk",
-     "before": "325973481602",
-     "after": "325973481605"
+     "before": "325465537247",
+     "after": "325465537251"
     },
     {
      "who": "Dave",
      "what": "stake on subnet 3 with Dave_hk",
-     "before": "565702101066",
-     "after": "565702101072"
+     "before": "563469457339",
+     "after": "563469457342"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 2 with Eve_hk",
-     "before": "213822797131",
-     "after": "213822797134"
+     "before": "213489610268",
+     "after": "213489610270"
     },
     {
      "who": "Eve",
      "what": "stake on subnet 3 with Eve_hk",
-     "before": "556426811557",
-     "after": "556426811563"
+     "before": "554230774402",
+     "after": "554230774407"
     }
    ],
    "answers": [],
    "books": [
     {
      "book": "subnet2",
-     "before": "-114",
+     "before": "-120",
      "after": "0"
     },
     {
      "book": "subnet3",
-     "before": "-121",
+     "before": "-125",
      "after": "0"
     }
    ]
@@ -1749,77 +1925,117 @@
  "idle": {
   "outcome": "both",
   "why": null,
+  "accepted": [
+   0,
+   0
+  ],
   "changes": [
    {
     "who": "Alice",
     "what": "stake on subnet 2 with Alice_hk",
-    "before": "831082293675",
-    "after": "831082293692"
+    "before": "833105849906",
+    "after": "833105849926"
    },
    {
     "who": "Alice",
     "what": "stake on subnet 3 with Alice_hk",
-    "before": "291005053631",
-    "after": "291005053638"
+    "before": "285607374503",
+    "after": "285607374509"
+   },
+   {
+    "who": "Bob",
+    "what": "stake on subnet 2 with Alice_hk",
+    "before": "345890195596",
+    "after": "345890195603"
    },
    {
     "who": "Bob",
     "what": "stake on subnet 3 with Bob_hk",
-    "before": "7633720144",
-    "after": "7633720147"
+    "before": "1221914666538",
+    "after": "1221914666552"
    },
    {
     "who": "Charlie",
     "what": "stake on subnet 2 with Charlie_hk",
-    "before": "515453229666",
-    "after": "515453229676"
+    "before": "515539308229",
+    "after": "515539308243"
    },
    {
     "who": "Charlie",
     "what": "stake on subnet 3 with Charlie_hk",
-    "before": "484969557899",
-    "after": "484969557910"
+    "before": "482584127695",
+    "after": "482584127703"
    },
    {
     "who": "Dave",
     "what": "stake on subnet 2 with Dave_hk",
-    "before": "326789630773",
-    "after": "326789630780"
+    "before": "326844203290",
+    "after": "326844203299"
    },
    {
     "who": "Dave",
     "what": "stake on subnet 3 with Dave_hk",
-    "before": "567132406714",
-    "after": "567132406725"
+    "before": "564342840341",
+    "after": "564342840348"
    },
    {
     "who": "Eve",
     "what": "stake on subnet 2 with Eve_hk",
-    "before": "214358151410",
-    "after": "214358151417"
+    "before": "214393948337",
+    "after": "214393948344"
    },
    {
     "who": "Eve",
     "what": "stake on subnet 3 with Eve_hk",
-    "before": "557833665817",
-    "after": "557833665830"
+    "before": "555089837357",
+    "after": "555089837366"
    }
   ],
   "answers": [],
   "books": [
    {
     "book": "subnet2",
-    "before": "-138",
+    "before": "-148",
     "after": "0"
    },
    {
     "book": "subnet3",
-    "before": "-146",
+    "before": "-150",
     "after": "0"
    }
   ]
  },
- "found": [],
+ "found": [
+  {
+   "name": "lending 1",
+   "shortest": [
+    [
+     "Eve",
+     "lending.openShort",
+     2,
+     300000000,
+     200000000000,
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "lending.closeShort",
+     2,
+     900000000000
+    ]
+   ],
+   "change": {
+    "who": "Eve",
+    "what": "coins",
+    "before": "996396847040678",
+    "after": "996396847011900"
+   }
+  }
+ ],
  "added": [
   "adminUtils.sudoSetPoolLiquidityTaxBps",
   "adminUtils.sudoSetStakerYieldHalfLifeBlocks",
@@ -1830,12 +2046,12 @@
  "fixed": [
   {
    "book": "subnet2",
-   "before": "-138",
+   "before": "-148",
    "after": "0"
   },
   {
    "book": "subnet3",
-   "before": "-146",
+   "before": "-150",
    "after": "0"
   }
  ],

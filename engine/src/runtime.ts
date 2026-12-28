@@ -34,24 +34,26 @@ export class Runtime {
   static limited(wasm: Bytes): Bytes { return withLoopLimit(wasm, new Runtime(wasm).heapBase()) }
 }
 
+/** Loop turns spent, and how many are allowed. Counted in turns, not seconds, so every machine stops at the same point. */
+export interface Work { used: number; max: number }
+
 /** One block runs in one instance, as it does when a real node imports a block. */
 export class Session {
   private runtime: Runtime
   private store: Store
   private live: { host: Host; exports: WebAssembly.Exports } | null = null
-  /** Most loop turns any one call took. */
-  turns = 0
-  constructor(runtime: Runtime, store: Store) { this.runtime = runtime; this.store = store }
+  private work: Work
+  constructor(runtime: Runtime, store: Store, work: Work = { used: 0, max: Infinity }) { this.runtime = runtime; this.store = store; this.work = work }
   call(method: string, args: Bytes): Bytes {
     const { host, exports } = (this.live ??= this.runtime.boot(this.store)), depth = this.store.depth, at = host.put(args)
     const base = (exports.__heap_base as WebAssembly.Global).value, note = () => new Uint32Array(host.memory.buffer, base, 1)
-    note()[0] = LOOP_LIMIT
+    const allowed = Math.max(1, Math.min(LOOP_LIMIT, this.work.max - this.work.used)); note()[0] = allowed
     try {
       const out = host.span((exports[method] as (p: number, n: number) => bigint)(at, args.length))
-      this.turns = Math.max(this.turns, LOOP_LIMIT - note()[0]!)
+      this.work.used += allowed - note()[0]!
       return out
     } catch (e) {
-      const ranOut = note()[0] === 0
+      const ranOut = note()[0] === 0; this.work.used += allowed - note()[0]!
       this.store.unwindTo(depth); this.live = null
       if (e instanceof ChainPanic) throw e
       throw new ChainPanic(ranOut ? 'the chain never finished' : host.lastLog || String(e))

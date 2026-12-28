@@ -16,7 +16,7 @@ import { Runtime } from '../engine/src/runtime.ts'
 import { Spec } from '../engine/src/chain.ts'
 import { makeWorld } from '../engine/src/world.ts'
 import { Hideout } from '../engine/src/planted.ts'
-import { judge, realHoldings } from '../engine/src/judge.ts'
+import { judge, onReal, type Real } from '../engine/src/judge.ts'
 import { actions, mutate, randomList, rng } from '../engine/src/random.ts'
 import { checkList, type List } from '../engine/src/list.ts'
 import { SPECIALISTS } from './specialists.ts'
@@ -62,7 +62,7 @@ function feel(part: number, parts: number): void {
   console.log('felt done', secs())
 }
 function score(part: number, parts: number, bugs: number, skip = 0): void {
-  const sides = Object.entries(SIDES).map(([side, m]) => ({ side, entries: Array.from({ length: m }, (_, i) => (JSON.parse(fs.readFileSync(path.join(out, `${side}-${i}.json`), 'utf8')).entries as Entry[]).map((e, j) => ({ ...e, miner: i, set: new Set<number>(JSON.parse(fs.readFileSync(path.join(out, 'felt', `${side}-${i}-${j}.json`), 'utf8'))), real: undefined as Map<string, string> | undefined }))).flat() }))
+  const sides = Object.entries(SIDES).map(([side, m]) => ({ side, entries: Array.from({ length: m }, (_, i) => (JSON.parse(fs.readFileSync(path.join(out, `${side}-${i}.json`), 'utf8')).entries as Entry[]).map((e, j) => ({ ...e, miner: i, set: new Set<number>(JSON.parse(fs.readFileSync(path.join(out, 'felt', `${side}-${i}-${j}.json`), 'utf8'))), real: undefined as Real | undefined }))).flat() }))
   const reach = [...new Set(sides.flatMap((s) => s.entries.flatMap((e) => e.seen)))].sort((x, y) => x - y), r = rng(BUG_SEED), drawn = new Set<number>()
   while (drawn.size < Math.min(bugs, reach.length)) drawn.add(reach[r(reach.length)]!)
   const file = path.join(out, `${skip ? 'round2' : 'score'}-${part}.jsonl`); if (!fs.existsSync(file)) fs.writeFileSync(file, '')
@@ -73,7 +73,7 @@ function score(part: number, parts: number, bugs: number, skip = 0): void {
     const broken = hideout.planted(id), row: Record<string, unknown> = { id, fn: hideout.sites[id]!.name }
     for (const s of sides) {
       let hit: unknown = null, tried = 0
-      for (const e of s.entries) if (e.set.has(id)) { tried++; e.real ??= realHoldings(world, e.list); const v = judge(world, e.list, broken, e.real); if (v.caught) { hit = { miner: e.miner, why: v.why }; break } }
+      for (const e of s.entries) if (e.set.has(id)) { tried++; e.real ??= onReal(world, e.list); const v = judge(world, e.list, broken, e.real); if (v.caught) { hit = { miner: e.miner, why: v.why }; break } }
       row[s.side] = { tried, hit }
     }
     fs.appendFileSync(file, JSON.stringify(row) + '\n'); console.log(k, secs(), sides.map((s) => `${s.side}:${(row[s.side] as any).hit?.why ?? '-'}/${(row[s.side] as any).tried}`).join('  '))

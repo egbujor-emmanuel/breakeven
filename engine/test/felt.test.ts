@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { makeWorld } from '../src/world.ts'
 import { Hideout } from '../src/planted.ts'
-import { judge, realHoldings } from '../src/judge.ts'
+import { judge, onReal } from '../src/judge.ts'
 import { rng } from '../src/random.ts'
 import type { List } from '../src/list.ts'
 import { spec as load, wasm } from './kit.ts'
@@ -15,6 +15,6 @@ test('a place can only be felt if the list walked over it', () => assert.deepEqu
 test('some places are walked over without ever mattering', () => assert.ok(felt.size > 0 && felt.size < seen.size))
 test('equal-or-different slips always matter', () => assert.deepEqual([...seen].filter((x) => /became (equal|different)/.test(hide.sites[x]!.kind) && !felt.has(x)), []))
 test('bugs that are never felt are never caught', () => {
-  const quiet = [...seen].filter((x) => !felt.has(x)), r = rng(7), real = realHoldings(world, list)
+  const quiet = [...seen].filter((x) => !felt.has(x)), r = rng(7), real = onReal(world, list)
   for (let i = 0; i < 12; i++) { const id = quiet[r(quiet.length)]!; assert.equal(judge(world, list, hide.planted(id), real).why, null, `place ${id}`) }
 })

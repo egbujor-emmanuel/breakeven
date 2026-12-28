@@ -29,6 +29,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -67,12 +71,16 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    3,
+    3
+   ],
    "changes": [
     {
      "who": "Dave",
      "what": "coins",
-     "before": "998047686155926",
-     "after": "998047686068426"
+     "before": "1000990122498966",
+     "after": "1000990122411466"
     }
    ],
    "answers": [],
@@ -103,6 +111,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -142,6 +154,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    3,
+    3
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -187,6 +203,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    3,
+    4
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -219,6 +239,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -250,6 +274,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -292,7 +320,11 @@
    "why": "there is no action called lending.closeBuyLongV2",
    "changes": [],
    "answers": [],
-   "books": []
+   "books": [],
+   "accepted": [
+    3,
+    3
+   ]
   },
   {
    "name": "lending 4",
@@ -319,6 +351,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -352,6 +388,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [
     {
      "who": "Ferdie",
@@ -392,6 +432,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -436,6 +480,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -477,7 +525,11 @@
    "why": "there is no action called subtensorModule.redeemBasket",
    "changes": [],
    "answers": [],
-   "books": []
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ]
   },
   {
    "name": "rewards 4",
@@ -510,6 +562,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    3
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -545,6 +601,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    3,
+    3
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -578,6 +638,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -599,6 +663,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    1,
+    1
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -640,6 +708,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    4,
+    4
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -670,6 +742,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    2,
+    2
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -705,6 +781,10 @@
    ],
    "outcome": "both",
    "why": null,
+   "accepted": [
+    3,
+    3
+   ],
    "changes": [],
    "answers": [],
    "books": []
@@ -713,6 +793,10 @@
  "idle": {
   "outcome": "both",
   "why": null,
+  "accepted": [
+   0,
+   0
+  ],
   "changes": [],
   "answers": [],
   "books": []

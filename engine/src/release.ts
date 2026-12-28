@@ -13,7 +13,7 @@ export interface Change { who: string; what: string; before: bigint; after: bigi
 export type Outcome = 'both' | 'new action' | 'removed action' | 'halts new' | 'halts old' | 'neither'
 /** `before` is null when the old release could not play the list at all. */
 export interface Book { book: string; before: bigint | null; after: bigint }
-export interface Compared { outcome: Outcome; why: string | null; changes: Change[]; answers: { step: number; before: string; after: string }[]; books: Book[] }
+export interface Compared { outcome: Outcome; why: string | null; changes: Change[]; answers: { step: number; before: string; after: string }[]; books: Book[]; /** Actions the new release accepted, and all it was asked. */ accepted: [number, number] }
 
 /** Subnet 1 is written straight into the first block by the preset, not opened by a person, so its counter starts out of step in our network only. */
 const BOOKS = NETS.filter((n) => n > 1)
@@ -58,16 +58,18 @@ function runOn(world: Chain, spec: Spec, list: List): Run {
   }
 }
 
+const took = (told: Told[]): [number, number] => [told.filter((t) => t.answer === 'ok').length, told.length]
+
 export function compare(world: Chain, oldSpec: Spec, newSpec: Spec, list: List): Compared {
-  const a = runOn(world, oldSpec, list), b = runOn(world, newSpec, list), only = (outcome: Outcome, why: string, books: Book[] = []): Compared => ({ outcome, why, changes: [], answers: [], books })
+  const a = runOn(world, oldSpec, list), b = runOn(world, newSpec, list), only = (outcome: Outcome, why: string, books: Book[] = [], told: Told[] = []): Compared => ({ outcome, why, changes: [], answers: [], books, accepted: took(told) })
   if ('halt' in b) return only('halts new', b.halt)
   if ('bad' in b) return only('bad' in a ? 'neither' : 'removed action', b.bad)
   const gb = gaps(b.c, BOOKS), name = (g: { rule: string; net?: number }) => g.rule + (g.net ?? '')
   if ('halt' in a) return only('halts old', a.halt)
-  if ('bad' in a) return only('new action', a.bad, gb.filter((g) => g.off).map((g) => ({ book: name(g), before: null, after: g.off }))) // nothing to compare with, but its books must still balance
+  if ('bad' in a) return only('new action', a.bad, gb.filter((g) => g.off).map((g) => ({ book: name(g), before: null, after: g.off })), b.told) // nothing to compare with, but its books must still balance
   const pa = purses(a.c), pb = purses(b.c), ga = gaps(a.c, BOOKS)
   return {
-    outcome: 'both', why: null,
+    outcome: 'both', why: null, accepted: took(b.told),
     changes: [...new Set([...pa.keys(), ...pb.keys()])].flatMap((k) => { const [who, what] = k.split('|') as [string, string], before = pa.get(k) ?? 0n, after = pb.get(k) ?? 0n; return before === after ? [] : [{ who, what, before, after }] }),
     answers: a.told.flatMap((t, i) => (t.answer === b.told[i]!.answer ? [] : [{ step: t.step, before: t.answer, after: b.told[i]!.answer }])),
     books: gb.flatMap((g, i) => (g.off || ga[i]!.off ? [{ book: name(g), before: ga[i]!.off, after: g.off }] : [])),

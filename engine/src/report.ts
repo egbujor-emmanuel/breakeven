@@ -56,6 +56,7 @@ export function page(r: Report, from: Side, to: Side, seconds: number, spec: Spe
   const both = r.rows.filter((x) => x.outcome === 'both').length, out: string[] = [], say = (s = '') => out.push(s)
   say(`${from.name} -> ${to.name}`); say(HEADLINE[r.verdict]); say()
   say(`Played ${plural(both, 'list')} of money actions on both releases, from the same starting point, in ${seconds.toFixed(0)} seconds.`)
+  say(`The new release accepted ${r.rows.reduce((n, x) => n + x.accepted[0], 0)} of the ${r.rows.reduce((n, x) => n + x.accepted[1], 0)} actions; a refused action is part of the test too.`)
   const halts = r.rows.filter((x) => x.outcome === 'halts new'); if (halts.length) { say(); say('Stops the chain:'); for (const h of halts) say(`  ${h.name}: ${h.why}`) }
   say(); say('Do the books balance on the new release?')
   if (!r.broken.length) say('  Yes, on every list.'); for (const { name, book } of r.broken.slice(0, 5)) say(`  No. ${bookName(book.book)} is out by ${exact(book.after)} (${name}).`)
