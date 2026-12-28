@@ -8,6 +8,8 @@ Bittensor ships new chain code about once every two days (13 releases in Decembe
 
 The team already has tests: state checks, a fuzz test for lending, mainnet clone regressions. Each covers what its author thought of. Breakeven pays strangers to think of the rest, before the release goes live.
 
+**The moment that matters.** A finished release becomes a public proposal, and goes live once 2 of 3 keyholders sign. Measured on the main chain for 11 releases from v497 to v603: the median was 110 blocks, about 22 minutes, and 8 of the 11 went live within an hour (`evidence/releases/signing-window.txt`; v500 left out because v501 replaced it). In that time nobody can work out by hand whose money the new code changes. Breakeven's answer is ready within minutes: here are the people who end up with a different amount, the shortest list of actions that shows it, and whether the books still balance. The keyholders sign, or ask first.
+
 ## 2. The product in one sentence
 
 Miners send short lists of ordinary money actions; validators play them on a private copy of the real chain code and pay for every list that makes the books stop adding up.
@@ -47,6 +49,14 @@ This is the jackpot and the danger. The list must not become a public recipe.
 4. When a release fixes the problem, the list is opened. Anyone can check that it breaks the old release and passes the new one. That check releases the reward. No one has to be trusted, including us.
 
 If an ordinary entry turns out to break the real code, the validator software withholds the list from every public record and seals it the same way.
+
+## 5b. Comparing two releases
+
+Two copies of the same practice network. One keeps the old release, one takes the upgrade the way the real network does, one-off work included. The same list plays on both. The report names everyone whose money differs, every action that now gets a different answer, and any book that moved.
+
+Checked against history: between v507 and v508 it finds the team's own 16 December fix (books 138 and 146 units out become exactly 0). Between v602 and v603 it reports nothing on all 21 lists. Between v600 and v601 it reports two actions that cost slightly more; that release announced tunable fees.
+
+The code is public on GitHub before the proposal. Never say nobody could have looked earlier.
 
 ## 6. The money rules
 
