@@ -16,6 +16,7 @@
     "compare": "node subnet/src/compare.ts",
     "test": "npm test --workspace engine --workspace subnet --workspace site",
     "replay": "node subnet/src/replay.ts",
+    "check": "node subnet/src/check.ts",
     "evidence": "node evidence/verify.ts",
     "miner": "node --disable-sigusr1 subnet/src/main.ts miner",
     "validator": "node --disable-sigusr1 subnet/src/main.ts validator",

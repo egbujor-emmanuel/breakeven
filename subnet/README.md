@@ -30,6 +30,13 @@ npm run validator -- --net 809 --key hotkey.json
 
 Replaying uses as many processes as the computer has spare cores and memory for; `--players 4` sets the number. The scores do not depend on it.
 
+**Check our vote.** No key needed, and nothing taken from us. Reads a finished round from the chain, plays it on your computer, and compares the result with the vote our validator cast. The chain opens a vote up to two and a half hours after its round closes, so without `--round` it takes the newest round that can be checked.
+
+```
+npm run check
+npm run check -- --round 19574
+```
+
 **Replay.** No key needed. Works a finished round out again from its public record and compares.
 
 ```

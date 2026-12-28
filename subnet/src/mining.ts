@@ -12,7 +12,7 @@ import { hotkey } from './keys.ts'
 import { fits, QUIET, sendEntry, sortOut } from './miner.ts'
 import { live, type Net } from './net.ts'
 import { alone } from './sandbox.ts'
-import { upTo } from './validating.ts'
+import { upTo } from './scoring.ts'
 import { liveCode, type Code } from './watch.ts'
 
 /** Seconds. LAST_CALL: stop searching this long before the close, so the entry still gets on the chain. */

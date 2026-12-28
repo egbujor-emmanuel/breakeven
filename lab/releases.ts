@@ -1,4 +1,4 @@
-/** Writes the one-page report and its full data for past upgrades: node releases.ts v507:v508 v600:v601 */
+/** The report with only the lists we started with, to see what miners' lists add: node lab/releases.ts v600:v601. The full report is `npm run compare`. */
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { check } from '../engine/src/cli.ts'
@@ -6,11 +6,7 @@ const at = (p: string) => fileURLToPath(new URL(p, import.meta.url)),
   lists = JSON.parse(fs.readFileSync(at('../corpus/lists.json'), 'utf8'))
 for (const pair of process.argv.slice(2)) {
   const [from, to] = pair.split(':'),
-    { r, text } = await check(at(`../runtimes/${from}.wasm`), at(`../runtimes/${to}.wasm`), lists)
-  fs.writeFileSync(at(`../evidence/releases/${from}-${to}.txt`), text)
-  fs.writeFileSync(
-    at(`../evidence/releases/${from}-${to}.json`),
-    JSON.stringify(r, (_, v) => (typeof v === 'bigint' ? String(v) : v), 1),
-  )
+    { text } = await check(at(`../runtimes/${from}.wasm`), at(`../runtimes/${to}.wasm`), lists)
+  fs.writeFileSync(at(`../evidence/releases/${from}-${to}-our-lists-only.txt`), text)
   console.log(text)
 }

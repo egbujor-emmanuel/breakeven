@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { mnemonicGenerate } from '@polkadot/util-crypto'
+import { append, brokenAt, linesOf } from '../src/check.ts'
 import { freeze, thaw } from '../src/frozen.ts'
 import { hotkey } from '../src/keys.ts'
 import { blockAt } from '../src/net.ts'
@@ -67,4 +68,26 @@ test('every test the threat model names exists', () => {
     for (const n of names)
       assert.ok(code.includes(n.replace(/^refuses /, '')) || n.endsWith('.ts'), `no such test: ${n}`)
   }
+})
+
+test('the public log shows it when a line is changed or dropped', () => {
+  const line = (round: number) => ({
+      round,
+      checked: '',
+      agrees: true,
+      entries: 4,
+      hidden: 30,
+      caught: [],
+      collection: '',
+      vote: { uids: [0], values: [65535] },
+    }),
+    log = [1, 2, 3].reduce((text, n) => append(text, line(n)), ''),
+    rows = log.trimEnd().split('\n')
+  assert.equal(brokenAt(log), null)
+  assert.deepEqual(
+    linesOf(log).map((l) => l.round),
+    [1, 2, 3],
+  )
+  assert.equal(brokenAt(log.replace('"agrees":true', '"agrees":false')), 2)
+  assert.equal(brokenAt([rows[0], rows[2]].join('\n')), 3)
 })

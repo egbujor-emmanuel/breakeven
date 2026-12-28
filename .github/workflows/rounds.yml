@@ -1,0 +1,58 @@
+# Every round of subnet 809, worked out again on GitHub's computers from the chain alone, and compared with the vote our validator cast.
+# The result is one line a round in rounds.jsonl on the branch "record". Each line carries the fingerprint of the line before it.
+name: rounds
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rounds
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # The released code, and the collection up to the last round checked. Both are checked or worked out again when missing.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            runtimes
+            data
+          key: rounds-${{ github.run_id }}
+          restore-keys: rounds-
+      - run: npm run releases
+      # Exit code 2 means there is no record yet. Any other failure stops here, so a bad connection can never start the record again from nothing.
+      - name: Fetch the record so far
+        run: |
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$url" record > /dev/null; then
+            git clone -q --depth 1 -b record "$url" record
+          else
+            [ $? -eq 2 ]
+            git init -q -b record record
+            git -C record remote add origin "$url"
+          fi
+      - name: Work the next rounds out from the chain
+        id: check
+        run: npm run check -- --log record/rounds.jsonl --most 3
+      - name: Publish the record
+        if: always() && steps.check.outcome != 'skipped'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd record
+          [ -s rounds.jsonl ] || exit 0
+          git add rounds.jsonl
+          git diff --cached --quiet && exit 0
+          git -c user.name=rounds -c user.email=rounds@users.noreply.github.com commit -qm "rounds: checked from the chain"
+          git push -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" record

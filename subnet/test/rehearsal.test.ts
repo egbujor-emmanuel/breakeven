@@ -12,6 +12,7 @@ import { makeWorld } from '../../engine/src/world.ts'
 import type { List } from '../../engine/src/list.ts'
 import { spec as load } from '../../engine/test/kit.ts'
 import { closes, closeTime, openRound, readTime } from '../src/clock.ts'
+import { votedFor } from '../src/check.ts'
 import { catchUp, digest, grow, type Collection } from '../src/collection.ts'
 import { gather } from '../src/gather.ts'
 import { job, publicRecord, vote } from '../src/validator.ts'
@@ -164,6 +165,8 @@ test('a whole round on the real chain code', async (t) => {
   await t.test('the vote is locked, then opened by the chain itself at the predicted epoch', async () => {
     assert.equal(r.answer, 'ok')
     assert.ok(r.opens! > c.height)
+    history(c).set(c.height, c.fork())
+    assert.equal(await votedFor(v, NET, round), null, 'nobody can read the vote yet')
     const weights = () => (c.read('subtensorModule', 'weights', NET, g.hotkeys.size && g.owner) as any).toJSON()
     assert.deepEqual(weights(), [])
     const at = r.opens!
@@ -175,6 +178,10 @@ test('a whole round on the real chain code', async (t) => {
       weights().map((w: number[]) => w[0]),
       r.uids,
     )
+  })
+  await t.test('anybody can find that vote on the chain afterwards and compare it with their own sums', async () => {
+    history(c).set(c.height, c.fork())
+    assert.deepEqual(await votedFor(v, NET, round), { uids: r.uids, values: r.values, opened: r.opens })
   })
   await t.test('miners who found bugs are paid; the unearned part is burned', () => {
     const pay = (c.read('subtensorModule', 'incentive', NET) as any).toJSON() as number[]
