@@ -69,5 +69,5 @@ test('opening the subnet: the plan alone sends nothing; doing it twice does noth
   const c = makeWorld(spec, true), sent: { section: string; method: string; args: any[] }[] = [], net = as(c, 'Ferdie', sent), A = (n: string) => spec.address(n), p = { owner: A('Ferdie'), validator: A('Ferdie_hk'), miners: [A('Ferdie_h2'), A('Ferdie_h3')], stake: 50_000_000_000n, most: 10n ** 15n }
   assert.equal(await setup(net, p, false, () => {}, null), null); assert.equal(sent.length, 0)
   const n = (await setup(net, p, true, () => {}, null))!; assert.equal(n, 4); assert.deepEqual(sent.map((x) => x.method), ['registerNetwork', 'startCall', 'burnedRegister', 'burnedRegister', 'addStake'])
-  assert.equal(await setup(net, p, true, () => {}, n), n); assert.equal(sent.length, 5); await assert.rejects(setup(net, p, true, () => {}, 2), /not ours/); await assert.rejects(setup(net, { ...p, most: 1n }, true, () => {}, null), /may cost more/)
+  assert.equal(await setup(net, p, true, () => {}, n), n); assert.equal(sent.length, 5); assert.equal(await setup(net, p, true, () => {}, null), n, 'a restart finds the first one'); assert.equal(sent.length, 5); await assert.rejects(setup(net, p, true, () => {}, 2), /not ours/); await assert.rejects(setup(as(makeWorld(spec, true), 'Ferdie'), { ...p, most: 1n }, true, () => {}, null), /may cost more/)
 })

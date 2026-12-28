@@ -4,17 +4,24 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { setTimeout as rest } from 'node:timers/promises'
 import { Keyring } from '@polkadot/keyring'
 import { cryptoWaitReady, mnemonicGenerate } from '@polkadot/util-crypto'
 import { live, whole, type Net } from './net.ts'
 
 export interface Plan { owner: string; validator: string; miners: string[]; stake: bigint; most: bigint }
-const S = 'subtensorModule'
+const S = 'subtensorModule', AT_ONCE = 25, SPARE = 25, NEAR = 10, POLL = 2_000, FAR_POLL = 30_000, LATE = 'Custom error: 6'
+/** The whole network opens at most one subnet every so many blocks. How many are left? */
+export async function turnIn(net: Net): Promise<number> { return Math.max(0, whole(await net.get(S, 'lastRateLimitedBlock', { NetworkLastRegistered: null })) + whole(await net.get(S, 'networkRateLimit')) - (await net.head())) }
 export async function setup(net: Net, p: Plan, go: boolean, say: (s: string) => void, netuid: number | null): Promise<number | null> {
-  const act = async (what: string, m: string, ...a: unknown[]) => { if (!go) return say(`would ${what}`); const r = await net.send(S, m, ...a); if (r !== 'ok') throw new Error(`${what}: ${r}`); say(`done: ${what}`) }
+  const act = async (what: string, m: string, ...a: unknown[]) => { if (!go) return say(`would ${what}`); let r = await net.send(S, m, ...a); while (m === 'registerNetwork' && r.includes(LATE)) { await queue(); r = await net.send(S, m, ...a) } if (r !== 'ok') throw new Error(`${what}: ${r}`); say(`done: ${what}`) }
+  const queue = async () => { for (let told = Infinity, left = 0; ; await rest(left > NEAR ? FAR_POLL : POLL)) { left = await turnIn(net); if (!left) return; if (told - left >= 50) { say(`${new Date().toLocaleTimeString('en-GB')} ${left} blocks until the network lets anybody open a subnet`); told = left } } }
   const mine = async (n: number) => (await net.get(S, 'subnetOwner', n)) === p.owner && (await net.get(S, 'subnetOwnerHotkey', n)) === p.validator
   if (netuid === null) {
+    // A restart must find the subnet we already opened, never buy another. Only a key that has sent something can own one.
+    if (whole((await net.get('system', 'account', p.owner)).nonce)) for (let n = 1, end = whole(await net.get(S, 'totalNetworks')) + SPARE; n <= end; n += AT_ONCE) { const got = (await Promise.all(Array.from({ length: AT_ONCE }, async (_, i) => ((await mine(n + i)) ? n + i : 0)))).find(Boolean); if (got) { say(`subnet ${got} is already ours`); return setup(net, p, go, say, got) } }
     const last = BigInt(await net.get(S, 'networkLastLockCost')); if (last > p.most) throw new Error(`the slot may cost more than allowed (${last} units)`)
+    if (go) await queue()
     await act('open a subnet', 'registerNetwork', p.validator); if (!go) { say('would then switch it on, register the miners and stake to the validator'); return null }
     const total = whole(await net.get(S, 'totalNetworks')); for (let n = total + 2; n > 0 && netuid === null; n--) if (await mine(n)) netuid = n
     if (netuid === null) throw new Error('the subnet opened but was not found')
