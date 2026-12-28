@@ -40,10 +40,10 @@ const SCENES = {
     await r.until(a); r.say('s7-0'); for (let i = 0; i < 22; i++) r.sound('key', a + 0.5 + i * 0.077); await r.point('#term', { dx: 0.5, dy: 0.25, s: 1.2 }); await r.until(b); const v = r.say('s7-1'); r.sound('pop', b + 0.1); await r.point('.act:nth-child(1)', { s: 0.8 }); await r.point('.act:nth-child(2)', { s: 0.7 }); await r.until(w(0.45)); r.sound('pop', w(0.5)); await r.point('#hex', { dy: 0.35, s: 0.7 }); await r.until(w(0.76)); r.sound('stamp', w(0.78)); await r.point('#opens', { dx: 0.75, s: 0.6 }); await r.until(v.end + 0.5);
   },
   async open(r) {
-    const a = 0.3, b = a + L('s8-0') + 0.1, c = b + L('s8-1') + GAP, caught = [c + 0.9, c + 1.35, c + 1.8, c + 2.1, c + 2.4];
+    const a = 0.3, b = a + L('s8-0') + 0.1, c = b + L('s8-1') + GAP, caught = Array.from({ length: 8 }, (_, i) => c + 0.9 + (i < 3 ? i * 0.45 : 0.9 + (i - 2) * 0.18));
     await r.go({ num: a + 0.15, open: a + 1.55, copies: b + 0.8, caught, burn: c + 1.9 });
-    await r.until(a); r.say('s8-0'); r.sound('pop', a + 0.15); await r.point('#num', { dx: 0.4, dy: 0.7, s: 0.7 }); await r.until(a + 1.3); r.sound('stamp', a + 1.55); await r.point('.entry >> nth=1', { s: 0.7 }); await r.until(b); r.say('s8-1'); await r.point('#num', { dx: 0.5, dy: 0.7, s: 0.6 }); await r.until(b + 1.1); await r.point('#c3', { s: 0.7 }); await r.until(c); const v = r.say('s8-2'), spots = await r.page.evaluate(() => window.spot);
-    for (const [i, s] of spots.entries()) { r.sound('pop', caught[i]); await r.point(`#c${s}`, { dy: 0.8, s: Math.max(0.3, Math.min(0.7, caught[i] - r.now())) }); } await r.until(v.end + 0.7);
+    await r.until(a); r.say('s8-0'); r.sound('pop', a + 0.15); await r.point('#num', { dx: 0.4, dy: 0.7, s: 0.7 }); await r.until(a + 1.3); r.sound('stamp', a + 1.55); await r.point('.entry >> nth=1', { s: 0.7 }); await r.until(b); r.say('s8-1'); await r.point('#num', { dx: 0.5, dy: 0.7, s: 0.6 }); await r.until(b + 1.1); await r.point('#c13', { s: 0.7 }); await r.until(c); const v = r.say('s8-2'), spots = await r.page.evaluate(() => window.spot);
+    for (const [i, s] of spots.entries()) { r.sound('pop', caught[i]); if (i > 2) continue; await r.point(`#c${s}`, { dy: 0.8, s: Math.max(0.3, Math.min(0.7, caught[i] - r.now())) }); } await r.until(v.end + 0.7);
   },
   async attacks(r) {
     const S = ['s9-0', 's9-1', 's9-2'], at = []; let t = 0.4; for (const s of S) { at.push(t); t += L(s) + 0.45; }
