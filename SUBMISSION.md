@@ -23,12 +23,31 @@ NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the 
 | Technical execution | 25 | Live on subnet 809. The chain itself opens entries and votes. The engine runs Bittensor's released code in Node and in a browser. A full round is rehearsed on the real v603 code in the tests |
 | Market relevance | 15 | Every Bittensor release needs this answer before it is signed. The report on 507 to 508 shows the team's own December fix working |
 | Suitability for Bittensor | 10 | Knowing the chain is what earns: with the same budget, four specialists we wrote caught 70 of 239 hidden mistakes and a general tool 48 ([evidence/contest-2](evidence/contest-2)). A subnet is a way to pay many people who each know one corner |
-| Sustainability beyond emissions | 10 | Teams that ship upgrades that move money pay for a private round against code they have not released yet. Bittensor's chain is built with a kit many other chains use, so the engine carries over |
-| Go-to-market | 10 | First users: the people who sign Bittensor releases, with one command and one page. Next: subnet owners whose coins those releases touch. Then other chains built with the same kit |
+| Scalability and economic sustainability | 10 | Every entry has the same size limit and the replaying splits over processor cores, so a round's work grows in step with the number of miners. Customers pay for private rounds; see below |
+| Go-to-market | 10 | See below |
+
+## Go-to-market
+
+**Who needs it first.** The people who sign Bittensor releases. They get the page free for every release, because that is what proves the subnet works. The way in is the release itself: the report is ready minutes after a release is published, and the collection of lists is open for the Bittensor team to add to their own tests.
+
+**Who pays.** Teams that run their own chain and ship upgrades that move money. They already pay for this kind of check. In late 2025 Acurast paid for a review of 10,500 lines that found 1 critical and 5 high-severity problems, and Hydration paid two bug bounties. A shared fund that covered part of those costs has since closed ([sources](evidence/market/README.md)). None of them is our customer yet.
+
+**What they buy.** A private round. The team hands over the release it has not published. Miners' lists are played on it, and the team gets the page and the shortest list of actions behind every difference. A review looks at code once; a private round can run on every release.
+
+**Where the money goes.** Part of each payment buys the subnet's own coin and burns it, so paying customers support what miners earn. The rest pays for running the service.
+
+| When | What |
+|---|---|
+| Now | Subnet 809 on the test network, with our own validator and four miners |
+| Right after the event | Open the test network to outside miners and validators. Publish the page for every Bittensor release |
+| Next | Offer the collection to the Bittensor team, and run a first private round for another chain |
+| Main network | A place cost 219.7 TAO on 28 December 2026. We would raise it with Bitstarter, and move once outside miners have earned on the test network |
 
 ## Links
 | What | Where |
 |---|---|
 | Code and setup | [README.md](README.md), [subnet/README.md](subnet/README.md) |
 | Five-minute tour | [JUDGES.md](JUDGES.md) |
+| Work out a finished round again yourself | `npm run replay`, in [subnet/README.md](subnet/README.md) |
+| Pitch deck | [deck/breakeven.pdf](deck/breakeven.pdf) |
 | Rebuild it from nothing | [REPRODUCE.md](REPRODUCE.md) |

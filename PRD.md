@@ -93,7 +93,7 @@ All read from the chain's own state after every block.
 
 ## 9. Who pays when emissions stop
 
-Teams that build chains on the same kit (Substrate) ship upgrades that move money and buy audits before each one. They pay for a private round against their unreleased code. Bittensor subnets are the first users, because the engine already knows their rules.
+Teams that build chains on the same kit (Substrate) ship upgrades that move money and buy audits before each one. They pay for a private round against their unreleased code. Part of each payment buys the subnet's coin and burns it. Bittensor subnets are the first users, because the engine already knows their rules.
 
 ## 10. Safety of the people running it
 

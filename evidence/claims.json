@@ -1,4 +1,5 @@
 [
+  { "claim": "A main network place cost 219.7 TAO on 28 December 2026", "file": "evidence/market/README.md", "contains": ["219718421249"] },
   {"claim": "Release 507's books were out and 508's are exact", "file": "evidence/releases/v507-v508.json", "check": "fixed"},
   {"claim": "600 to 601: books balance, two actions cost 0.00004375 and 0.00007875 TAO more", "file": "evidence/releases/v600-v601.txt", "contains": ["Books balance", "Dave ends with 0.00004375 less", "Ferdie ends with 0.00007875 less"]},
   {"claim": "601 to 602: nobody's money changes", "file": "evidence/releases/v601-v602.json", "check": "same"},
