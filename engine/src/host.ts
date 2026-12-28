@@ -1,5 +1,6 @@
 /** The functions a Bittensor runtime asks its node for, in memory. No network, no disk, no keys. */
 import { Store, toKey, fromKey, type Bytes } from './store.ts'
+export type { Bytes }
 import { blake2b, keccak256, sha256, twox } from '@polkadot/wasm-crypto'
 
 const EMPTY = new Uint8Array(0)

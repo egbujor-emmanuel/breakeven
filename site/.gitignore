@@ -1,5 +1,5 @@
 public/runtimes/
-scripts/*.jsonl
+scripts/*.log
 tmp/
 dist/
 public/worlds/

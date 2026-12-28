@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { lock, open, realPulse, ROOM, roundAt, timeOf } from '../src/lock.ts'
 import { makeWorld } from '../../engine/src/world.ts'
 import { toKey } from '../../engine/src/store.ts'
-import { compactStripLength } from '../../engine/node_modules/@polkadot/util/index.js'
+import { compactStripLength } from '@polkadot/util'
 import { spec as load } from '../../engine/test/kit.ts'
 import pulses from './pulses.json' with { type: 'json' }
 const hex = (h: string) => new Uint8Array(Buffer.from(h, 'hex')), [a, b] = pulses as [any, any]

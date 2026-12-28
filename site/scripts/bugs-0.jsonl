@@ -1,0 +1,10 @@
+{"name":"staking 1","felt":1045,"caught":[]}
+{"name":"staking 3","felt":1044,"caught":[{"id":2481,"site":{"id":2481,"fn":4184,"name":"pallet_subtensor::staking::stake_utils::_<impl pallet_subtensor::pallet::Pallet<T>>::swap_tao_for_alpha_with_prepared","at":4836220,"from":124,"to":125,"kind":"add became subtract"},"books":[["subnet3","-18446741448139225136"]],"ms":768}]}
+{"name":"staking 5","felt":1000,"caught":[]}
+{"name":"lending 2","felt":1162,"caught":[{"id":2087,"site":{"id":2087,"fn":4138,"name":"pallet_lending::longs::_<impl pallet_lending::pallet::Pallet<T>>::return_collateral","at":4805770,"from":82,"to":81,"kind":"different became equal"},"books":[["subnet2","-29999999892"]],"ms":2503},{"id":5974,"site":{"id":5974,"fn":7734,"name":"pallet_subtensor::coinbase::tao::_<impl pallet_subtensor::pallet::Pallet<T>>::mint_tao","at":8957214,"from":125,"to":124,"kind":"subtract became add"},"books":[["coins","10282464063102082"]],"ms":1880}]}
+{"name":"lending 4","felt":1077,"caught":[{"id":2481,"site":{"id":2481,"fn":4184,"name":"pallet_subtensor::staking::stake_utils::_<impl pallet_subtensor::pallet::Pallet<T>>::swap_tao_for_alpha_with_prepared","at":4836220,"from":124,"to":125,"kind":"add became subtract"},"books":[["subnet3","-18446740847720535252"]],"ms":1905}]}
+{"name":"rewards 1","felt":764,"caught":[{"id":7995,"site":{"id":7995,"fn":7822,"name":"pallet_subtensor::coinbase::run_coinbase::_<impl pallet_subtensor::pallet::Pallet<T>>::emit_to_subnets","at":9342564,"from":124,"to":125,"kind":"add became subtract"},"books":[["subnet2","66567026281141340781"],["subnet3","54423923804796247590"]],"ms":1675}]}
+{"name":"rewards 3","felt":854,"caught":[]}
+{"name":"rewards 5","felt":737,"caught":[{"id":9356,"site":{"id":9356,"fn":7859,"name":"pallet_subtensor::coinbase::run_coinbase::_<impl pallet_subtensor::pallet::Pallet<T>>::distribute_dividends_and_incentives","at":9519852,"from":84,"to":88,"kind":"less-than became at-most"},"books":[["subnet2","-12"],["subnet3","-10"]],"ms":1442}]}
+{"name":"lifecycle 2","felt":785,"caught":[]}
+{"name":"lifecycle 4","felt":959,"caught":[]}
