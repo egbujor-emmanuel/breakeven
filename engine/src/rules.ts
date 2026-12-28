@@ -2,12 +2,21 @@
 import type { Chain } from './chain.ts'
 import type { Bytes } from './host.ts'
 
-const le = (b: Bytes, at = 0, n = b.length): bigint => { let r = 0n; for (let i = at + n - 1; i >= at; i--) r = (r << 8n) | BigInt(b[i]!); return r }
+const le = (b: Bytes, at = 0, n = b.length): bigint => {
+  let r = 0n
+  for (let i = at + n - 1; i >= at; i--) r = (r << 8n) | BigInt(b[i]!)
+  return r
+}
 const u16Tail = (k: string): number => k.charCodeAt(k.length - 2) | (k.charCodeAt(k.length - 1) << 8)
 const u16Head = (k: string): number => k.charCodeAt(0) | (k.charCodeAt(1) << 8)
-const num = (c: Chain, s: string, i: string, ...a: unknown[]): bigint => (c.has(s, i) ? BigInt(String(c.read(s, i, ...a))) : 0n)
+const num = (c: Chain, s: string, i: string, ...a: unknown[]): bigint =>
+  c.has(s, i) ? BigInt(String(c.read(s, i, ...a))) : 0n
 
-export interface Gap { rule: 'coins' | 'stake' | 'subnet'; net?: number; off: bigint }
+export interface Gap {
+  rule: 'coins' | 'stake' | 'subnet'
+  net?: number
+  off: bigint
+}
 
 /** Wallet coins must equal the coins the chain says exist. */
 export function coinGap(c: Chain): bigint {
@@ -21,7 +30,14 @@ export function stakeGap(c: Chain): bigint {
   for (const [, v] of c.table('subtensorModule', 'subnetTAO')) pools += le(v)
   return pools - num(c, 'subtensorModule', 'totalStake')
 }
-const WAITING = ['pendingServerEmission', 'pendingValidatorEmission', 'pendingRootAlphaDivs', 'pendingOwnerCut', 'pendingGammaEmission', 'subnetProtocolAlpha']
+const WAITING = [
+  'pendingServerEmission',
+  'pendingValidatorEmission',
+  'pendingRootAlphaDivs',
+  'pendingOwnerCut',
+  'pendingGammaEmission',
+  'subnetProtocolAlpha',
+]
 /** The team's own formula (their PR #3490): a subnet's issued coins equal every live claim plus what was burned. */
 export function subnetGap(c: Chain, net: number): bigint {
   let claims = num(c, 'alphaAssets', 'alphaBurned', net)
@@ -30,21 +46,38 @@ export function subnetGap(c: Chain, net: number): bigint {
   for (const [k, v] of c.table('subtensorModule', 'pendingBasketDeposits')) if (u16Tail(k) === net) claims += le(v)
   for (const [k, v] of c.table('subtensorModule', 'unconvertedGammaEmission')) if (u16Head(k) === net) claims += le(v)
   // An open long holds the holder's collateral and the coins it lifted out of the pool: [liftedTao, liftedAlpha, collateral, ...]
-  for (const book of ['longPositions', 'buyLongPositions']) for (const [k, v] of c.table('lending', book)) if (u16Head(k) === net) claims += le(v, 8, 8) + le(v, 16, 8)
+  for (const book of ['longPositions', 'buyLongPositions'])
+    for (const [k, v] of c.table('lending', book)) if (u16Head(k) === net) claims += le(v, 8, 8) + le(v, 16, 8)
   return claims - num(c, 'subtensorModule', 'subnetAlphaOut', net)
 }
 export function gaps(c: Chain, nets: readonly number[]): Gap[] {
-  return [{ rule: 'coins', off: coinGap(c) }, { rule: 'stake', off: stakeGap(c) }, ...nets.map((net) => ({ rule: 'subnet' as const, net, off: subnetGap(c, net) }))]
+  return [
+    { rule: 'coins', off: coinGap(c) },
+    { rule: 'stake', off: stakeGap(c) },
+    ...nets.map((net) => ({ rule: 'subnet' as const, net, off: subnetGap(c, net) })),
+  ]
 }
 
 const MONEY_TABLES: readonly [string, string][] = [
-  ['system', 'account'], ['subtensorModule', 'totalHotkeyAlpha'], ['subtensorModule', 'alphaV2'], ['subtensorModule', 'subnetTAO'], ['subtensorModule', 'subnetAlphaIn'],
-  ['subtensorModule', 'subnetAlphaOut'], ['subtensorModule', 'subnetProtocolAlpha'], ['subtensorModule', 'totalHotkeySharesV2'], ['subtensorModule', 'gammaDeposits'], ['lending', 'positions'], ['lending', 'longPositions'], ['lending', 'buyLongPositions'],
+  ['system', 'account'],
+  ['subtensorModule', 'totalHotkeyAlpha'],
+  ['subtensorModule', 'alphaV2'],
+  ['subtensorModule', 'subnetTAO'],
+  ['subtensorModule', 'subnetAlphaIn'],
+  ['subtensorModule', 'subnetAlphaOut'],
+  ['subtensorModule', 'subnetProtocolAlpha'],
+  ['subtensorModule', 'totalHotkeySharesV2'],
+  ['subtensorModule', 'gammaDeposits'],
+  ['lending', 'positions'],
+  ['lending', 'longPositions'],
+  ['lending', 'buyLongPositions'],
 ]
 /** Everyone's money, as one comparable snapshot. */
 export function holdings(c: Chain): Map<string, string> {
   const out = new Map<string, string>()
-  for (const [s, i] of MONEY_TABLES) for (const [k, v] of c.table(s, i)) out.set(`${s}.${i}|${k}`, String.fromCharCode(...(i === 'account' ? v.subarray(16, 48) : v)))
+  for (const [s, i] of MONEY_TABLES)
+    for (const [k, v] of c.table(s, i))
+      out.set(`${s}.${i}|${k}`, String.fromCharCode(...(i === 'account' ? v.subarray(16, 48) : v)))
   return out
 }
 /** Tables where two runs disagree. */

@@ -4,7 +4,8 @@ import { checkList, play, LIMITS, BadList } from '../src/list.ts'
 import { makeWorld } from '../src/world.ts'
 import { spec as load } from './kit.ts'
 
-const spec = await load('v603'), add = ['Eve', 'subtensorModule.addStake', '@Eve_hk', 2, 1000000007]
+const spec = await load('v603'),
+  add = ['Eve', 'subtensorModule.addStake', '@Eve_hk', 2, 1000000007]
 const refused: [string, unknown, RegExp][] = [
   ['a program instead of a list', 'while(true){}', /at least one step/],
   ['an empty list', [], /at least one step/],
@@ -23,7 +24,13 @@ const refused: [string, unknown, RegExp][] = [
   ['too many steps', Array.from({ length: LIMITS.steps + 1 }, () => add), /at most/],
   ['a fraction', [['Eve', 'subtensorModule.addStake', '@Eve_hk', 2, 1.5]], /whole/],
 ]
-for (const [what, list, why] of refused) test(`refuses ${what}`, () => { assert.throws(() => checkList(spec, list), (e: Error) => e instanceof BadList && why.test(e.message)) })
+for (const [what, list, why] of refused)
+  test(`refuses ${what}`, () => {
+    assert.throws(
+      () => checkList(spec, list),
+      (e: Error) => e instanceof BadList && why.test(e.message),
+    )
+  })
 test('accepts an ordinary list and the chain runs it', () => {
   const told = play(makeWorld(spec).fork(), checkList(spec, [add, ['wait', 2]]))
   assert.deepEqual(told, [{ step: 0, answer: 'ok' }])
