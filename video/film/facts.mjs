@@ -8,10 +8,11 @@ const log = ['data/logs/miner.log', 'data/logs/miner.now.log'].filter(f => exist
 const me = rec.entries.find(e => e.uid === locked.out[0].uid), short = me.hotkey.slice(0, 6), end = log.findIndex(l => l.includes(`${short} round ${round}: ok`));
 const contest = txt('evidence/contest-2/result.txt'), won = n => Number(new RegExp(`^${n}\\s+caught (\\d+)`, 'm').exec(contest)[1]);
 const plain = l => l.map(s => sayStep(s)), shown = new Set(), rows = l => l.reduce((n, s) => n + Math.ceil(s.length / 25), 0),
-  // What of a list fits a miner's card, in plain words: all of it, or its start and how much follows.
-  card = l => { if (l.length <= 4 && rows(l) <= 8) return l; for (let k = 3; k > 1; k--) if (rows(l.slice(0, k)) <= 7) return [...l.slice(0, k), `and ${l.length - k} more steps`]; },
+  // What of a list fits a miner's card, in plain words: all of it, or a few steps in a row and how many more there are.
+  plainly = l => l.every(s => !/[({]|: /.test(s)),
+  card = l => { if (l.length <= 4 && rows(l) <= 8 && plainly(l)) return l; for (let k = 3; k > 1; k--) for (let i = 0; i + k <= l.length; i++) { const some = l.slice(i, i + k); if (rows(some) <= 7 && plainly(some)) return [...some, `and ${l.length - k} more steps`]; } },
   // One list per miner, whole if possible, and not one already shown for another miner.
-  pick = e => { const all = e.lists.filter(l => l.length > 1).map(l => card(plain(l))).filter(l => l && l.every(s => !/[({]|: /.test(s))).sort((a, b) => / more steps$/.test(a.at(-1)) - / more steps$/.test(b.at(-1)) || b.length - a.length), l = all.find(x => !shown.has(x.join())) ?? all[0]; shown.add(l.join()); return l; };
+  pick = e => { const all = e.lists.filter(l => l.length > 1).map(l => card(plain(l))).filter(Boolean).sort((a, b) => / more steps$/.test(a.at(-1)) - / more steps$/.test(b.at(-1)) || b.length - a.length), l = all.find(x => !shown.has(x.join())) ?? all[0]; shown.add(l.join()); return l; };
 const hex = locked.out[0].value.info.fields[0].timelockEncrypted;
 const out = {
   releases: JSON.parse(read('data/releases.json', 'utf8')), waits, report: txt('evidence/releases/v507-v508.txt').trimEnd().split('\n'),

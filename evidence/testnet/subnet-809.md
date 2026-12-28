@@ -59,5 +59,15 @@ All five keys are ours. The first round with entries is 19567.
 ## The copying test, and the rule it changed
 
 - After a round, every entry can be read by anybody. We played somebody with no tool of their own, sending 12 lists that round 19570 had opened. Alone in round 19571 they would have caught 7 of 29 mistakes and been paid.
-- Until then only lists that had earned joined the collection. From round 19572 on every sound list joins once its round is open, so sent again it earns nothing. The test: `a list pays in the round it was made for: sent again later by anybody, it earns nothing, even if it had not been paid`.
+- Until then only lists that had earned joined the collection. From round 19572 on every sound list joins once its round is open, so what the collection catches pays nobody. The test: `next round: a validator that was here all along and one that is new agree, and somebody else's list earns nothing`.
 - Under that rule, with every list opened before it already known, round 19571 would have paid 1 share and not 5. Later rounds will show smaller numbers than the ones above.
+
+## Rounds 19572 and 19573, the first under that rule
+
+- Round 19572: 4 miners, 34 lists. 28 new mistakes tried, 4 caught: two by miner 6 and two by miner 5. Full record: `rounds/19572.json`.
+- Round 19573: 4 miners, 20 lists. 30 new mistakes tried, 4 caught: two by miner 6 and two by miner 8. Full record: `rounds/19573.json`.
+- In both, four of the eight shares went to the key that burns.
+
+## All four miners paid, block 8762881
+
+Read back from the chain on 28 December 2026: miner 5 holds 55.35 subnet coins, miner 6 holds 36.90, miner 7 holds 18.45 and miner 8 holds 73.80. All four are ours.

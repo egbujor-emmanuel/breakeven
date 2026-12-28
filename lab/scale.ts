@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import { fileURLToPath } from 'node:url'
+import type { Collection } from '../subnet/src/collection.ts'
 import { playRound, type Job } from '../subnet/src/referee.ts'
 const at = (p: string) => new URL('../' + p, import.meta.url),
   rounds = [19570, 19568, 19567].map((n) =>
@@ -10,6 +11,8 @@ const at = (p: string) => new URL('../' + p, import.meta.url),
 const all = rounds
   .flatMap((r) => r.entries.map((e: any) => e.lists))
   .map((lists, i) => ({ miner: i + 1, block: i + 1, index: 0, lists })) as Job['entries']
+const known = (JSON.parse(fs.readFileSync(at('corpus/collection.json'), 'utf8')) as Collection).lists.map((k) => k.list)
+console.log(`the collection holds ${known.length} lists`)
 console.log(`${os.cpus()[0]!.model.trim()}, ${os.availableParallelism()} cores`)
 for (const run of process.argv.slice(2)) {
   const [miners, players] = run.split('x').map(Number) as [number, number],
@@ -20,7 +23,7 @@ for (const run of process.argv.slice(2)) {
       quota: 8,
       tries: 40,
       code: fileURLToPath(at('runtimes/v603.wasm')),
-      known: rounds[0].collection,
+      known,
       entries: all.slice(0, miners),
     },
     3000,

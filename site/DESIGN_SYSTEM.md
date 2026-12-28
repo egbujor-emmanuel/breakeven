@@ -66,3 +66,5 @@ Structure and behaviour only. Colours, type and spacing stay ours.
 | Every choice box | [Select](https://21st.dev/@shugar/components/select-1) | The browser's own menu, for phones and screen readers, with one drawn arrow that looks the same on every system |
 
 Looked at and left out: accordions for "Ways to cheat" (the answers should be readable without a click), number steppers for the amounts (typing is quicker), and card or badge tables for the rounds (counts are enough).
+
+From [React Bits](https://reactbits.dev) we looked at CountUp for Dave's coins and left it out: it counts through amounts nobody ever had, on a page about exact money, and it brings a second animation library beside GSAP.

@@ -15,6 +15,8 @@ if ($Loop) {
 }
 function Stop-Ours($file) { if (Test-Path $file) { foreach ($l in Get-Content $file) { $id, $born = $l -split ' '; $p = Get-Process -Id $id -ErrorAction SilentlyContinue; if ($p -and "$($p.StartTime.Ticks)" -eq $born) { Stop-Process -Id $id -Force } }; Remove-Item $file } }
 Stop-Ours $ids; Stop-Ours "$logs\validator.pid"; Stop-Ours "$logs\miner.pid"
+# What they said so far is kept: starting again begins a new file.
+Start-Sleep 1; foreach ($w in 'validator', 'miner') { if (Test-Path "$logs\$w.now.log") { Get-Content "$logs\$w.now.log" | Add-Content "$logs\$w.log"; Remove-Item "$logs\$w.now.log" } }
 if ($Stop) { 'stopped'; exit }
 'validator', 'miner' | ForEach-Object { $p = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Loop $_ -Net $Net -Crew `"$Crew`" -ValidatorKey `"$ValidatorKey`" -Search $Search -Players $Players"; "$($p.Id) $($p.StartTime.Ticks)" } | Out-File -Encoding ascii $ids
 "started for subnet $Net"
