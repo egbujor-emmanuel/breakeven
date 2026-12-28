@@ -14,4 +14,4 @@ Four sides, each with the same search budget (1,200 list runs) and the same 40 e
 - Four specialists against one tool with all their knowledge: 6 to 2, too close to call. What pays is knowledge, not the number of miners.
 - Round 1, with 60 bugs, pointed the same way (19 to 15) but was too small to settle it.
 
-The round was planned for 240 bugs. One is not scored yet, because it makes the chain run extremely slowly. Counting it against the specialists changes no conclusion: 22 to 1. The reporting rule was written down before anyone looked (`RULE.md`).
+The round was planned for 240 bugs. One is not scored: it makes the chain run so slowly that we stopped it after five hours. Counting it against the specialists changes no conclusion: 22 to 1. The reporting rule was written down before anyone looked (`RULE.md`).
