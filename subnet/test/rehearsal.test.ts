@@ -13,7 +13,7 @@ import { spec as load } from '../../engine/test/kit.ts'
 import { closes, closeTime, openRound } from '../src/clock.ts'
 import { gather, job, learned, publicRecord, vote } from '../src/validator.ts'
 import { sendEntry, sortOut } from '../src/miner.ts'
-import { playRound } from '../src/sandbox.ts'
+import { playRound } from '../src/referee.ts'
 import type { Net } from '../src/net.ts'
 import { setup } from '../src/setup.ts'
 

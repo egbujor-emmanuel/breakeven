@@ -1,10 +1,11 @@
 /** One round: pick hidden bugs with a random number nobody had when entries closed, then pay each bug once. */
 import { createHash } from 'node:crypto'
-import type { List } from './list.ts'
+import { lengthOf, type List } from './list.ts'
 
 /** `block` and `index` are where the miner's hash landed on chain, so everyone agrees who was first. */
 export interface Entry { miner: number; block: number; index: number; lists: readonly List[] }
-export interface Play { reaches(list: List, place: number): boolean; catches(list: List, place: number): boolean }
+/** `first`: which list in the row is the first to notice the mistake at this place; -1 if none does. */
+export interface Play { reaches(list: List, place: number): boolean; first(lists: readonly List[], place: number): Promise<number> }
 export interface Paid { place: number; miner: number; list: number }
 export interface Result { paid: Paid[]; known: number[]; missed: number[]; shares: Map<number, number>; burned: number }
 
@@ -26,7 +27,7 @@ export function* order(seed: string, places: number): Generator<number> {
 
 /** `known` is the public collection: a bug it already catches pays nobody. `quota` bugs share the round; a missed one is burned.
  *  Half the bugs go only where the collection has never been, so finding new ground pays even when the collection is large. */
-export function score(entries: readonly Entry[], known: readonly List[], play: Play, o: { seed: string; places: number; quota: number }): Result {
+export async function score(entries: readonly Entry[], known: readonly List[], play: Play, o: { seed: string; places: number; quota: number }): Promise<Result> {
   if (!(o.quota > 0)) throw new Error('a round hides at least one bug')
   const first = [...entries].sort((a, b) => a.block - b.block || a.index - b.index), res: Result = { paid: [], known: [], missed: [], shares: new Map(), burned: 1 }
   const used = new Set<number>()
@@ -35,10 +36,10 @@ export function score(entries: readonly Entry[], known: readonly List[], play: P
     if (used.has(place)) continue
     const reached = first.flatMap((e) => e.lists.flatMap((list, i) => (play.reaches(list, place) ? [{ e, i, list }] : [])))
     if (!reached.length) continue
-    const been = known.filter((l) => play.reaches(l, place)); if (untouched && been.length) continue
+    const been = known.filter((l) => play.reaches(l, place)).sort((a, b) => lengthOf(a) - lengthOf(b)); if (untouched && been.length) continue
     used.add(place)
-    if (been.some((l) => play.catches(l, place))) { res.known.push(place); continue }
-    const hit = reached.find((r) => play.catches(r.list, place))
+    if ((await play.first(been, place)) >= 0) { res.known.push(place); continue }
+    const hit = reached[await play.first(reached.map((r) => r.list), place)]
     if (hit) res.paid.push({ place, miner: hit.e.miner, list: hit.i }); else res.missed.push(place)
   }
   const tally = new Map<number, number>()

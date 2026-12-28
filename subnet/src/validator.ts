@@ -6,7 +6,7 @@ import { unpack } from './entry.ts'
 import { opensAt } from './epoch.ts'
 import { lock, realPulse, roundAt } from './lock.ts'
 import { whole, type Net } from './net.ts'
-import { earners, type Answer, type Job } from './player.ts'
+import { earners, type Answer, type Job } from './referee.ts'
 import { toWeights } from './weights.ts'
 
 export interface Sent { uid: number; hotkey: string; block: number; index: number; lists: unknown[] }

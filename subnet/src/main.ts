@@ -16,7 +16,7 @@ import { closeTime, openRound } from './clock.ts'
 import { hotkey } from './keys.ts'
 import { sendEntry, sortOut } from './miner.ts'
 import { live } from './net.ts'
-import { playRound } from './sandbox.ts'
+import { playRound } from './referee.ts'
 import { gather, job, grown, publicRecord, vote } from './validator.ts'
 import { search } from './search.ts'
 import { Hideout } from '../../engine/src/planted.ts'
@@ -54,21 +54,21 @@ async function hunt(netuid: number, crew: readonly Member[], seconds: number, ur
     } catch (e: any) { say(key.address.slice(0, 6), `round ${round}:`, e.message) }
   }
 }
-async function settle(net: Awaited<ReturnType<typeof live>>, netuid: number, round: number, me: Uint8Array, data: string): Promise<void> {
+async function settle(net: Awaited<ReturnType<typeof live>>, netuid: number, round: number, me: Uint8Array, data: string, players?: number): Promise<void> {
   const g = await gather(net, netuid, round); if (!g) return say(`round ${round}: the random number is not on the chain yet`)
   const known = read<List[]>(path.join(data, 'collection.json'), START()), w = await waiting(CODE).catch(async (e) => { say('could not look for a waiting release:', e.message); return { live: await liveCode(CODE), next: null } })
   say(`round ${round}: ${g.entries.length} entries, ${g.void.length} void, code ${w.live.name}${w.next ? `, ${w.next.name} waiting` : ''}`)
-  const a = await playRound(job(g, w.live.file, known, QUOTA, w.next && { old: w.live.file, new: w.next.file }), PLAY); let v = await vote(net, netuid, me, new Map(a.shares), g.owner)
+  const a = await playRound(job(g, w.live.file, known, QUOTA, w.next && { old: w.live.file, new: w.next.file }), PLAY, players); let v = await vote(net, netuid, me, new Map(a.shares), g.owner)
   for (let i = 1; v.answer !== 'ok' && i < VOTES; i++) { say('vote refused:', v.answer); await rest(PAUSE * 1000 * i); v = await vote(net, netuid, me, new Map(a.shares), g.owner) }
   save(path.join(data, 'records', `${round}.json`), publicRecord(round, g, a, w.live.sha256, known, v))
   if (a.alarms.length) save(path.join(ROOT, 'private', `alarm-${netuid}-${round}.json`), a.alarms.map((x) => ({ ...x, hotkey: g.hotkeys.get(x.miner), list: g.entries.find((e) => e.uid === x.miner)!.lists[x.list] })))
   save(path.join(data, 'collection.json'), grown(g, a, known)); say(`round ${round}: ${a.paid.length} bugs paid, ${a.missed.length} missed, ${a.alarms.length} alarms, vote ${v.answer}`)
 }
-async function validate(netuid: number, keyFile: string, url: string): Promise<never> {
+async function validate(netuid: number, keyFile: string, url: string, players?: number): Promise<never> {
   const key = await hotkey(keyFile), data = path.join(ROOT, 'data', String(netuid))
   for (;;) {
     const round = openRound() - 1, ready = closeTime(round) + SETTLE - Date.now() / 1000
-    if (!fs.existsSync(path.join(data, 'records', `${round}.json`)) && ready <= 0) try { const net = await live(url, key); try { await settle(net, netuid, round, key.publicKey, data) } finally { await net.close() } } catch (e: any) { say(`round ${round}:`, e.message) }
+    if (!fs.existsSync(path.join(data, 'records', `${round}.json`)) && ready <= 0) try { const net = await live(url, key); try { await settle(net, netuid, round, key.publicKey, data, players) } finally { await net.close() } } catch (e: any) { say(`round ${round}:`, e.message) }
     await rest(PAUSE * 1000)
   }
 }
@@ -76,9 +76,9 @@ async function watch(): Promise<void> {
   const w = await waiting(CODE); say(`live: ${w.live.name}`); if (!w.next) return say('no newer official release is waiting')
   const { text } = await check(w.live.file, w.next.file, read(path.join(ROOT, 'corpus/lists.json'), [])); console.log(text)
 }
-const { positionals: [what], values: o } = parseArgs({ allowPositionals: true, options: { net: { type: 'string' }, key: { type: 'string' }, lists: { type: 'string' }, search: { type: 'string' }, about: { type: 'string' }, crew: { type: 'string' }, url: { type: 'string', default: TEST } } }), netuid = Number(o.net)
-const need = (ok: unknown) => { if (!ok) { console.error('usage:\n  miner     --net <number> --key <hotkey file> --lists <json file> [--search <seconds a round>] [--about <words in action names>]\n  miner     --net <number> --crew <json file: [{key, about, lists}]> --search <seconds each>\n  validator --net <number> --key <hotkey file>\n  watch'); process.exit(1) } }
+const { positionals: [what], values: o } = parseArgs({ allowPositionals: true, options: { net: { type: 'string' }, key: { type: 'string' }, lists: { type: 'string' }, search: { type: 'string' }, about: { type: 'string' }, crew: { type: 'string' }, players: { type: 'string' }, url: { type: 'string', default: TEST } } }), netuid = Number(o.net)
+const need = (ok: unknown) => { if (!ok) { console.error('usage:\n  miner     --net <number> --key <hotkey file> --lists <json file> [--search <seconds a round>] [--about <words in action names>]\n  miner     --net <number> --crew <json file: [{key, about, lists}]> --search <seconds each>\n  validator --net <number> --key <hotkey file> [--players <programs that replay lists at the same time>]\n  watch'); process.exit(1) } }
 if (what === 'watch') await watch()
 else if (what === 'miner' && o.search) { need(netuid > 0 && (o.key || o.crew) && Number(o.search) > 0); await hunt(netuid, o.crew ? read<Member[]>(o.crew, []) : [{ key: o.key!, about: o.about, lists: o.lists }], Number(o.search), o.url!) }
 else if (what === 'miner') { need(netuid > 0 && o.key && o.lists); await mine(netuid, o.key!, o.lists!, o.url!) }
-else if (what === 'validator') { need(netuid > 0 && o.key); await validate(netuid, o.key!, o.url!) } else need(false)
+else if (what === 'validator') { need(netuid > 0 && o.key); await validate(netuid, o.key!, o.url!, o.players ? Number(o.players) : undefined) } else need(false)
