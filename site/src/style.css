@@ -59,6 +59,8 @@ h2 { font: 600 clamp(24px, 2.6vw, 30px)/1.15 var(--head); letter-spacing: -.01em
 .report select { height: 40px; padding: 0 10px } .paper { background: var(--sheet); margin-top: 12px; padding: 24px 26px } .words { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 14px; font-size: 16px; max-height: 460px; overflow: auto }
 .steps { counter-reset: s; list-style: none; padding: 0; margin-top: 26px; max-width: 820px } .steps li { counter-increment: s; position: relative; padding: 0 0 26px 58px } .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%; background: var(--brass); font: 600 18px/34px var(--head); text-align: center }
 .steps li:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 38px; bottom: 8px; width: 2px; background: var(--ink) } .steps p { max-width: 66ch; margin-top: 3px }
+/* columns of money and counts share the pad's ruled look */
+.rounds { background: var(--sheet); margin-top: 22px; overflow-x: auto } .rounds table { min-width: 560px } .rounds thead th:first-child { border: 0 }
 .tricks { margin-top: 18px } .tricks div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4px 48px; padding: 14px 0 } .tricks dt { font: 600 19px/1.4 var(--head) }
 
 @media (max-width: 820px) {

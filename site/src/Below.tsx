@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Rounds } from './Rounds.tsx'
 const REPORTS = [['v600-v601', 'Release 600 to 601'], ['v507-v508', 'Release 507 to 508'], ['v601-v602', 'Release 601 to 602'], ['v602-v603', 'Release 602 to 603']] as const
 function Report() {
   const [which, setWhich] = useState<string>(REPORTS[0][0]), [text, setText] = useState<string | null>(null)
@@ -40,6 +41,7 @@ export function Below() {
       <p className="lede">Between releases, miners compete to build the collection. Their lists are tested against mistakes hidden in copies of the real code.</p>
       <ol className="steps">{STEPS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
     </section>
+    <Rounds />
     <section aria-labelledby="tricks"><h2 id="tricks">Ways to cheat, and what happens</h2>
       <dl className="tricks">{TRICKS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </section>
