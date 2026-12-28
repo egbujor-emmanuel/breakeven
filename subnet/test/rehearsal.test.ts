@@ -15,6 +15,7 @@ import { gather, job, learned, publicRecord, vote } from '../src/validator.ts'
 import { sendEntry, sortOut } from '../src/miner.ts'
 import { playRound } from '../src/sandbox.ts'
 import type { Net } from '../src/net.ts'
+import { setup } from '../src/setup.ts'
 
 const NUMBERS = new URL('./drand-rehearsal.json', import.meta.url), HASH = '52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971'
 const saved: Record<string, any> = fs.existsSync(NUMBERS) ? JSON.parse(fs.readFileSync(NUMBERS, 'utf8')) : {}
@@ -24,7 +25,7 @@ async function drand(c: Chain, round: number): Promise<void> { // what the chain
   c.store.set(toKey(compactStripLength(q.drand.pulses(round))[1]), (c.spec.reg.createType(t as any, { round, randomness: '0x' + p.randomness, signature: '0x' + p.signature }) as any).toU8a())
 }
 const as = (c: Chain, who: string, sent: { section: string; method: string; args: any[] }[] = []): Net => ({
-  get: async (s, i, ...k) => (c.read(s, i, ...k) as any).toJSON(), head: async () => c.height, madeAt: async (b) => c.time / 1000 - (c.height - b) * 12, encode: (t, v) => c.spec.reg.createType(t as any, v as any).toU8a(),
+  get: async (s, i, ...k) => c.json(s, i, ...k), head: async () => c.height, madeAt: async (b) => c.time / 1000 - (c.height - b) * 12, encode: (t, v) => c.spec.reg.createType(t as any, v as any).toU8a(),
   send: async (section, method, ...args) => { sent.push({ section, method, args }); return c.block([[who, (c.spec.api.tx as any)[section][method](...args)]])[0]! },
 })
 const until = (c: Chain, seconds: number) => { while (c.time / 1000 < seconds) c.block() }
@@ -63,4 +64,10 @@ test('a whole round on the real chain code', async (t) => {
     const pay = (c.read('subtensorModule', 'incentive', NET) as any).toJSON() as number[]; for (const [uid, s] of shares) if (s > 0) assert.ok(pay[uid]! > 0, `miner ${uid}`); const quiet = [...g.hotkeys.keys()].filter((u) => !shares.has(u) && u !== g.owner); for (const u of quiet) assert.equal(pay[u], 0)
   })
   await t.test('the public record says who earned what, and the lists that earned join the collection', () => { const rec = publicRecord(round, g, a, 'v603', [], r); assert.equal(rec.entries.length, 2); assert.equal(rec.alarms, 0); assert.ok(learned(g, a).length > 0) })
+})
+test('opening the subnet: the plan alone sends nothing; doing it twice does nothing twice', async () => {
+  const c = makeWorld(spec, true), sent: { section: string; method: string; args: any[] }[] = [], net = as(c, 'Ferdie', sent), A = (n: string) => spec.address(n), p = { owner: A('Ferdie'), validator: A('Ferdie_hk'), miners: [A('Ferdie_h2'), A('Ferdie_h3')], stake: 50_000_000_000n, most: 10n ** 15n }
+  assert.equal(await setup(net, p, false, () => {}, null), null); assert.equal(sent.length, 0)
+  const n = (await setup(net, p, true, () => {}, null))!; assert.equal(n, 4); assert.deepEqual(sent.map((x) => x.method), ['registerNetwork', 'startCall', 'burnedRegister', 'burnedRegister', 'addStake'])
+  assert.equal(await setup(net, p, true, () => {}, n), n); assert.equal(sent.length, 5); await assert.rejects(setup(net, p, true, () => {}, 2), /not ours/); await assert.rejects(setup(net, { ...p, most: 1n }, true, () => {}, null), /may cost more/)
 })

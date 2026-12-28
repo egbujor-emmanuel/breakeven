@@ -16,10 +16,10 @@ Miners send short lists of ordinary money actions; validators play them on a pri
 
 ## 3. One round
 
-1. **Open.** The round names the chain release, the starting world and the closing block. It also names the future public random number (drand round) that will choose the hidden bugs.
-2. **Commit.** A miner puts the hash of its lists on chain before the close. Nobody can see or copy them.
-3. **Reveal.** After the close, miners hand the lists to validators, who check them against the hash.
-4. **Hide.** The random number now exists. It shuffles every hiding place in the money code. Validators walk that order and hide one small bug at each place where it would change at least one number during some list, up to the round's quota. One play per list settles that for every place at once, exactly, so validators never waste time on bugs a list cannot catch.
+1. **Open.** Rounds follow drand, the public random clock. Round k closes the moment random number k × 1,800 is published, every 90 minutes.
+2. **Lock.** A miner locks up to 12 lists to that future number and puts them on the Bittensor chain itself (`Commitments`, free, about 400 bytes). Nobody can read them yet, not even the validators.
+3. **Open by itself.** When the number is published, the chain opens every entry in its next blocks. Miners run no server and open no port. Nobody can hold back an entry, and every validator reads the same one.
+4. **Hide.** The same random number shuffles every hiding place in the money code. Validators walk that order and hide one small bug at each place where it would change at least one number during some list, up to the round's quota. One play per list settles that for every place at once, exactly, so validators never waste time on bugs a list cannot catch.
 5. **Play.** Each list runs on the real code and on the broken copies. A bug counts as caught when the books stop adding up, somebody ends up with different money, or the chain stops.
 6. **Pay.** Each hidden bug pays once, to the earliest committed list that catches it, and only if the public collection of old lists does not already catch it.
 7. **Keep.** Lists that earned something join the public collection, which any developer can run against the next release.
@@ -28,16 +28,18 @@ Miners send short lists of ordinary money actions; validators play them on a pri
 
 | Attempt | What happens |
 |---|---|
-| Copy another miner | Lists are hidden until the close; afterwards they are in the public collection and earn nothing |
+| Copy another miner | Entries are locked until the close, and each box names its author, so a copied box is void. Afterwards the lists that earned are in the public collection and earn nothing |
 | Run many identities | A bug pays once, however many identities catch it |
 | Guess the hidden bugs | They are chosen by a public random number that does not exist until entries are closed |
 | Validator tells a friend | The validator does not know the bugs before the close either |
-| Give different lists to different validators | The on-chain hash allows exactly one version |
+| Give different lists to different validators | There is one copy, on the chain |
 | Send code that attacks the validator | A list is plain data: names, numbers and waits. Anything else is refused before the chain sees it |
-| Send a list that runs forever | Limits on steps, waits, size and instructions executed; the limit is the same on every machine |
-| Validator copies others' scores | Weights are committed and revealed later (Bittensor's own commit-reveal) |
+| Send a list that runs forever | Limits on steps, waits and size. A broken copy may use 20 times the work the real code needed, counted in steps, so every machine stops at the same point |
+| Validator copies others' scores | Votes are locked the same way and opened by the chain at the next epoch |
 
-If no list catches a hidden bug, its share is burned. The subnet never pays for nothing.
+If no list catches a hidden bug, its share goes to the owner key, which the chain burns. The subnet never pays for nothing.
+
+When a release is waiting to be signed, up to half the round goes to it. The first miner whose list shows the release is worse than the public collection already shows (money moves, books off, chain stops) earns one sixth for each level.
 
 ## 5. When a list breaks the real code
 
@@ -52,7 +54,7 @@ If an ordinary entry turns out to break the real code, the validator software wi
 
 ## 5b. Comparing two releases
 
-Two copies of the same practice network. One keeps the old release, one takes the upgrade the way the real network does, one-off work included. The same list plays on both. The report names everyone whose money differs, every action that now gets a different answer, and any book that moved.
+Two copies of the same practice network, not a copy of everybody's real accounts. One keeps the old release, one takes the upgrade the way the real network does, one-off work included. The same list plays on both. The report names everyone whose money differs, every action that now gets a different answer, and any book that moved.
 
 Checked against history: between v507 and v508 it finds the team's own 16 December fix (books 138 and 146 units out become exactly 0). Between v602 and v603 it reports nothing on all 21 lists. Between v600 and v601 it reports two actions that cost slightly more; that release announced tunable fees.
 
@@ -73,7 +75,7 @@ All read from the chain's own state after every block.
 |---|---|
 | `engine/` | Runs the released chain code in Node or a browser tab. One block about 14 ms |
 | `lab/` | The contest between many miners and one tool, with rules committed before the run |
-| `subnet/` | Miner and validator programs (Python, Bittensor SDK 11), calling the engine |
+| `subnet/` | Miner, validator, locked-down player, release watcher (TypeScript, runs on Windows, Mac and Linux) |
 | `site/` | Break it yourself: a judge edits a list and sees the books move, in about ten seconds, no wallet |
 | `corpus/` | Lists that earned something; one command runs them against any release |
 | `evidence/` | Every public number, with the file it comes from |
@@ -94,5 +96,5 @@ Teams that build chains on the same kit (Substrate) ship upgrades that move mone
 ## 10. Safety of the people running it
 
 - No list contains a program. Validators never run a stranger's code.
-- The machine that plays lists holds no wallet key. A separate signer accepts numbers only.
+- Lists are played in a separate process that cannot read a key, write a file or start a program (`subnet/test/sandbox.test.ts`).
 - The site never asks for a wallet.

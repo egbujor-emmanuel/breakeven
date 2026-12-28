@@ -1,4 +1,5 @@
 /** node src/main.ts miner     --net 7 --key hotkey.json --lists my-lists.json
+ *  node src/main.ts miner     --net 7 --key hotkey.json --lists my-lists.json --search 600 --about Stake    (keeps searching, one entry a round)
  *  node src/main.ts validator --net 7 --key hotkey.json
  *  node src/main.ts watch                                   (no key: compares a waiting release with the live code) */
 import fs from 'node:fs'
@@ -17,6 +18,9 @@ import { sendEntry, sortOut } from './miner.ts'
 import { live } from './net.ts'
 import { playRound } from './sandbox.ts'
 import { gather, job, learned, publicRecord, vote } from './validator.ts'
+import { search } from './search.ts'
+import { Hideout } from '../../engine/src/planted.ts'
+import { QUIET } from './miner.ts'
 import { liveCode, waiting } from './watch.ts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url)), CODE = path.join(ROOT, 'runtimes'), TEST = 'wss://test.finney.opentensor.ai:443'
@@ -30,6 +34,20 @@ async function mine(netuid: number, keyFile: string, listFile: string, url: stri
   if (jackpot.length) { const f = path.join(ROOT, 'private', `jackpot-${Date.now()}.json`); save(f, jackpot); say(`${jackpot.length} of your lists break the live chain code. Not sent. Saved in ${f}. Report them to the Bittensor team and tell nobody else.`) }
   if (!send.length) return say('nothing to send')
   const net = await live(url, key); try { const r = await sendEntry(net, netuid, key.address, send); say(`round ${r.round}: ${r.answer === 'ok' ? `${Math.min(12, send.length)} lists locked on chain in ${r.bytes} bytes; they open ${new Date(closeTime(r.round) * 1000).toLocaleTimeString('en-GB')}` : 'refused: ' + r.answer}`) } finally { await net.close() }
+}
+/** One entry a round: search in what is left of it, then send. */
+async function hunt(netuid: number, keyFile: string, listFile: string | undefined, seconds: number, about: string | undefined, url: string): Promise<never> {
+  const key = await hotkey(keyFile), seeds = listFile ? (JSON.parse(fs.readFileSync(listFile, 'utf8')) as (List | { list: List })[]).map((x) => ('list' in x ? x.list : x)) : []
+  for (let sent = 0; ; ) {
+    const round = openRound(), since = Date.now() / 1000 - closeTime(round - 1); if (round === sent || since < QUIET) { await rest(PAUSE * 1000); continue }
+    try {
+      const code = await liveCode(CODE), wasm = new Uint8Array(fs.readFileSync(code.file)), spec = await Spec.load(Runtime.limited(wasm)), world = makeWorld(spec, true), known = read<List[]>(path.join(ROOT, 'data', String(netuid), 'collection.json'), read<{ list: List }[]>(path.join(ROOT, 'corpus/lists.json'), []).map((x) => x.list))
+      const { send, jackpot } = search({ spec, world, hide: new Hideout(spec, wasm), known, seeds, menu: about ? new RegExp(about) : undefined, seed: round ^ key.publicKey[0]! << 8, seconds: Math.min(seconds, closeTime(round) - Date.now() / 1000 - 300), say })
+      if (jackpot.length) { save(path.join(ROOT, 'private', `jackpot-${round}-${key.address.slice(0, 6)}.json`), jackpot); say(`${jackpot.length} lists break the live chain code. Kept private.`) }
+      if (send.length) { const net = await live(url, key); try { const r = await sendEntry(net, netuid, key.address, send); say(`round ${r.round}: ${r.answer}, ${send.length} lists, ${r.bytes} bytes`) } finally { await net.close() } }
+      sent = round
+    } catch (e: any) { say(`round ${round}:`, e.message); await rest(PAUSE * 1000) }
+  }
 }
 async function settle(net: Awaited<ReturnType<typeof live>>, netuid: number, round: number, me: Uint8Array, data: string): Promise<void> {
   const g = await gather(net, netuid, round); if (!g) return say(`round ${round}: the random number is not on the chain yet`)
@@ -53,8 +71,9 @@ async function watch(): Promise<void> {
   const w = await waiting(CODE); say(`live: ${w.live.name}`); if (!w.next) return say('no newer official release is waiting')
   const { text } = await check(w.live.file, w.next.file, read(path.join(ROOT, 'corpus/lists.json'), [])); console.log(text)
 }
-const { positionals: [what], values: o } = parseArgs({ allowPositionals: true, options: { net: { type: 'string' }, key: { type: 'string' }, lists: { type: 'string' }, url: { type: 'string', default: TEST } } }), netuid = Number(o.net)
-const need = (ok: unknown) => { if (!ok) { console.error('usage:\n  miner     --net <number> --key <hotkey file> --lists <json file>\n  validator --net <number> --key <hotkey file>\n  watch'); process.exit(1) } }
+const { positionals: [what], values: o } = parseArgs({ allowPositionals: true, options: { net: { type: 'string' }, key: { type: 'string' }, lists: { type: 'string' }, search: { type: 'string' }, about: { type: 'string' }, url: { type: 'string', default: TEST } } }), netuid = Number(o.net)
+const need = (ok: unknown) => { if (!ok) { console.error('usage:\n  miner     --net <number> --key <hotkey file> --lists <json file> [--search <seconds a round>] [--about <words in action names>]\n  validator --net <number> --key <hotkey file>\n  watch'); process.exit(1) } }
 if (what === 'watch') await watch()
+else if (what === 'miner' && o.search) { need(netuid > 0 && o.key && Number(o.search) > 0); await hunt(netuid, o.key!, o.lists, Number(o.search), o.about, o.url!) }
 else if (what === 'miner') { need(netuid > 0 && o.key && o.lists); await mine(netuid, o.key!, o.lists!, o.url!) }
 else if (what === 'validator') { need(netuid > 0 && o.key); await validate(netuid, o.key!, o.url!) } else need(false)

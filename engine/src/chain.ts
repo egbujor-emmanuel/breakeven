@@ -108,6 +108,11 @@ export class Chain {
     const raw = this.store.get(toKey(compactStripLength(e(...args))[1]))
     return this.spec.reg.createType(ty as any, raw ?? (e.meta.modifier.isOptional ? undefined : e.meta.fallback.toU8a(true)))
   }
+  /** The same answer a real node gives in JSON: null when an optional value is not there. */
+  json(section: string, item: string, ...args: unknown[]): any {
+    const e = this.entry(section, item)
+    return e.meta.modifier.isOptional && !this.store.get(toKey(compactStripLength(e(...args))[1])) ? null : (this.read(section, item, ...args) as any).toJSON()
+  }
   /** Every raw value in a table, with its key after the table's own prefix. */
   *table(section: string, item: string): Generator<[key: string, value: Bytes]> {
     const e = this.entry(section, item)
