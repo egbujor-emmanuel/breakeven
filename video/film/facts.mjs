@@ -7,12 +7,15 @@ const rec = JSON.parse(txt(`data/809/records/${round}.json`)), locked = JSON.par
 const log = ['data/logs/miner.log', 'data/logs/miner.now.log'].filter(f => existsSync(`${ROOT}/${f}`)).flatMap(f => txt(f).split('\n'));
 const me = rec.entries.find(e => e.uid === locked.out[0].uid), short = me.hotkey.slice(0, 6), end = log.findIndex(l => l.includes(`${short} round ${round}: ok`));
 const contest = txt('evidence/contest-2/result.txt'), won = n => Number(new RegExp(`^${n}\\s+caught (\\d+)`, 'm').exec(contest)[1]);
-const plain = l => l.map(s => sayStep(s)), clear = l => plain(l).every(t => !/[({]|: /.test(t)), pick = e => { const all = e.lists.filter(clear).sort((a, b) => Math.abs(a.length - 4) - Math.abs(b.length - 4)), l = plain(all[0] ?? e.lists[0]); return l.length > 5 ? [...l.slice(0, 4), `and ${l.length - 4} more`] : l; };
+const plain = l => l.map(s => sayStep(s)), clear = l => plain(l).every(t => !/[({]|: /.test(t)), shown = new Set(),
+  // One list per miner that fits its card, in plain words, and not one already shown for another miner.
+  pick = e => { const all = e.lists.map(plain).filter((l, i) => l.length <= 4 && l.length > 1 && clear(e.lists[i])).sort((a, b) => b.length - a.length || a.join('').length - b.join('').length), l = all.find(x => !shown.has(x.join())) ?? all[0] ?? plain(e.lists[0]).slice(0, 4); shown.add(l.join()); return l; };
 const hex = locked.out[0].value.info.fields[0].timelockEncrypted;
 const out = {
   releases: JSON.parse(read('data/releases.json', 'utf8')), waits, report: txt('evidence/releases/v507-v508.txt').trimEnd().split('\n'),
-  miner: log.slice(end - 1, end + 1), entry: { block: locked.block, uid: locked.out[0].uid, hex: hex.encrypted, opens: hex.revealRound }, mine: pick(me),
+  miner: log.slice(end - 1, end + 1), entry: { block: locked.block, uid: locked.out[0].uid, hex: hex.encrypted, opens: hex.revealRound },
   round: { n: round, number: rec.drand.round, randomness: rec.drand.randomness, hidden: rec.hidden, quota: rec.quota ?? 8, paid: rec.paid.map(p => ({ miner: p.miner, bug: p.bug })), entries: rec.entries.map(e => ({ uid: e.uid, lists: e.lists.length, words: pick(e) })) },
   attacks: read('data/attacks.txt', 'utf8').split('\n').filter(l => l.startsWith('✔')), contest: { of: Number(/^(\d+) hidden/.exec(contest)[1]), one: won('one'), crowd: won('crowd') },
 };
+out.mine = out.round.entries.find(e => e.uid === me.uid).words;
 writeFileSync('data/stage.json', JSON.stringify(out, null, 1)); console.log(JSON.stringify({ ...out, report: out.report.length, releases: out.releases.length, entry: { ...out.entry, hex: out.entry.hex.length } }, null, 1).slice(0, 3800));

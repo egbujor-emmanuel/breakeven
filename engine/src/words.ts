@@ -22,6 +22,13 @@ const SAY: Record<string, (a: Arg[]) => string> = {
   'subtensorModule.lockStake': ([h, n, x]) => `locks ${amt(x)} on ${sub(n)} with ${who(h)}`,
   'subtensorModule.moveLock': ([h, n]) => `moves the lock on ${sub(n)} to ${who(h)}`,
   'subtensorModule.unstakeAll': ([h]) => `takes everything out from ${who(h)}, on every subnet`,
+  'subtensorModule.unstakeAllAlpha': ([h]) => `moves everything with ${who(h)} from every subnet to the root network`,
+  'subtensorModule.addStakeLimit': ([h, n, x, p]) => `stakes up to ${amt(x)} TAO on ${sub(n)} with ${who(h)}, at a price of ${amt(p)} or less`,
+  'subtensorModule.removeStakeLimit': ([h, n, x, p]) => `takes up to ${amt(x)} back out of ${sub(n)} from ${who(h)}, at a price of ${amt(p)} or more`,
+  'subtensorModule.swapStake': ([h, a, b, x]) => `moves ${amt(x)} from ${sub(a)} to ${sub(b)}, staying with ${who(h)}`,
+  'subtensorModule.moveStake': ([g, h, a, b, x]) => `moves ${amt(x)} from ${who(g)} on ${sub(a)} to ${who(h)} on ${sub(b)}`,
+  'subtensorModule.setWeights': ([n]) => `votes on ${sub(n)}`,
+  'subtensorModule.rootRegister': ([h]) => `joins the root network as ${who(h)}`,
   'subtensorModule.registerNetwork': () => 'opens a new subnet',
   'subtensorModule.startCall': ([n]) => `switches on ${sub(n)}`,
   'subtensorModule.burnedRegister': ([n]) => `joins ${sub(n)}`,
@@ -34,6 +41,9 @@ const SAY: Record<string, (a: Arg[]) => string> = {
   'lending.closeBuyLongV2': ([n]) => `sells up and pays back the loan on ${sub(n)}`,
   'lending.closeShort': ([n]) => `pays back the coins borrowed on ${sub(n)}`,
   'lending.closeLong': ([n]) => `pays back the TAO borrowed on ${sub(n)}`,
+  'lending.closeBuyLong': ([n]) => `sells up and pays back the loan on ${sub(n)}`,
+  'balances.transferAllowDeath': ([to, x]) => `sends ${who(to)} ${amt(x)} TAO`,
+  'balances.transferAll': ([to]) => `sends ${who(to)} everything`,
   'balances.transferKeepAlive': ([to, x]) => `sends ${who(to)} ${amt(x)} TAO`,
 }
 export function sayStep(s: Step, spec?: Spec): string {
