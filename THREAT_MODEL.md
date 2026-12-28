@@ -21,6 +21,7 @@ Every line names the test that proves it. Run them all with `npm test`.
 | A break-out from the player | The player is a separate process with read-only access to this folder, an empty environment, no writing and no child processes | `a player that has been taken over can read no key, write nothing and start nothing` |
 | A list that never ends | Work is counted in loop turns, so every machine stops at the same point; the process also has a time limit | `a copy that needs far more work than the real code is stopped and counts as caught`; `a player that never finishes is stopped` |
 | Entries so long that validators fall behind | An entry holds 240 blocks of actions and waits in all; lists past that are void. The collection holds 200 lists, the ones that together reach the most | `an entry gets a fixed amount of a validator's time: lists past the budget are void, whatever else they contain`; `a full collection keeps the lists that together reach the most, then the newest` |
+| A validator that was offline judges a round differently from the others | It looks at the chain as it stood when the entry opened, not as it is now | `a validator that comes late, after the next entries went out, reaches the same answer; an entry made after the close is void` |
 | A tampered release file | Downloads must match the Bittensor team's published fingerprint | `a release that does not match its fingerprint is never saved` |
 
 ## A list that breaks the real code

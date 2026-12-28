@@ -19,16 +19,19 @@ export async function pulse(net: Net, round: number): Promise<{ number: string; 
   if (!realPulse(closes(round), bytes(p.signature), bytes(p.randomness))) throw new Error(`random number ${closes(round)} on the chain was not signed by drand`)
   return { number: String(p.randomness).slice(2), signature: String(p.signature).slice(2) }
 }
-/** Everybody's opened entry for one round. The chain opened them; nobody handed us anything. */
+/** Everybody's opened entry for one round. The chain opened them; nobody handed us anything.
+ *  A validator that comes late, when the miner has already sent the next entry, looks at the chain as it stood when this one opened, so it reaches the same answer. */
 export async function gather(net: Net, netuid: number, round: number): Promise<Gathered | null> {
   const p = await pulse(net, round); if (!p) return null
   const n = whole(await net.get('subtensorModule', 'subnetworkN', netuid)), ownerKey = await net.get('subtensorModule', 'subnetOwnerHotkey', netuid), out: Gathered = { ...p, owner: -1, hotkeys: new Map(), entries: [], void: [] }
   for (let uid = 0; uid < n; uid++) {
     const hotkey = String(await net.get('subtensorModule', 'keys', netuid, uid)); out.hotkeys.set(uid, hotkey); if (hotkey === ownerKey) out.owner = uid
-    const opened = ((await net.get('commitments', 'revealedCommitments', netuid, hotkey)) ?? []) as [string, number][], boxes = opened.map(([h]) => bytes(h)).filter((b) => b.length > 14 && Buffer.from(b).readUInt32LE(0) === round)
+    const opened = ((await net.get('commitments', 'revealedCommitments', netuid, hotkey)) ?? []) as [string, number][], mine = opened.map(([h, at]) => ({ box: bytes(h), at: whole(at) })).filter(({ box: b }) => b.length > 14 && Buffer.from(b).readUInt32LE(0) === round), boxes = mine.map((m) => m.box)
     if (!boxes.length) continue
+    const late = async (b: number) => (await net.madeAt(b)) >= closeTime(round); let block = whole(await net.get('commitments', 'lastCommitment', netuid, hotkey))
+    if (await late(block)) block = whole(await net.was(Math.max(...mine.map((m) => m.at)), 'commitments', 'lastCommitment', netuid, hotkey))
     try {
-      const block = whole(await net.get('commitments', 'lastCommitment', netuid, hotkey)); if ((await net.madeAt(block)) >= closeTime(round)) throw new Error('sent after the round closed')
+      if (await late(block)) throw new Error('sent after the round closed')
       out.entries.push({ uid, hotkey, block, index: 0, lists: unpack(boxes, round, hotkey) })
     } catch (e: any) { out.void.push({ uid, why: String(e.message).slice(0, 200) }) }
   }

@@ -24,8 +24,9 @@ async function drand(c: Chain, round: number): Promise<void> { // what the chain
   const q = c.spec.api.query as any, p = saved[round], t = c.spec.reg.createLookupType(q.drand.pulses.meta.type.asMap.value)
   c.store.set(toKey(compactStripLength(q.drand.pulses(round))[1]), (c.spec.reg.createType(t as any, { round, randomness: '0x' + p.randomness, signature: '0x' + p.signature }) as any).toU8a())
 }
+const past = new Map<number, Chain>()
 const as = (c: Chain, who: string, sent: { section: string; method: string; args: any[] }[] = []): Net => ({
-  get: async (s, i, ...k) => c.json(s, i, ...k), head: async () => c.height, madeAt: async (b) => c.time / 1000 - (c.height - b) * 12, encode: (t, v) => c.spec.reg.createType(t as any, v as any).toU8a(),
+  get: async (s, i, ...k) => c.json(s, i, ...k), was: async (b, s, i, ...k) => { const old = past.get(b); if (!old) throw new Error(`block ${b} was not kept`); return old.json(s, i, ...k) }, head: async () => c.height, madeAt: async (b) => c.time / 1000 - (c.height - b) * 12, encode: (t, v) => c.spec.reg.createType(t as any, v as any).toU8a(),
   send: async (section, method, ...args) => { sent.push({ section, method, args }); return c.block([[who, (c.spec.api.tx as any)[section][method](...args)]])[0]! },
 })
 const until = (c: Chain, seconds: number) => { while (c.time / 1000 < seconds) c.block() }
@@ -45,11 +46,16 @@ test('a whole round on the real chain code', async (t) => {
     const box = (c.read('commitments', 'commitmentOf', NET, A('Eve_hk')) as any).toJSON().info.fields[0].timelockEncrypted
     assert.equal(await as(c, 'Charlie_hk').send('commitments', 'setCommitment', NET, { fields: [{ TimelockEncrypted: { encrypted: box.encrypted, revealRound: box.revealRound } }] }), 'ok')
   })
-  until(c, closeTime(round) + 12); await drand(c, closes(round)); c.block()
+  until(c, closeTime(round) + 12); await drand(c, closes(round)); const remember = () => { c.block(); past.set(c.height, c.fork()) }; remember()
   const v = as(c, 'Alice_hk'), g = (await gather(v, NET, round))!
   await t.test('the chain opens every entry by itself', () => {
     const uid = (n: string) => [...g.hotkeys].find(([, h]) => h === A(n))![0]
     assert.deepEqual(g.entries.map((e) => [e.uid, e.lists]), [[uid('Dave_hk'), [loan]], [uid('Eve_hk'), [loan, stake]]]); assert.deepEqual(g.void, [{ uid: uid('Charlie_hk'), why: 'made by somebody else' }]); assert.equal(g.hotkeys.get(g.owner), A('Alice_hk'))
+  })
+  await t.test('a validator that comes late, after the next entries went out, reaches the same answer; an entry made after the close is void', async () => {
+    const d = c.fork(), late = as(d, 'Alice_hk'); assert.equal((await sendEntry(as(d, 'Charlie_hk'), NET, A('Charlie_hk'), [loan], closeTime(round) - 100)).answer, 'ok'); past.set(d.height, d.fork()); d.block(); past.set(d.height, d.fork())
+    until(d, closeTime(round) + 660); await drand(d, closes(round)); assert.equal((await sendEntry(as(d, 'Dave_hk'), NET, A('Dave_hk'), [stake], d.time / 1000)).answer, 'ok'); assert.equal((await sendEntry(as(d, 'Charlie_hk'), NET, A('Charlie_hk'), [loan], d.time / 1000)).answer, 'ok')
+    const l = (await gather(late, NET, round))!, charlie = [...g.hotkeys].find(([, h]) => h === A('Charlie_hk'))![0]; assert.deepEqual(l.entries, g.entries); assert.deepEqual(l.void.filter((v) => v.uid === charlie), [{ uid: charlie, why: 'sent after the round closed' }])
   })
   const a = await playRound(job(g, code, [], 4), 100), shares = new Map(a.shares)
   await t.test('hidden bugs are paid once, to the first', () => { assert.ok(a.paid.length > 0); const dave = g.entries[0]!.uid; assert.ok(a.paid.some((p) => p.miner === dave)); assert.ok([...shares.values()].reduce((x, y) => x + y, 0) <= 1) })
