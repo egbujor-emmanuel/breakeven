@@ -30,4 +30,15 @@ All five keys are ours. The first round with entries is 19567.
 - The chain worked out the shares from round 19567 exactly: burn 40959, miners 1, 3 and 4 with 8191 each.
 - No coins reached the miners. We had registered them from the subnet owner's wallet, and Bittensor burns miner pay that would go to any key the owner holds. All 147.6 coins were burned.
 - That rule protects every miner from an owner who mines their own subnet. We reproduced it on a private copy of v603 and keep it as a test: `coins reach a miner with its own wallet; a miner run from the owner's wallet gets nothing`.
-- The miners now join from their own wallet.
+- The miners now join from their own wallet, `5HHRY5e6wmKJvXyojXBNbL5sefZA8UfhRybgKXy4w7YBb1bo`, as keys 5 to 8. Keys 1 to 4 are no longer used.
+
+## Round 19569, never scored
+
+- 4 miners sent much longer lists than before, and one processor core could not replay them within the time limit. Nobody was paid, and the old vote stood.
+- Two changes came out of it: an entry now holds at most 240 blocks of actions and waits, and several processes share the replaying.
+
+## Round 19570, the first under those rules
+
+- 4 miners, all opened by the chain. Their lists were made before the limit, so 27 of the 48 did not fit and were left out.
+- 8 mistakes hidden, 1 caught. Scored and voted 2 minutes and 49 seconds after the entries were read. Full record: `rounds/19570.json`.
+- From the next round on, up to 40 mistakes are hidden and the first 8 caught are paid.

@@ -2,6 +2,7 @@
  *  node src/main.ts miner     --net 7 --key hotkey.json --lists my-lists.json --search 600 --about Stake    (keeps searching, one entry a round)
  *  node src/main.ts validator --net 7 --key hotkey.json
  *  node src/main.ts watch                                   (no key: compares a waiting release with the live code) */
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,7 +25,8 @@ import { fits, QUIET } from './miner.ts'
 import { liveCode, waiting } from './watch.ts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url)), CODE = path.join(ROOT, 'runtimes'), TEST = 'wss://test.finney.opentensor.ai:443'
-const QUOTA = 8, SETTLE = 120, PLAY = 3000, VOTES = 4, PAUSE = 30
+/** Up to TRIES mistakes are hidden in a round; the first QUOTA that somebody catches each pay one share. */
+const QUOTA = 8, TRIES = 40, SETTLE = 120, PLAY = 3000, VOTES = 4, PAUSE = 30
 const LAST_CALL = 300
 const say = (...a: unknown[]) => console.log(new Date().toLocaleTimeString('en-GB'), ...a), read = <T>(f: string, or: T): T => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : or)
 const save = (f: string, v: unknown) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f + '.part', JSON.stringify(v, null, 1)); fs.renameSync(f + '.part', f) }
@@ -54,13 +56,14 @@ async function hunt(netuid: number, crew: readonly Member[], seconds: number, ur
     } catch (e: any) { say(key.address.slice(0, 6), `round ${round}:`, e.message) }
   }
 }
+const played = (c: { name: string; sha256: string; file: string }) => ({ name: c.name, sha256: c.sha256, file: createHash('sha256').update(fs.readFileSync(c.file)).digest('hex') })
 async function settle(net: Awaited<ReturnType<typeof live>>, netuid: number, round: number, me: Uint8Array, data: string, players?: number): Promise<void> {
   const g = await gather(net, netuid, round); if (!g) return say(`round ${round}: the random number is not on the chain yet`)
   const known = read<List[]>(path.join(data, 'collection.json'), START()), w = await waiting(CODE).catch(async (e) => { say('could not look for a waiting release:', e.message); return { live: await liveCode(CODE), next: null } })
   say(`round ${round}: ${g.entries.length} entries, ${g.void.length} void, code ${w.live.name}${w.next ? `, ${w.next.name} waiting` : ''}`)
-  const a = await playRound(job(g, w.live.file, known, QUOTA, w.next && { old: w.live.file, new: w.next.file }), PLAY, players); let v = await vote(net, netuid, me, new Map(a.shares), g.owner)
+  const a = await playRound(job(g, w.live.file, known, QUOTA, TRIES, w.next && { old: w.live.file, new: w.next.file }), PLAY, players); let v = await vote(net, netuid, me, new Map(a.shares), g.owner)
   for (let i = 1; v.answer !== 'ok' && i < VOTES; i++) { say('vote refused:', v.answer); await rest(PAUSE * 1000 * i); v = await vote(net, netuid, me, new Map(a.shares), g.owner) }
-  save(path.join(data, 'records', `${round}.json`), publicRecord(round, g, a, w.live.sha256, known, v, w.next))
+  save(path.join(data, 'records', `${round}.json`), publicRecord(round, g, a, played(w.live), known, v, w.next && played(w.next)))
   if (a.alarms.length) save(path.join(ROOT, 'private', `alarm-${netuid}-${round}.json`), a.alarms.map((x) => ({ ...x, hotkey: g.hotkeys.get(x.miner), list: g.entries.find((e) => e.uid === x.miner)!.lists[x.list] })))
   save(path.join(data, 'collection.json'), grown(g, a, known)); say(`round ${round}: ${a.paid.length} bugs paid, ${a.missed.length} missed, ${a.alarms.length} alarms, vote ${v.answer}`)
 }

@@ -25,14 +25,15 @@ export function* order(seed: string, places: number): Generator<number> {
   }
 }
 
-/** `known` is the public collection: a bug it already catches pays nobody. `quota` bugs share the round; a missed one is burned.
+/** `known` is the public collection: a bug it already catches pays nobody. A round hides up to `tries` bugs, one after another, and the first `quota` that
+ *  somebody catches each pay one share. Shares nobody earned are burned.
  *  Half the bugs go only where the collection has never been, so finding new ground pays even when the collection is large. */
-export async function score(entries: readonly Entry[], known: readonly List[], play: Play, o: { seed: string; places: number; quota: number }): Promise<Result> {
-  if (!(o.quota > 0)) throw new Error('a round hides at least one bug')
+export async function score(entries: readonly Entry[], known: readonly List[], play: Play, o: { seed: string; places: number; quota: number; tries: number }): Promise<Result> {
+  if (!(o.quota > 0 && o.tries >= o.quota)) throw new Error('a round hides at least as many bugs as it pays for')
   const first = [...entries].sort((a, b) => a.block - b.block || a.index - b.index), res: Result = { paid: [], known: [], missed: [], shares: new Map(), burned: 1 }
   const used = new Set<number>()
-  for (const [untouched, until] of [[true, Math.ceil(o.quota / 2)], [false, o.quota]] as const) for (const place of order(o.seed, o.places)) {
-    if (res.paid.length + res.missed.length >= until) break
+  for (const [untouched, until, most] of [[true, Math.ceil(o.quota / 2), Math.ceil(o.tries / 2)], [false, o.quota, o.tries]] as const) for (const place of order(o.seed, o.places)) {
+    if (res.paid.length >= until || used.size >= most) break
     if (used.has(place)) continue
     const reached = first.flatMap((e) => e.lists.flatMap((list, i) => (play.reaches(list, place) ? [{ e, i, list }] : [])))
     if (!reached.length) continue

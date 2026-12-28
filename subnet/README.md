@@ -26,6 +26,14 @@ A list looks like this. Amounts are in billionths of a coin. An entry holds up t
 node subnet/src/main.ts validator --net 809 --key hotkey.json
 ```
 
+Replaying uses as many processes as the computer has spare cores and memory for; `--players 4` sets the number. The scores do not depend on it.
+
+**Replay.** No key needed. Works a finished round out again from its public record and compares.
+
+```
+npm run replay -- evidence/testnet/rounds/19571.json
+```
+
 **Watch.** No key needed. Compares a release that is waiting to be signed with the code running now.
 
 ```

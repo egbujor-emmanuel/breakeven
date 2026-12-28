@@ -59,7 +59,7 @@ test('a whole round on the real chain code', async (t) => {
     until(d, closeTime(round) + 660); await drand(d, closes(round)); assert.equal((await sendEntry(as(d, 'Dave_hk'), NET, A('Dave_hk'), [stake], d.time / 1000)).answer, 'ok'); assert.equal((await sendEntry(as(d, 'Charlie_hk'), NET, A('Charlie_hk'), [loan], d.time / 1000)).answer, 'ok')
     const l = (await gather(late, NET, round))!, charlie = [...g.hotkeys].find(([, h]) => h === A('Charlie_hk'))![0]; assert.deepEqual(l.entries, g.entries); assert.deepEqual(l.void.filter((v) => v.uid === charlie), [{ uid: charlie, why: 'sent after the round closed' }])
   })
-  const a = await playRound(job(g, code, [], 4), 100), shares = new Map(a.shares)
+  const a = await playRound(job(g, code, [], 4, 4), 100), shares = new Map(a.shares)
   await t.test('hidden bugs are paid once, to the first', () => { assert.ok(a.paid.length > 0); const dave = g.entries[0]!.uid; assert.ok(a.paid.some((p) => p.miner === dave)); assert.ok([...shares.values()].reduce((x, y) => x + y, 0) <= 1) })
   const r = await vote(v, NET, spec.keyring.decodeAddress(A('Alice_hk')), shares, g.owner, now())
   await t.test('the vote is locked, then opened by the chain itself at the predicted epoch', async () => {
@@ -71,9 +71,9 @@ test('a whole round on the real chain code', async (t) => {
   await t.test('miners who found bugs are paid; the unearned part is burned', () => {
     const pay = (c.read('subtensorModule', 'incentive', NET) as any).toJSON() as number[]; for (const [uid, s] of shares) if (s > 0) assert.ok(pay[uid]! > 0, `miner ${uid}`); const quiet = [...g.hotkeys.keys()].filter((u) => !shares.has(u) && u !== g.owner); for (const u of quiet) assert.equal(pay[u], 0)
   })
-  await t.test('the public record says who earned what, and the lists that earned join the collection', () => { const rec = publicRecord(round, g, a, 'v603', [], r); assert.equal(rec.entries.length, 2); assert.equal(rec.alarms, 0); assert.ok(learned(g, a).length > 0) })
+  await t.test('the public record says who earned what, and the lists that earned join the collection', () => { const rec = publicRecord(round, g, a, { name: 'v603', sha256: '', file: '' }, [], r); assert.equal(rec.entries.length, 2); assert.equal(rec.alarms, 0); assert.ok(learned(g, a).length > 0) })
   await t.test('anybody can work the round out again from its public record, and a changed record is noticed', async () => {
-    const sha = createHash('sha256').update(fs.readFileSync(code)).digest('hex'), rec = JSON.parse(JSON.stringify(publicRecord(round, g, a, sha, [], r))); assert.deepEqual((await replay(rec, 100)).filter((x) => !x.ok), [])
+    const sha = createHash('sha256').update(fs.readFileSync(code)).digest('hex'), rec = JSON.parse(JSON.stringify(publicRecord(round, g, a, { name: 'v603', sha256: '', file: sha }, [], r))); assert.deepEqual((await replay(rec, 100)).filter((x) => !x.ok), [])
     rec.drand.randomness = '00' + rec.drand.randomness.slice(2); assert.equal((await replay(rec, 100))[0]!.ok, false); assert.deepEqual((await replay({ ...rec, collection: 'abc' }, 100)).map((x) => x.ok), [false])
   })
 })

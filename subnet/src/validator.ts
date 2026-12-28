@@ -40,7 +40,7 @@ export async function gather(net: Net, netuid: number, round: number): Promise<G
   const tie = (e: Sent) => sha(`${p.number}/${e.hotkey}`); [...out.entries].sort((a, b) => a.block - b.block || (tie(a) < tie(b) ? -1 : 1)).forEach((e, i) => { e.index = i })
   return out
 }
-export const job = (g: Gathered, code: string, known: List[], quota: number, release: Job['release'] = null): Job => ({ seed: g.number, quota, code, known, release, entries: g.entries.map((e) => ({ miner: e.uid, block: e.block, index: e.index, lists: e.lists })) })
+export const job = (g: Gathered, code: string, known: List[], quota: number, tries: number, release: Job['release'] = null): Job => ({ seed: g.number, quota, tries, code, known, release, entries: g.entries.map((e) => ({ miner: e.uid, block: e.block, index: e.index, lists: e.lists })) })
 
 /** Sends the vote. When the subnet hides votes until the next epoch, it is locked the same way entries are. */
 export async function vote(net: Net, netuid: number, me: Uint8Array, shares: ReadonlyMap<number, number>, owner: number, now = Date.now() / 1000): Promise<{ answer: string; uids: number[]; values: number[]; opens: number | null }> {
@@ -53,11 +53,13 @@ export async function vote(net: Net, netuid: number, me: Uint8Array, shares: Rea
 /** The chain team's own margin: aim a few blocks past the opening block. */
 const SAFE = 3
 
+/** A release as the network publishes it, and the fingerprint of the unpacked file that was played. */
+export interface Played { name: string; sha256: string; file: string }
 /** What everybody may see, and all it takes to work the round out again (replay.ts). A list that breaks the real code is named by its fingerprint only. */
-export function publicRecord(round: number, g: Gathered, a: Answer, code: string, known: List[], vote: { uids: number[]; values: number[]; answer: string }, waiting: { name: string; sha256: string } | null = null) {
+export function publicRecord(round: number, g: Gathered, a: Answer, code: Played, known: List[], vote: { uids: number[]; values: number[]; answer: string }, waiting: Played | null = null) {
   const secret = new Set(a.alarms.map((x) => `${x.miner}/${x.list}`))
   return {
-    round, closed: closeTime(round), drand: { round: closes(round), randomness: g.number, signature: g.signature }, code, waiting: waiting && { name: waiting.name, sha256: waiting.sha256 }, collection: known, owner: g.owner, quota: a.quota, hidden: a.paid.length + a.missed.length, places: a.places,
+    round, closed: closeTime(round), drand: { round: closes(round), randomness: g.number, signature: g.signature }, code, waiting, collection: known, owner: g.owner, quota: a.quota, tries: a.tries, hidden: a.paid.length + a.missed.length, places: a.places,
     entries: g.entries.map((e) => ({ uid: e.uid, hotkey: e.hotkey, block: e.block, index: e.index, lists: e.lists.map((l, i) => (secret.has(`${e.uid}/${i}`) ? { sealed: sha(JSON.stringify(l)) } : l)) })),
     void: [...g.void, ...a.void.map((v) => ({ uid: v.miner, list: v.list, why: v.why }))], alarms: a.alarms.length, paid: a.paid, missed: a.missed, already: a.known, release: a.release, vote,
   }

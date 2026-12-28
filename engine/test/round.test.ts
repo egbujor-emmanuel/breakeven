@@ -5,7 +5,7 @@ import type { List } from '../src/list.ts'
 
 /** A list here is just the places it catches (as waits), so the paying rules can be tested without a chain. */
 const l = (...p: number[]): List => p.map((x) => ['wait', x] as const), has = (x: List, p: number) => x.some((s) => s[1] === p)
-const by = (catches: (x: List, p: number) => boolean): Play => ({ reaches: has, first: async (ls, p) => ls.findIndex((x) => catches(x, p)) }), play = by(has), o = { seed: 'aa', places: 50, quota: 10 }
+const by = (catches: (x: List, p: number) => boolean): Play => ({ reaches: has, first: async (ls, p) => ls.findIndex((x) => catches(x, p)) }), play = by(has), o = { seed: 'aa', places: 50, quota: 10, tries: 50 }
 const e = (miner: number, block: number, ...lists: List[]): Entry => ({ miner, block, index: 0, lists })
 const all = Array.from({ length: 50 }, (_, i) => i)
 
@@ -29,7 +29,11 @@ test('half the bugs go where the public collection has never been', async () => 
   const known = [l(...all.slice(0, 47))], blind = by((x, p) => has(x, p) && !known.includes(x)), r = await score([e(1, 10, l(...all))], known, blind, o)
   assert.equal(r.paid.filter((p) => p.place >= 47).length, 3); assert.equal(r.paid.length, 10); assert.equal(new Set(r.paid.map((p) => p.place)).size, 10)
 })
-test('a bug that is reached but missed burns its share', async () => { const r = await score([e(1, 10, l(...all))], [], by((x, p) => has(x, p) && p % 2 === 0), o); assert.equal(r.paid.length + r.missed.length, 10); assert.ok(Math.abs(r.burned - r.missed.length / 10) < 1e-12) })
+test('a bug that is reached but missed burns its share once the tries run out', async () => { const r = await score([e(1, 10, l(...all))], [], by((x, p) => has(x, p) && p % 2 === 0), { ...o, tries: 10 }); assert.ok(r.missed.length > 0); assert.equal(r.paid.length + r.missed.length, 10); assert.ok(Math.abs(r.burned - r.missed.length / 10) < 1e-12) })
+test('a round keeps hiding bugs until enough are caught, and half the tries are kept for new ground', async () => {
+  const even = by((x, p) => has(x, p) && p % 2 === 0), r = await score([e(1, 10, l(...all))], [], even, o); assert.equal(r.paid.length, 10); assert.equal(r.burned, 0); assert.ok(r.missed.length > 0)
+  const known = [l(...all.slice(0, 25))], none = await score([e(1, 10, l(...all))], known, by(() => false), { ...o, tries: 20 }); assert.equal(none.missed.length, 20); assert.ok(none.missed.slice(0, 10).every((p) => p >= 25))
+})
 test('no entries burns the whole round', async () => assert.equal((await score([], [], play, o)).burned, 1))
 test('changing one number in a list changes the seal', () => assert.notEqual(seal([l(1, 2)], 's'), seal([l(1, 3)], 's')))
 test('the same list with a different salt has a different seal', () => assert.notEqual(seal([l(1)], 'a'), seal([l(1)], 'b')))
