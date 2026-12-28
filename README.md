@@ -2,7 +2,7 @@
 
 **When Bittensor changes the code that holds people's money, does the money still add up?** Breakeven answers on one page, before the release is signed.
 
-Dave borrows 12 TAO and puts down 30 coins. He pays it back. One wrong comparison in the new code, and his 30 coins never return. Nobody notices, because nobody thought to try exactly that. Breakeven pays people to think of it first.
+Say Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong comparison in the new code, his 30 coins never return, and nobody notices until somebody tries exactly that. Breakeven pays people to try it first.
 
 ## Try it
 
@@ -28,7 +28,7 @@ npm test
 
 | Upgrade | Result |
 |---|---|
-| 507 to 508 | The books were out on 507 and exact on 508. That is the team's own fix, found without being told |
+| 507 to 508 | The books were out on 507 and exact on 508: the report shows the team's own fix of 16 December working |
 | 600 to 601 | Books balance. Two actions cost slightly more: 0.00004375 and 0.00007875 TAO |
 | 601 to 602 | Books balance, nobody's money changes |
 | 602 to 603 | Books balance, nobody's money changes |
