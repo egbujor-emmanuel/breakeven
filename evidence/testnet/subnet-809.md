@@ -10,3 +10,10 @@ Opened 28 December 2026 at block 8759674. Read back from the chain at block 8759
 | Locked votes | on |
 
 All five keys are ours. The first round with entries is 19567.
+
+## Round 19567, the first with entries
+
+- 4 miners, 48 lists, all opened by the chain itself in block 8760080. None void.
+- 8 mistakes hidden. 3 caught, by 3 different miners, each paid one eighth. 5 missed, so five eighths go to the key that burns.
+- The vote is locked on the chain since block 8760121 and opens at block 8760305.
+- Full record, with every list and the random number that chose the mistakes: `rounds/19567.json`.

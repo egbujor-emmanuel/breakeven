@@ -1,0 +1,15 @@
+{
+ "net": 809,
+ "rounds": [
+  {
+   "round": 19567,
+   "closed": 1798465164,
+   "miners": 4,
+   "lists": 48,
+   "hidden": 8,
+   "caught": 3,
+   "by": 3,
+   "voted": true
+  }
+ ]
+}
