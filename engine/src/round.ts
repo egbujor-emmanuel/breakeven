@@ -1,0 +1,42 @@
+/** One round: pick hidden bugs with a random number nobody had when entries closed, then pay each bug once. */
+import { createHash } from 'node:crypto'
+import type { List } from './list.ts'
+
+/** `block` and `index` are where the miner's hash landed on chain, so everyone agrees who was first. */
+export interface Entry { miner: number; block: number; index: number; lists: readonly List[] }
+export interface Play { reaches(list: List, place: number): boolean; catches(list: List, place: number): boolean }
+export interface Paid { place: number; miner: number; list: number }
+export interface Result { paid: Paid[]; known: number[]; missed: number[]; shares: Map<number, number>; burned: number }
+
+const sha = (s: string): Buffer => createHash('sha256').update(s).digest()
+/** What a miner puts on chain before the close. The salt stops anyone from guessing a short list. */
+export const seal = (lists: readonly List[], salt: string): string => sha(JSON.stringify({ lists, salt })).toString('hex')
+
+/** Every place in an order fixed by the public random number. Same number, same order, on every machine. */
+export function* order(seed: string, places: number): Generator<number> {
+  const moved = new Map<number, number>(), at = (i: number) => moved.get(i) ?? i
+  for (let i = 0; i < places; i++) {
+    const left = BigInt(places - i), max = (1n << 64n) - ((1n << 64n) % left)
+    let roll = max
+    for (let t = 0; roll >= max; t++) roll = sha(`${seed}/${i}/${t}`).readBigUInt64BE() // reject the uneven tail, so no place is favoured
+    const j = i + Number(roll % left), pick = at(j)
+    moved.set(j, at(i)); yield pick
+  }
+}
+
+/** `known` is the public collection: a bug it already catches pays nobody. `quota` bugs share the round; a missed one is burned. */
+export function score(entries: readonly Entry[], known: readonly List[], play: Play, o: { seed: string; places: number; quota: number }): Result {
+  if (!(o.quota > 0)) throw new Error('a round hides at least one bug')
+  const first = [...entries].sort((a, b) => a.block - b.block || a.index - b.index), res: Result = { paid: [], known: [], missed: [], shares: new Map(), burned: 1 }
+  for (const place of order(o.seed, o.places)) {
+    if (res.paid.length + res.missed.length >= o.quota) break
+    const reached = first.flatMap((e) => e.lists.flatMap((list, i) => (play.reaches(list, place) ? [{ e, i, list }] : [])))
+    if (!reached.length) continue
+    if (known.some((l) => play.reaches(l, place) && play.catches(l, place))) { res.known.push(place); continue }
+    const hit = reached.find((r) => play.catches(r.list, place))
+    if (hit) res.paid.push({ place, miner: hit.e.miner, list: hit.i }); else res.missed.push(place)
+  }
+  const tally = new Map<number, number>()
+  for (const p of res.paid) tally.set(p.miner, (tally.get(p.miner) ?? 0) + 1)
+  return { ...res, shares: new Map([...tally].map(([m, n]) => [m, n / o.quota])), burned: 1 - res.paid.length / o.quota }
+}

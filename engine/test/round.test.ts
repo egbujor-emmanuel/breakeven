@@ -1,0 +1,31 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { order, score, seal, type Entry, type Play } from '../src/round.ts'
+import type { List } from '../src/list.ts'
+
+/** A list here is just the places it catches (as waits), so the paying rules can be tested without a chain. */
+const l = (...p: number[]): List => p.map((x) => ['wait', x] as const), has = (x: List, p: number) => x.some((s) => s[1] === p)
+const play: Play = { reaches: has, catches: has }, o = { seed: 'aa', places: 50, quota: 10 }
+const e = (miner: number, block: number, ...lists: List[]): Entry => ({ miner, block, index: 0, lists })
+const all = Array.from({ length: 50 }, (_, i) => i)
+
+test('the order visits every place once and depends only on the random number', () => {
+  assert.deepEqual([...order('aa', 500)].sort((a, b) => a - b), Array.from({ length: 500 }, (_, i) => i))
+  assert.deepEqual([...order('aa', 500)], [...order('aa', 500)]); assert.notDeepEqual([...order('aa', 500)], [...order('ab', 500)])
+})
+test('no place is favoured', () => { const n = new Array(10).fill(0); for (let i = 0; i < 5000; i++) n[order(`s${i}`, 10).next().value as number]++; assert.ok(n.every((x) => x > 400 && x < 600), n.join()) })
+test('a bug pays once, to whoever committed first', () => {
+  const r = score([e(7, 20, l(...all)), e(3, 10, l(...all))], [], play, o)
+  assert.deepEqual([...r.shares], [[3, 1]]); assert.equal(r.burned, 0)
+})
+test('a copycat who commits later earns nothing', () => assert.equal(score([e(1, 10, l(...all)), e(2, 11, l(...all))], [], play, o).shares.get(2), undefined))
+test('splitting one entry over many identities earns no more than sending it once', () => {
+  const whole = score([e(1, 10, l(...all))], [], play, o), split = score(Array.from({ length: 5 }, (_, i) => e(10 + i, 10 + i, l(...all))), [], play, o)
+  assert.equal([...split.shares.values()].reduce((a, b) => a + b, 0), [...whole.shares.values()].reduce((a, b) => a + b, 0))
+})
+test('resending old public lists earns nothing', () => { const r = score([e(1, 10, l(...all))], [l(...all)], play, o); assert.equal(r.shares.size, 0); assert.equal(r.burned, 1) })
+test('only the part the public collection misses is paid', () => { const r = score([e(1, 10, l(...all))], [l(...all.slice(0, 45))], play, o); assert.equal(r.paid.length, 5); assert.ok(r.paid.every((p) => p.place >= 45)); assert.equal(r.shares.get(1), 0.5) })
+test('a bug that is reached but missed burns its share', () => { const r = score([e(1, 10, l(...all))], [], { reaches: has, catches: (x, p) => has(x, p) && p % 2 === 0 }, o); assert.equal(r.paid.length + r.missed.length, 10); assert.ok(Math.abs(r.burned - r.missed.length / 10) < 1e-12) })
+test('no entries burns the whole round', () => assert.equal(score([], [], play, o).burned, 1))
+test('changing one number in a list changes the seal', () => assert.notEqual(seal([l(1, 2)], 's'), seal([l(1, 3)], 's')))
+test('the same list with a different salt has a different seal', () => assert.notEqual(seal([l(1)], 'a'), seal([l(1)], 'b')))
