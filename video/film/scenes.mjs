@@ -47,7 +47,7 @@ const SCENES = {
   },
   async attacks(r) {
     const S = ['s9-0', 's9-1', 's9-2'], at = []; let t = 0.4; for (const s of S) { at.push(t); t += L(s) + 0.45; }
-    await r.go({ type: at.map(x => x), out: at.map(x => x + 1.0) }); for (const [i, s] of S.entries()) { await r.until(at[i]); r.say(s); for (let k = 0; k < 9; k++) r.sound('key', at[i] + k * 0.085); await r.wait(0.35); r.sound('pop', at[i] + 1); await r.point('#a' + i, { dx: 0.55, dy: 0.6, s: 0.65 }); } await r.until(t + 0.1);
+    await r.go({ type: at.map(x => x), out: at.map(x => x + 1.0) }); for (const [i, s] of S.entries()) { await r.until(at[i]); r.say(s); for (let k = 0; k < 9; k++) r.sound('key', at[i] + k * 0.085); await r.wait(0.35); r.sound('pop', at[i] + 1); await r.point('#a' + i, { dx: 0.5, dy: 0.95, s: 0.65 }); } await r.until(t + 0.1);
   },
   async live(r) {
     await r.page.evaluate(() => { const s = document.querySelector('section:has(#rounds)'); window.scrollTo({ top: s.getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }); }); const row = r.page.locator('.rounds tbody tr').last(), cell = n => row.locator('td').nth(n);
