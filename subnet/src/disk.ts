@@ -46,3 +46,10 @@ export function keepCollection(netuid: number, c: Collection): void {
   save(path.join(collections(netuid), `${c.round}.json`), c)
   fs.rmSync(path.join(collections(netuid), `${c.round - KEPT}.json`), { force: true })
 }
+
+/** The last round this computer sent an entry for. A miner that starts again must not swap a good entry for what a shorter search finds. */
+const sentFile = (netuid: number, hotkey: string): string => path.join(folder(netuid), 'sent', `${hotkey}.json`)
+export const sentFor = (netuid: number, hotkey: string): number =>
+  read<{ round: number }>(sentFile(netuid, hotkey), { round: -1 }).round
+export const keepSent = (netuid: number, hotkey: string, round: number): void =>
+  save(sentFile(netuid, hotkey), { round })

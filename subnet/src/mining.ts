@@ -6,7 +6,7 @@ import { Spec } from '../../engine/src/chain.ts'
 import { Runtime } from '../../engine/src/runtime.ts'
 import { makeWorld } from '../../engine/src/world.ts'
 import { closeTime, openRound } from './clock.ts'
-import { CODE, listsIn, PRIVATE, say } from './disk.ts'
+import { CODE, keepSent, listsIn, PRIVATE, say, sentFor } from './disk.ts'
 import { findsOf, keepFinds, notes } from './finds.ts'
 import { hotkey } from './keys.ts'
 import { fits, QUIET, sendEntry, sortOut } from './miner.ts'
@@ -70,7 +70,7 @@ export interface Member {
 /** One entry a round for each member, one after another, so several miners can share a small computer. */
 export async function hunt(netuid: number, crew: readonly Member[], seconds: number, url: string): Promise<never> {
   const keys = await Promise.all(crew.map((m) => hotkey(m.key))),
-    sent = new Map<number, number>()
+    sent = new Map(keys.map((k, n) => [n, sentFor(netuid, k.address)]))
   for (;;) {
     const round = openRound(),
       waiting = crew.flatMap((_, n) => (sent.get(n) === round ? [] : [n])),
@@ -102,6 +102,7 @@ export async function hunt(netuid: number, crew: readonly Member[], seconds: num
         const about = await notesFor(net, netuid, key.address, code)
         return send.length || about.length ? sendEntry(net, netuid, key.address, send, undefined, about) : null
       })
+      if (r?.answer === 'ok') keepSent(netuid, key.address, r.round)
       if (r) say(name, `round ${r.round}: ${r.answer}, ${send.length} lists, ${r.bytes} bytes`)
     } catch (e: any) {
       say(name, `round ${round}:`, e.message)

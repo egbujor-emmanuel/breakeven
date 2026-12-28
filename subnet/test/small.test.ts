@@ -5,6 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { mnemonicGenerate } from '@polkadot/util-crypto'
 import { append, brokenAt, linesOf } from '../src/check.ts'
+import { folder, keepSent, sentFor } from '../src/disk.ts'
 import { freeze, thaw } from '../src/frozen.ts'
 import { hotkey } from '../src/keys.ts'
 import { blockAt } from '../src/net.ts'
@@ -38,6 +39,14 @@ test('the block at a moment is found even when blocks were missed or came quickl
     assert.ok(made[b]! <= when && made[b + 1]! > when, `${when}`)
   }
   assert.equal(await blockAt(chain, made[399]!), null, 'the next block could still be in time')
+})
+test('a miner that starts again knows which round it already sent an entry for', () => {
+  const NOWHERE = 999_999
+  assert.equal(sentFor(NOWHERE, '5Eve'), -1)
+  keepSent(NOWHERE, '5Eve', 19574)
+  assert.equal(sentFor(NOWHERE, '5Eve'), 19574)
+  assert.equal(sentFor(NOWHERE, '5Dave'), -1)
+  fs.rmSync(folder(NOWHERE), { recursive: true })
 })
 test('big numbers survive the trip out of a player', () => {
   const v = { a: 12345678901234567890n, b: [-1n, 'n', '12', null, 3] }
