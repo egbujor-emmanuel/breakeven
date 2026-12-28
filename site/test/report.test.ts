@@ -7,14 +7,15 @@ const DIR = new URL('../public/reports/', import.meta.url), read = (f: string) =
 
 test('no line of any saved report is lost', () => {
   for (const f of fs.readdirSync(DIR)) {
-    const text = read(f), r = readReport(text), kept = [r.verdict, ...r.summary, ...r.books, ...r.quiet, ...r.rest].length + r.answers.length + (r.answers.length ? 1 : 0) + r.moved.reduce((n, m) => n + 1 + m.steps.length, 0)
+    const text = read(f), r = readReport(text), kept = [r.verdict, ...r.summary, ...r.books, ...r.quiet, ...r.rest].length + r.answers.length + (r.answers.length ? 1 : 0) + r.moved.reduce((n, m) => n + 1 + m.steps.length + (m.why ? 1 : 0), 0)
     const lines = text.split('\n').slice(1).filter((l) => l.trim() && !/^(Do the books|Whose money)/.test(l)).length
     assert.equal(kept, lines, f)
   }
 })
 test('a changed balance keeps its two amounts, its size, who found it and the way to see it', () => {
   const [loan, , fee] = readReport(read('v600-v601.txt')).moved
-  assert.deepEqual({ ...loan, steps: loan!.steps.length }, { who: 'Dave', what: 'bought long on subnet 2, collateral', by: '30.174929065', more: false, before: '30.174929065', after: '0', found: { miner: '5HEBHz', round: 19571 }, steps: 2 })
+  assert.match(loan!.why!, /refuses step 2/); assert.equal(fee!.why, null)
+  assert.deepEqual({ ...loan, steps: loan!.steps.length, why: null }, { why: null, who: 'Dave', what: 'bought long on subnet 2, collateral', by: '30.174929065', more: false, before: '30.174929065', after: '0', found: { miner: '5HEBHz', round: 19571 }, steps: 2 })
   assert.equal(fee!.before, '997,097.503534467')
   const ours = readReport('a -> b\nv\n\nWhose money changes?\n  Dave ends with 1 less: TAO in the wallet, 2 -> 1. Shortest way to see it:\n    1. Dave stakes\n').moved[0]
   assert.deepEqual([ours!.after, ours!.found, ours!.steps], ['1', null, ['Dave stakes']])

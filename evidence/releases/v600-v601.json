@@ -19696,7 +19696,8 @@
     "what": "bought long on subnet 2, collateral",
     "before": "30174929065",
     "after": "0"
-   }
+   },
+   "refused": 1
   },
   {
    "name": "miners 168",

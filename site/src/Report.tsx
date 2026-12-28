@@ -15,7 +15,7 @@ function Change({ m }: { m: Moved }) {
   return <tbody>
     <tr className="who"><th scope="rowgroup" colSpan={2}>{m.who} ends with {m.by} {m.more ? 'more' : 'less'}<small>{m.what}</small></th></tr>
     <tr><td><Amount same={same} own={before} /></td><td><Amount same={same} own={after} /></td></tr>
-    <tr className="why"><td colSpan={2}><By found={m.found} /><details><summary>Shortest way to see it</summary><ol>{m.steps.map((s, i) => <li key={i}>{s}</li>)}</ol></details></td></tr>
+    <tr className="why"><td colSpan={2}>{m.why && <p className="by">{m.why[0]!.toUpperCase() + m.why.slice(1)}</p>}<By found={m.found} /><details><summary>Shortest way to see it</summary><ol>{m.steps.map((s, i) => <li key={i}>{s}</li>)}</ol></details></td></tr>
   </tbody>
 }
 

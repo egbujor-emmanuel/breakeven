@@ -1,7 +1,7 @@
 v507 -> v508
 Books balance. Some people end up with a different amount.
 
-Played 105 lists of money actions on both releases, from the same starting point, in 168 seconds.
+Played 105 lists of money actions on both releases, from the same starting point, in 175 seconds.
 The new release accepted 558 of the 944 actions; a refused action is part of the test too.
 
 Do the books balance on the new release?

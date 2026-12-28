@@ -16,6 +16,8 @@ export interface Finding {
   by?: string
   change: Change
   shortest: List
+  /** The first step the new release refuses and the old one allowed, if that is what makes the difference. */
+  refused?: number
 }
 export type Verdict = 'chain stops' | 'books off' | 'money moves' | 'same'
 export interface Report {
@@ -116,11 +118,14 @@ export function report(
       kind = kinds(short).join()
     if (told.has(kind)) continue // the same cause, seen again by another list
     told.add(kind)
+    const seen = compare(world, a, b, short),
+      refused = seen.answers.find((x) => x.before === 'ok')?.step
     found.push({
       name: easy.name,
       by: easy.by,
       shortest: short,
-      change: at(compare(world, a, b, short).changes)!,
+      change: at(seen.changes)!,
+      ...(refused === undefined ? {} : { refused }),
     })
   }
   const A = actions(a),
@@ -205,6 +210,8 @@ export function page(r: Report, from: Side, to: Side, seconds: number, spec: Spe
       `  ${f.change.who === 'Pool' ? 'A pool' : f.change.who} ends with ${exact(d)} ${d < 0n ? 'less' : 'more'}: ${money(f.change)}, ${coins(f.change.before)} -> ${coins(f.change.after)}.${f.by ? ` Found by ${f.by}.` : ''} Shortest way to see it:`,
     )
     f.shortest.forEach((s, i) => say(`    ${i + 1}. ${sayStep(s, spec)}`))
+    if (f.refused !== undefined)
+      say(`    Why: the new release refuses step ${f.refused + 1}, which the old one allowed, so it does not happen.`)
   }
   const other = r.rows.filter((x) => x.answers.length)
   if (other.length) {
