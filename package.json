@@ -1,1 +1,1 @@
-{ "name": "breakeven", "private": true, "type": "module", "workspaces": ["engine"] }
+{ "name": "breakeven", "private": true, "type": "module", "workspaces": ["engine", "subnet"] }

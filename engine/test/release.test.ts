@@ -14,9 +14,10 @@ test('v507 to v508: the subnet books go from wrong to exact', async () => {
 })
 test('v602 to v603: ordinary activity ends the same for everybody', async () => {
   const [a, b] = [await load('v602'), await load('v603')], w = makeWorld(a, true)
-  for (const l of [idle, swap]) assert.deepEqual(compare(w, a, b, l), { changes: [], answers: [], books: [], stopped: null })
+  for (const l of [idle, swap]) assert.deepEqual(compare(w, a, b, l), { outcome: 'both', why: null, changes: [], answers: [], books: [] })
 })
-test('an action the old release does not know is reported, not hidden', async () => {
-  const [a, b] = [await load('v507'), await load('v508')]
-  assert.match(compare(makeWorld(a, true), a, b, [['Eve', 'lending.closeBuyLongV2', 2, 1]]).stopped!, /not possible on the old release/)
+test('an action only one release knows is reported as that, and its books are still checked', async () => {
+  const [a, b] = [await load('v507'), await load('v508')], l: List = [['Ferdie', 'lending.openShortWithRootStake', 2, 300000000, 200000000000, 0, '@Alice_hk'], ['wait', 1]], r = compare(makeWorld(a, true), a, b, l)
+  assert.equal(r.outcome, 'new action'); assert.match(r.why!, /no action called lending.openShortWithRootStake/); assert.deepEqual(r.books, [])
+  assert.equal(compare(makeWorld(b, true), b, a, l).outcome, 'removed action')
 })

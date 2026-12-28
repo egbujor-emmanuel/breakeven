@@ -1,6 +1,7 @@
 /** The world every list starts in: two open subnets, six people, real activity already under way. */
 import { Chain, START_COINS, type Act, type Spec } from './chain.ts'
 import { LIMITS } from './list.ts'
+import { stakeGap } from './rules.ts'
 
 export const NETS = [1, 2, 3] as const
 const ADMIN = 'Admin'
@@ -12,7 +13,11 @@ export function makeWorld(spec: Spec, settled = false): Chain {
     balances: { balances: people.map((n) => [A(n), START_COINS]) }, subtensorModule: { balancesIssuance: START_COINS * people.length, startCallDelay: 0 },
     aura: { authorities: [A('Author')] }, sudo: { key: A(ADMIN) }, evmChainId: { chainId: 42 },
   })
-  if (settled) { c.forget('system', 'lastRuntimeUpgrade'); c.block(); c.forget('subtensorModule', 'networkRegistrationStartBlock') } // one old change also paused new subnets for a while; that pause is long over
+  if (settled) {
+    c.forget('system', 'lastRuntimeUpgrade'); c.block()
+    c.forget('subtensorModule', 'networkRegistrationStartBlock') // one old change also paused new subnets for a while; that pause is long over
+    c.put('subtensorModule', 'totalStake', (c.read('subtensorModule', 'totalStake') as any).toBigInt() + stakeGap(c)) // the preset fills subnet 1's pool without counting it, so our books would start 1 TAO out
+  }
   const must = (label: string, acts: Act[]) => { const r = c.block(acts), bad = r.findIndex((x) => x !== 'ok'); const no = c.adminErrors(); if (bad >= 0 || no.length) throw new Error(`world: ${label} ${bad} ${r[bad]} ${no}`) }
   const root = (calls: any[]): Act[] => calls.filter(Boolean).map((x) => [ADMIN, tx.sudo.sudo(x)])
   must('limits', root([adm.sudoSetAdminFreezeWindow?.(0), adm.sudoSetNetworkRateLimit?.(0), adm.sudoSetTxRateLimit?.(0), q.setPendingChildkeyCooldown(1), adm.sudoSetSubtokenEnabled(0, true), adm.sudoSetBasketTradingEnabled?.(true), tx.lending?.setIsShortingEnabled(true), tx.lending?.setIsLongingEnabled(true), tx.lending?.setIsBuyLongingEnabled?.(true)]))

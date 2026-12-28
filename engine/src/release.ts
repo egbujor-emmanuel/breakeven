@@ -9,8 +9,16 @@ import { NETS } from './world.ts'
 /** What one person can point at and call theirs, in the chain's smallest unit. */
 export type Purse = Map<string, bigint>
 export interface Change { who: string; what: string; before: bigint; after: bigint }
-export interface Compared { changes: Change[]; answers: { step: number; before: string; after: string }[]; stopped: string | null; books: { book: string; before: bigint; after: bigint }[] }
+/** `both`: played on both. `new action` / `removed action`: only one release knows it. `halts new` / `halts old`: that release stops the whole chain. `neither`: too new for both. */
+export type Outcome = 'both' | 'new action' | 'removed action' | 'halts new' | 'halts old' | 'neither'
+/** `before` is null when the old release could not play the list at all. */
+export interface Book { book: string; before: bigint | null; after: bigint }
+export interface Compared { outcome: Outcome; why: string | null; changes: Change[]; answers: { step: number; before: string; after: string }[]; books: Book[] }
 
+/** Subnet 1 is written straight into the first block by the preset, not opened by a person, so its counter starts out of step in our network only. */
+const BOOKS = NETS.filter((n) => n > 1)
+const POOL = [['subnetTAO', 'TAO in the pool'], ['subnetAlphaIn', 'coins in the pool']] as const
+const LOANS = [['positions', 'short'], ['longPositions', 'long'], ['buyLongPositions', 'bought long']] as const
 const HOTKEYS = ['hk', 'h2'] as const
 /** Coins, what each person has staked with each hotkey, and what sits in open loans, read through the chain's own functions and tables. */
 export function purses(c: Chain): Purse {
@@ -19,9 +27,15 @@ export function purses(c: Chain): Purse {
   const hotId = new Map(hot.map((h) => [h, raw(h)]))
   for (const p of people) {
     const a: any = c.read('system', 'account', raw(p)); out.set(`${p}|coins`, BigInt(String(a.data.free)) + BigInt(String(a.data.reserved)))
-    for (const h of hot) for (const net of [0, ...NETS.filter((n) => n > 1)]) {
+    for (const h of hot) for (const net of [0, ...BOOKS]) {
       const s = stakeOf(ask, hotId.get(h)!, raw(p), net); if (s) out.set(`${p}|stake on subnet ${net} with ${h}`, s)
     }
+  }
+  for (const net of BOOKS) for (const [item, what] of POOL) out.set(`Pool|${what} of subnet ${net}`, BigInt(String(c.read('subtensorModule', item, net))))
+  const names = new Map(people.map((p) => [String.fromCharCode(...raw(p)), p]))
+  for (const [item, kind] of LOANS) for (const [k, v] of c.table('lending', item)) {
+    const net = k.charCodeAt(0) | (k.charCodeAt(1) << 8), owner = names.get(k.slice(-32)) ?? 'Someone', t = c.spec.api.query.lending![item]!.meta.type.asMap.value
+    for (const [field, x] of Object.entries((c.spec.reg.createType(c.spec.reg.createLookupType(t) as any, v) as any).toJSON() as object)) if (typeof x === 'number' || /^0x[0-9a-f]+$/.test(String(x))) out.set(`${owner}|${kind} on subnet ${net}, ${field}`, BigInt(x as string | number))
   }
   return out
 }
@@ -34,18 +48,28 @@ function stakeOf(ask: ReturnType<Chain['asking']>, hotkey: Uint8Array, coldkey: 
   const [skip] = compactFromU8a(r.subarray(65)); return BigInt(String(compactFromU8a(r.subarray(65 + skip))[1]))
 }
 /** An upgrade the way the real network takes it: same state, new code, then one empty block where the release does its one-off work. */
-function runOn(world: Chain, spec: Spec, list: List): { c: Chain; told: Told[] } { const c = world.fork(spec); c.block(); return { c, told: play(c, checkList(spec, list)) } }
+type Run = { c: Chain; told: Told[] } | { bad: string } | { halt: string }
+function runOn(world: Chain, spec: Spec, list: List): Run {
+  const c = world.fork(spec)
+  try { c.block(); return { c, told: play(c, checkList(spec, list)) } } catch (e) {
+    if (e instanceof BadList) return { bad: e.message }
+    if (e instanceof ChainPanic) return { halt: e.message.slice(0, 200) }
+    throw e
+  }
+}
 
 export function compare(world: Chain, oldSpec: Spec, newSpec: Spec, list: List): Compared {
-  const none = { changes: [], answers: [], books: [] }
-  let a: ReturnType<typeof runOn>, b: ReturnType<typeof runOn>
-  try { a = runOn(world, oldSpec, list) } catch (e) { if (e instanceof BadList) return { ...none, stopped: 'not possible on the old release: ' + e.message }; throw e }
-  try { b = runOn(world, newSpec, list) } catch (e) { if (e instanceof BadList || e instanceof ChainPanic) return { ...none, stopped: 'stops on the new release: ' + e.message.slice(0, 200) }; throw e }
-  const pa = purses(a.c), pb = purses(b.c), ga = gaps(a.c, NETS), gb = gaps(b.c, NETS)
+  const a = runOn(world, oldSpec, list), b = runOn(world, newSpec, list), only = (outcome: Outcome, why: string, books: Book[] = []): Compared => ({ outcome, why, changes: [], answers: [], books })
+  if ('halt' in b) return only('halts new', b.halt)
+  if ('bad' in b) return only('bad' in a ? 'neither' : 'removed action', b.bad)
+  const gb = gaps(b.c, BOOKS), name = (g: { rule: string; net?: number }) => g.rule + (g.net ?? '')
+  if ('halt' in a) return only('halts old', a.halt)
+  if ('bad' in a) return only('new action', a.bad, gb.filter((g) => g.off).map((g) => ({ book: name(g), before: null, after: g.off }))) // nothing to compare with, but its books must still balance
+  const pa = purses(a.c), pb = purses(b.c), ga = gaps(a.c, BOOKS)
   return {
-    stopped: null,
+    outcome: 'both', why: null,
     changes: [...new Set([...pa.keys(), ...pb.keys()])].flatMap((k) => { const [who, what] = k.split('|') as [string, string], before = pa.get(k) ?? 0n, after = pb.get(k) ?? 0n; return before === after ? [] : [{ who, what, before, after }] }),
     answers: a.told.flatMap((t, i) => (t.answer === b.told[i]!.answer ? [] : [{ step: t.step, before: t.answer, after: b.told[i]!.answer }])),
-    books: ga.flatMap((g, i) => (g.off === gb[i]!.off ? [] : [{ book: g.rule + (g.net ?? ''), before: g.off, after: gb[i]!.off }])),
+    books: gb.flatMap((g, i) => (g.off || ga[i]!.off ? [{ book: name(g), before: ga[i]!.off, after: g.off }] : [])),
   }
 }

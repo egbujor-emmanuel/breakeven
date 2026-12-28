@@ -1,0 +1,16 @@
+v601 -> v602
+Books balance. On every list we played, everybody ends up with the same money.
+
+Played 19 lists of money actions on both releases, from the same starting point, in 21 seconds.
+
+Do the books balance on the new release?
+  Yes, on every list.
+
+Whose money changes?
+  Nobody's.
+
+New actions: subtensorModule.redeemBasket
+1 more list uses an action the old release does not have. Played on the new release only, books checked.
+
+v601  version 601  sha256 0cdecd3e7e29cfd41ef3a865df49f0f3e82e0b29a2f23eb25f8e56f27555d5fd
+v602  version 602  sha256 ea5f57f2ae980b0c084d021786095800ffd2feb0a68ab8857727446182186795

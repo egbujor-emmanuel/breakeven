@@ -1,0 +1,19 @@
+{
+  "name": "@breakeven/subnet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.8",
+    "@polkadot/api": "^16.0.0",
+    "@polkadot/keyring": "^14.0.0",
+    "@polkadot/util": "^14.0.0",
+    "@polkadot/util-crypto": "^14.0.0"
+  }
+}

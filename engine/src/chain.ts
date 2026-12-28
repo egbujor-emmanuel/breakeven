@@ -114,6 +114,8 @@ export class Chain {
     for (const k of this.store.withPrefix(p)) yield [k.slice(p.length), this.store.get(k)!]
   }
   forget(section: string, item: string): void { this.store.set(toKey(compactStripLength(this.entry(section, item)())[1]), undefined) }
+  /** Write one whole number straight into the state. Only for setting up a starting world. */
+  put(section: string, item: string, n: bigint): void { this.store.set(toKey(compactStripLength(this.entry(section, item)())[1]), bnToU8a(n, { bitLength: 64, isLe: true })) }
   has(section: string, item: string): boolean { return !!this.entry(section, item) }
 }
 export { ChainPanic }

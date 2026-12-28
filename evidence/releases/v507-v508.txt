@@ -1,0 +1,19 @@
+v507 -> v508
+Books balance. Some people end up with a different amount.
+
+Played 16 lists of money actions on both releases, from the same starting point, in 29 seconds.
+
+Do the books balance on the new release?
+  Yes, on every list.
+  Fixed by this release: subnet 2 was out by 138 of the smallest units, now exact.
+  Fixed by this release: subnet 3 was out by 146 of the smallest units, now exact.
+
+Whose money changes?
+  Even with nobody doing anything, 9 balances move slightly. Largest: Alice, stake on subnet 2 with Alice, by 17 of the smallest units.
+  No action adds anything beyond that.
+
+New actions: adminUtils.sudoSetPoolLiquidityTaxBps, adminUtils.sudoSetStakerYieldHalfLifeBlocks, adminUtils.sudoSetTaoRemovalMode, lending.openShortWithRootStake
+1 more list uses an action the old release does not have. Played on the new release only, books checked.
+
+v507  version 507  sha256 329b463401629846646ac47506accbecc792bf771fdc933d8fa0e7f3f0c66ff2
+v508  version 508  sha256 65dfea2628cdae53f95919a3d31a1a5e7a72befc6332e22455d41b2c1bb2fcff
