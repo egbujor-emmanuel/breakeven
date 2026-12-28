@@ -53,12 +53,12 @@ export async function vote(net: Net, netuid: number, me: Uint8Array, shares: Rea
 /** The chain team's own margin: aim a few blocks past the opening block. */
 const SAFE = 3
 
-/** What everybody may see. A list that breaks the real code is named by its fingerprint only. */
-export function publicRecord(round: number, g: Gathered, a: Answer, code: string, known: List[], vote: { uids: number[]; values: number[]; answer: string }) {
+/** What everybody may see, and all it takes to work the round out again (replay.ts). A list that breaks the real code is named by its fingerprint only. */
+export function publicRecord(round: number, g: Gathered, a: Answer, code: string, known: List[], vote: { uids: number[]; values: number[]; answer: string }, waiting: { name: string; sha256: string } | null = null) {
   const secret = new Set(a.alarms.map((x) => `${x.miner}/${x.list}`))
   return {
-    round, closed: closeTime(round), drand: { round: closes(round), randomness: g.number, signature: g.signature }, code, collection: sha(JSON.stringify(known)), hidden: a.paid.length + a.missed.length, places: a.places,
-    entries: g.entries.map((e) => ({ uid: e.uid, hotkey: e.hotkey, block: e.block, lists: e.lists.map((l, i) => (secret.has(`${e.uid}/${i}`) ? { sealed: sha(JSON.stringify(l)) } : l)) })),
+    round, closed: closeTime(round), drand: { round: closes(round), randomness: g.number, signature: g.signature }, code, waiting: waiting && { name: waiting.name, sha256: waiting.sha256 }, collection: known, owner: g.owner, quota: a.quota, hidden: a.paid.length + a.missed.length, places: a.places,
+    entries: g.entries.map((e) => ({ uid: e.uid, hotkey: e.hotkey, block: e.block, index: e.index, lists: e.lists.map((l, i) => (secret.has(`${e.uid}/${i}`) ? { sealed: sha(JSON.stringify(l)) } : l)) })),
     void: [...g.void, ...a.void.map((v) => ({ uid: v.miner, list: v.list, why: v.why }))], alarms: a.alarms.length, paid: a.paid, missed: a.missed, already: a.known, release: a.release, vote,
   }
 }

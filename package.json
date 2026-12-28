@@ -8,6 +8,7 @@
     "releases": "node engine/src/get.ts",
     "compare": "node engine/src/cli.ts",
     "test": "npm test --workspace engine --workspace subnet --workspace site",
+    "replay": "node subnet/src/replay.ts",
     "evidence": "node evidence/verify.ts",
     "site": "npm run prepare-data --workspace site && npm run dev --workspace site"
   }

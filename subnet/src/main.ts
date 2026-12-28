@@ -60,7 +60,7 @@ async function settle(net: Awaited<ReturnType<typeof live>>, netuid: number, rou
   say(`round ${round}: ${g.entries.length} entries, ${g.void.length} void, code ${w.live.name}${w.next ? `, ${w.next.name} waiting` : ''}`)
   const a = await playRound(job(g, w.live.file, known, QUOTA, w.next && { old: w.live.file, new: w.next.file }), PLAY, players); let v = await vote(net, netuid, me, new Map(a.shares), g.owner)
   for (let i = 1; v.answer !== 'ok' && i < VOTES; i++) { say('vote refused:', v.answer); await rest(PAUSE * 1000 * i); v = await vote(net, netuid, me, new Map(a.shares), g.owner) }
-  save(path.join(data, 'records', `${round}.json`), publicRecord(round, g, a, w.live.sha256, known, v))
+  save(path.join(data, 'records', `${round}.json`), publicRecord(round, g, a, w.live.sha256, known, v, w.next))
   if (a.alarms.length) save(path.join(ROOT, 'private', `alarm-${netuid}-${round}.json`), a.alarms.map((x) => ({ ...x, hotkey: g.hotkeys.get(x.miner), list: g.entries.find((e) => e.uid === x.miner)!.lists[x.list] })))
   save(path.join(data, 'collection.json'), grown(g, a, known)); say(`round ${round}: ${a.paid.length} bugs paid, ${a.missed.length} missed, ${a.alarms.length} alarms, vote ${v.answer}`)
 }

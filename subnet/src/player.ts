@@ -39,7 +39,7 @@ class Player {
     return lists.map((raw) => {
       let list: List
       try { list = checkList(this.spec, raw); for (const s of list) if (s[0] !== 'wait') callOf(this.spec, s); if (lengthOf(list) > left) throw new Error(`the entry is longer than ${BUDGET} blocks`); left -= lengthOf(list) } catch (x: any) { return { bad: String(x.message).slice(0, 200) } }
-      const real = judge(this.world, list, this.spec); return real.caught ? { alarm: real.why! } : { list, felt: this.felt({ list }) }
+      const real = judge(this.world, list, this.spec); if (real.caught) { left += lengthOf(list); return { alarm: real.why! } } return { list, felt: this.felt({ list }) }
     })
   }
   /** A list from an older release may use an action that no longer exists. It then reaches nothing. */

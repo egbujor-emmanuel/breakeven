@@ -2,6 +2,7 @@
  *  Random numbers are drand's real ones for the same moments. */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { compactStripLength } from '@polkadot/util'
@@ -15,6 +16,7 @@ import { gather, job, learned, publicRecord, vote } from '../src/validator.ts'
 import { sendEntry, sortOut } from '../src/miner.ts'
 import { playRound } from '../src/referee.ts'
 import type { Net } from '../src/net.ts'
+import { replay } from '../src/replay.ts'
 import { setup } from '../src/setup.ts'
 
 const NUMBERS = new URL('./drand-rehearsal.json', import.meta.url), HASH = '52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971'
@@ -70,6 +72,10 @@ test('a whole round on the real chain code', async (t) => {
     const pay = (c.read('subtensorModule', 'incentive', NET) as any).toJSON() as number[]; for (const [uid, s] of shares) if (s > 0) assert.ok(pay[uid]! > 0, `miner ${uid}`); const quiet = [...g.hotkeys.keys()].filter((u) => !shares.has(u) && u !== g.owner); for (const u of quiet) assert.equal(pay[u], 0)
   })
   await t.test('the public record says who earned what, and the lists that earned join the collection', () => { const rec = publicRecord(round, g, a, 'v603', [], r); assert.equal(rec.entries.length, 2); assert.equal(rec.alarms, 0); assert.ok(learned(g, a).length > 0) })
+  await t.test('anybody can work the round out again from its public record, and a changed record is noticed', async () => {
+    const sha = createHash('sha256').update(fs.readFileSync(code)).digest('hex'), rec = JSON.parse(JSON.stringify(publicRecord(round, g, a, sha, [], r))); assert.deepEqual((await replay(rec, 100)).filter((x) => !x.ok), [])
+    rec.drand.randomness = '00' + rec.drand.randomness.slice(2); assert.equal((await replay(rec, 100))[0]!.ok, false); assert.deepEqual((await replay({ ...rec, collection: 'abc' }, 100)).map((x) => x.ok), [false])
+  })
 })
 test('coins reach a miner with its own wallet; a miner run from the owner\'s wallet gets nothing', () => {
   const c = makeWorld(spec, true), q = (spec.api.tx as any).subtensorModule, A = (n: string) => spec.address(n), held = (n: string) => BigInt(c.json('subtensorModule', 'totalHotkeyAlpha', A(n), NET) ?? 0), uid = (n: string) => c.json('subtensorModule', 'uids', NET, A(n)) as number

@@ -8,7 +8,7 @@ import { spare, Team } from './sandbox.ts'
 export interface Job { seed: string; quota: number; code: string; known: List[]; entries: { miner: number; block: number; index: number; lists: unknown[] }[]; release?: { old: string; new: string } | null }
 export interface Raise { level: Verdict; miner: number; list: number }
 export interface Answer {
-  places: number; paid: (Paid & { where: string; bug: string })[]; known: number[]; missed: number[]; shares: [number, number][]
+  quota: number; places: number; paid: (Paid & { where: string; bug: string })[]; known: number[]; missed: number[]; shares: [number, number][]
   void: { miner: number; list: number; why: string }[]
   /** Lists that break the real code. The validator seals these and never publishes the list. */
   alarms: { miner: number; list: number; why: string }[]
@@ -39,7 +39,7 @@ async function referee(job: Job, team: Team): Promise<Answer> {
   const release = job.release ? await raise(job.release, job.known, entries, number, team) : null, slice = (release?.raised.length ?? 0) * RELEASE_SLICE, shares = new Map([...r.shares].map(([m, s]) => [m, s * (1 - slice)]))
   for (const x of release?.raised ?? []) shares.set(x.miner, (shares.get(x.miner) ?? 0) + RELEASE_SLICE)
   const all = [...job.known, ...earners({ paid, release }).map((x) => entries.find((e) => e.miner === x.miner)!.lists.find((l) => number.get(l) === x.list)!)]
-  return { keep: all.length > COLLECTION ? keep(all.map((l) => felt.get(l)!), COLLECTION) : null, places, paid, known: r.known, missed: r.missed, shares: [...shares], ...out, release }
+  return { keep: all.length > COLLECTION ? keep(all.map((l) => felt.get(l)!), COLLECTION) : null, quota: job.quota, places, paid, known: r.known, missed: r.missed, shares: [...shares], ...out, release }
 }
 /** The first list in the row that notices the mistake. Everybody tries the next one until nobody could still be earlier. */
 function catcher(team: Team): (lists: readonly List[], place: number) => Promise<number> {
