@@ -25,6 +25,10 @@ test('splitting one entry over many identities earns no more than sending it onc
 })
 test('resending old public lists earns nothing', () => { const r = score([e(1, 10, l(...all))], [l(...all)], play, o); assert.equal(r.shares.size, 0); assert.equal(r.burned, 1) })
 test('only the part the public collection misses is paid', () => { const r = score([e(1, 10, l(...all))], [l(...all.slice(0, 45))], play, o); assert.equal(r.paid.length, 5); assert.ok(r.paid.every((p) => p.place >= 45)); assert.equal(r.shares.get(1), 0.5) })
+test('half the bugs go where the public collection has never been', () => {
+  const known = [l(...all.slice(0, 47))], blind: Play = { reaches: has, catches: (x, p) => has(x, p) && !known.includes(x) }, r = score([e(1, 10, l(...all))], known, blind, o)
+  assert.equal(r.paid.filter((p) => p.place >= 47).length, 3); assert.equal(r.paid.length, 10); assert.equal(new Set(r.paid.map((p) => p.place)).size, 10)
+})
 test('a bug that is reached but missed burns its share', () => { const r = score([e(1, 10, l(...all))], [], { reaches: has, catches: (x, p) => has(x, p) && p % 2 === 0 }, o); assert.equal(r.paid.length + r.missed.length, 10); assert.ok(Math.abs(r.burned - r.missed.length / 10) < 1e-12) })
 test('no entries burns the whole round', () => assert.equal(score([], [], play, o).burned, 1))
 test('changing one number in a list changes the seal', () => assert.notEqual(seal([l(1, 2)], 's'), seal([l(1, 3)], 's')))

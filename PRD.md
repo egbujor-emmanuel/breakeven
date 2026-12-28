@@ -34,10 +34,12 @@ Miners send short lists of ordinary money actions; validators play them on a pri
 | Validator tells a friend | The validator does not know the bugs before the close either |
 | Give different lists to different validators | There is one copy, on the chain |
 | Send code that attacks the validator | A list is plain data: names, numbers and waits. Anything else is refused before the chain sees it |
-| Send a list that runs forever | Limits on steps, waits and size. A broken copy may use 20 times the work the real code needed, counted in steps, so every machine stops at the same point |
+| Send a list that runs forever | Limits on steps, waits and size. A broken copy may use 5 times the work the real code needed, counted in steps, so every machine stops at the same point |
 | Validator copies others' scores | Votes are locked the same way and opened by the chain at the next epoch |
 
 If no list catches a hidden bug, its share goes to the owner key, which the chain burns. The subnet never pays for nothing.
+
+Half the hidden bugs go only to places the public collection has never touched. Without this, a growing collection would leave nothing to earn; with it, a miner who opens new ground is paid for exactly that.
 
 When a release is waiting to be signed, up to half the round goes to it. The first miner whose list shows the release is worse than the public collection already shows (money moves, books off, chain stops) earns one sixth for each level.
 

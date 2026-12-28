@@ -14,6 +14,8 @@ import { verdict, type Verdict } from '../../engine/src/report.ts'
 export interface Job { seed: string; quota: number; code: string; known: List[]; entries: { miner: number; block: number; index: number; lists: unknown[] }[]; release?: { old: string; new: string } | null }
 export interface Raise { level: Verdict; miner: number; list: number }
 export interface Answer {
+  /** How many times a list was played on a broken copy. */
+  plays: number
   places: number; paid: (Paid & { where: string; bug: string })[]; known: number[]; missed: number[]; shares: [number, number][]
   void: { miner: number; list: number; why: string }[]
   /** Lists that break the real code. The validator seals these and never publishes the list. */
@@ -35,16 +37,16 @@ export async function run(job: Job): Promise<Answer> {
     }),
   }))
   const felt = new Map<List, Set<number>>(), holds = new Map<List, Real>(), once = <V>(m: Map<List, V>, l: List, f: () => V): V => { let v = m.get(l); if (v === undefined) m.set(l, (v = f())); return v }
-  let last: { place: number; spec: Spec } | null = null
+  let plays = 0, last: { place: number; spec: Spec } | null = null
   const play = {
     reaches: (l: List, p: number) => once(felt, l, () => hide.felt(world, l)).has(p),
-    catches: (l: List, p: number) => { if (last?.place !== p) last = { place: p, spec: hide.planted(p) }; return judge(world, l, last.spec, once(holds, l, () => onReal(world, l))).caught },
+    catches: (l: List, p: number) => { if (last?.place !== p) last = { place: p, spec: hide.planted(p) }; plays++; return judge(world, l, last.spec, once(holds, l, () => onReal(world, l))).caught },
   }
   const r = score(entries, job.known.map((l) => checkList(spec, l)), play, { seed: job.seed, places: hide.sites.length, quota: job.quota })
   const paid = r.paid.map((p) => ({ ...p, list: number.get(entries.find((e) => e.miner === p.miner)!.lists[p.list]!)!, where: hide.sites[p.place]!.name, bug: hide.sites[p.place]!.kind }))
   const release = job.release ? await raise(job, entries, number) : null, slice = (release?.raised.length ?? 0) * RELEASE_SLICE, shares = new Map([...r.shares].map(([m, s]) => [m, s * (1 - slice)]))
   for (const x of release?.raised ?? []) shares.set(x.miner, (shares.get(x.miner) ?? 0) + RELEASE_SLICE)
-  return { places: hide.sites.length, paid, known: r.known, missed: r.missed, shares: [...shares], ...out, release }
+  return { plays, places: hide.sites.length, paid, known: r.known, missed: r.missed, shares: [...shares], ...out, release }
 }
 /** The first miner to show that a waiting release is worse than the public collection says is paid once per level. */
 async function raise(job: Job, entries: readonly Entry[], number: Map<List, number>): Promise<Answer['release']> {

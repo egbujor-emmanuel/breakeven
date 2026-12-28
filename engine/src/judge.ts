@@ -9,7 +9,7 @@ export interface Verdict { caught: boolean; why: 'money' | 'stopped' | 'differen
 /** What the same list does on the real code: who ends up with what, and how much work it took. */
 export interface Real { held: Map<string, string>; work: number }
 /** A broken copy may take this many times the work of the real code; past that it counts as a chain that never finishes. */
-export const PATIENCE = 20
+export const PATIENCE = 5
 /** `real`: any difference from it is a bug that pays the wrong person.
  *  `spare`: how much rounding each rule may show before it counts. The current chain needs none. */
 export function judge(world: Chain, list: List, spec: Spec = world.spec, real?: Real, spare = 0n): Verdict {

@@ -1,0 +1,18 @@
+# Keeps the validator and the miner crew running in the background and restarts them if they stop.
+# .\run.ps1 -Net 7 -Crew crew.json -ValidatorKey key.json     starts    |    .\run.ps1 -Stop     stops only what this script started
+param([int]$Net, [string]$Crew, [string]$ValidatorKey, [int]$Search = 420, [switch]$Stop, [string]$Loop)
+Set-Location $PSScriptRoot
+$logs = Join-Path $PSScriptRoot '..\data\logs'; New-Item -ItemType Directory -Force $logs | Out-Null; $ids = Join-Path $logs 'run.pids'
+if ($Loop) {
+  $line = if ($Loop -eq 'validator') { "src/main.ts validator --net $Net --key `"$ValidatorKey`"" } else { "src/main.ts miner --net $Net --crew `"$Crew`" --search $Search" }
+  while ($true) {
+    $p = Start-Process node -ArgumentList $line -WindowStyle Hidden -PassThru -RedirectStandardOutput "$logs\$Loop.now.log" -RedirectStandardError "$logs\$Loop.err"
+    "$($p.Id) $($p.StartTime.Ticks)" | Out-File -Encoding ascii "$logs\$Loop.pid"
+    $p.WaitForExit(); Get-Content "$logs\$Loop.now.log" | Add-Content "$logs\$Loop.log"; "$(Get-Date -Format HH:mm) stopped, starting again" | Add-Content "$logs\$Loop.log"; Start-Sleep 30
+  }
+}
+function Stop-Ours($file) { if (Test-Path $file) { foreach ($l in Get-Content $file) { $id, $born = $l -split ' '; $p = Get-Process -Id $id -ErrorAction SilentlyContinue; if ($p -and "$($p.StartTime.Ticks)" -eq $born) { Stop-Process -Id $id -Force } }; Remove-Item $file } }
+Stop-Ours $ids; Stop-Ours "$logs\validator.pid"; Stop-Ours "$logs\miner.pid"
+if ($Stop) { 'stopped'; exit }
+'validator', 'miner' | ForEach-Object { $p = Start-Process powershell -WindowStyle Hidden -PassThru -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Loop $_ -Net $Net -Crew `"$Crew`" -ValidatorKey `"$ValidatorKey`" -Search $Search"; "$($p.Id) $($p.StartTime.Ticks)" } | Out-File -Encoding ascii $ids
+"started for subnet $Net"

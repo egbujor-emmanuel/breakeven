@@ -24,15 +24,20 @@ export function* order(seed: string, places: number): Generator<number> {
   }
 }
 
-/** `known` is the public collection: a bug it already catches pays nobody. `quota` bugs share the round; a missed one is burned. */
+/** `known` is the public collection: a bug it already catches pays nobody. `quota` bugs share the round; a missed one is burned.
+ *  Half the bugs go only where the collection has never been, so finding new ground pays even when the collection is large. */
 export function score(entries: readonly Entry[], known: readonly List[], play: Play, o: { seed: string; places: number; quota: number }): Result {
   if (!(o.quota > 0)) throw new Error('a round hides at least one bug')
   const first = [...entries].sort((a, b) => a.block - b.block || a.index - b.index), res: Result = { paid: [], known: [], missed: [], shares: new Map(), burned: 1 }
-  for (const place of order(o.seed, o.places)) {
-    if (res.paid.length + res.missed.length >= o.quota) break
+  const used = new Set<number>()
+  for (const [untouched, until] of [[true, Math.ceil(o.quota / 2)], [false, o.quota]] as const) for (const place of order(o.seed, o.places)) {
+    if (res.paid.length + res.missed.length >= until) break
+    if (used.has(place)) continue
     const reached = first.flatMap((e) => e.lists.flatMap((list, i) => (play.reaches(list, place) ? [{ e, i, list }] : [])))
     if (!reached.length) continue
-    if (known.some((l) => play.reaches(l, place) && play.catches(l, place))) { res.known.push(place); continue }
+    const been = known.filter((l) => play.reaches(l, place)); if (untouched && been.length) continue
+    used.add(place)
+    if (been.some((l) => play.catches(l, place))) { res.known.push(place); continue }
     const hit = reached.find((r) => play.catches(r.list, place))
     if (hit) res.paid.push({ place, miner: hit.e.miner, list: hit.i }); else res.missed.push(place)
   }
