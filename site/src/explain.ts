@@ -18,13 +18,14 @@ const big = (s: string): string => s[0]!.toUpperCase() + s.slice(1)
 /** One unit out tips the page a little; the size of the amount does the rest, on a log scale. */
 export const tiltOf = (n: bigint): number => (n === 0n ? 0 : (n < 0n ? -1 : 1) * Math.min(2.6, 0.7 + (abs(n).toString().length / 20) * 1.9))
 
-export function explain(r: Result, pair: Pair): Told {
+/** `refused`: one sentence for each action the chain turned down. */
+export function explain(r: Result, pair: Pair, refused: readonly string[] = []): Told {
   const hidden = pair.id === 'hidden', off = r.books.map((b) => ({ ...b, n: BigInt(b.after) })).filter((b) => b.n !== 0n).sort((a, b) => (abs(b.n) > abs(a.n) ? 1 : -1))[0], fixed = r.books.find((b) => b.before && b.before !== '0' && b.after === '0')
   const byBook = new Map(r.books.map((b) => [b.book, b])), played = r.outcome === 'both' || r.outcome === 'new action'
   const books: Line[] = played ? BOOKS.map((b) => { const x = byBook.get(b), before = x ? x.before : r.outcome === 'both' ? '0' : null, after = BigInt(x?.after ?? 0); return { label: label(b), old: before === null ? 'Cannot play this' : state(BigInt(before)), new: state(after), off: after !== 0n || (before !== null && before !== '0') } }) : []
   const size = (c: { before: string; after: string }) => abs(BigInt(c.after) - BigInt(c.before)), moved = [...r.changes].sort((a, b) => (size(b) > size(a) ? 1 : size(b) < size(a) ? -1 : 0))
   const lines = [...books, ...moved.slice(0, MOST).map((c) => ({ label: `${c.who === 'Pool' ? '' : c.who + "'s "}${what(c.who, c.what)}`, old: coins(BigInt(c.before)), new: coins(BigInt(c.after)), off: false }))].map((l) => ({ ...l, label: big(l.label) }))
-  const say = (mood: Told['mood'], tilt: number, sentence: string, next: string): Told => ({ mood, tilt, sentence, next, lines, more: Math.max(0, moved.length - MOST) })
+  const say = (mood: Told['mood'], tilt: number, sentence: string, next: string): Told => ({ mood, tilt, sentence, next: [...refused, next].filter(Boolean).join(' '), lines, more: Math.max(0, moved.length - MOST) })
   const top = moved.find((c) => c.who !== 'Pool') ?? moved[0], d = top ? BigInt(top.after) - BigInt(top.before) : 0n
   const change = top ? `${top.who === 'Pool' ? 'A pool' : top.who} ends with ${about(d)} ${d < 0n ? 'less' : 'more'}` : ''
   if (r.outcome === 'halts new') return say('stopped', -2.6, `${pair.newName} stops the whole chain on this list.`, hidden ? 'You found the mistake.' : 'Nobody should sign this one.')

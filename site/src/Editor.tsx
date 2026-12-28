@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { LIMITS, type Arg, type List, type Step } from '../../engine/src/list.ts'
 import { coins, sayStep } from '../../engine/src/words.ts'
-import { FORMS, formOf, newStep, PEOPLE, toUnits, type Field } from './forms.ts'
+import { FORMS, formOf, newPerson, newStep, PEOPLE, toUnits, type Field } from './forms.ts'
 
 interface Props { list: List; onChange: (l: List) => void; disabled: boolean }
 const withArg = (s: Step, i: number, v: Arg): Step => s.map((x, j) => (j === i ? v : x)) as unknown as Step
@@ -21,11 +21,11 @@ function FieldOf({ as, value, onChange, name }: { as: Field; value: Arg; onChang
   const tail = as === 'hotkey' ? '_hk' : ''
   return <Pick name={`${name}, person`} value={String(value).replace(/^@/, '').replace(/_h\w$/, '')} options={people} onChange={(v) => onChange(`@${v}${tail}`)} />
 }
-function Row({ step, n, onChange }: { step: Step; n: number; onChange: (s: Step) => void }) {
+function Row({ step, n, onChange, onPerson }: { step: Step; n: number; onChange: (s: Step) => void; onPerson: (to: string) => void }) {
   const name = `Step ${n}`
   if (step[0] === 'wait') return <>wait <input className="amount" type="number" min={1} max={LIMITS.wait} aria-label={`${name}, blocks to wait`} value={step[1]} onChange={(e) => { const v = Math.round(Number(e.target.value)); if (v >= 1 && v <= LIMITS.wait) onChange(['wait', v]) }} /> blocks</>
   const form = formOf(step); if (!form) return <>{sayStep(step)}</>
-  return <><Pick name={`${name}, who`} value={step[0]} options={people} onChange={(v) => onChange([v, ...step.slice(1)] as unknown as Step)} />{form.parts.map((p, i) => (typeof p === 'string' ? <span key={i}>{p}</span> : <FieldOf key={i} as={p[1]} name={name} value={step[p[0] + 2] as Arg} onChange={(v) => onChange(withArg(step, p[0] + 2, v))} />))}</>
+  return <><Pick name={`${name}, who`} value={step[0]} options={people} onChange={onPerson} />{form.parts.map((p, i) => (typeof p === 'string' ? <span key={i}>{p}</span> : <FieldOf key={i} as={p[1]} name={name} value={step[p[0] + 2] as Arg} onChange={(v) => onChange(withArg(step, p[0] + 2, v))} />))}</>
 }
 
 export function Editor({ list, onChange, disabled }: Props) {
@@ -34,7 +34,7 @@ export function Editor({ list, onChange, disabled }: Props) {
   return <fieldset className="editor" disabled={disabled}>
     <legend className="visually-hidden">The list of money actions</legend>
     <ol>{list.map((s, i) => <li key={keys[i]}>
-      <span className="sentence"><Row step={s} n={i + 1} onChange={(x) => onChange(list.map((y, j) => (j === i ? x : y)))} /></span>
+      <span className="sentence"><Row step={s} n={i + 1} onChange={(x) => onChange(list.map((y, j) => (j === i ? x : y)))} onPerson={(to) => onChange(newPerson(list, i, to))} /></span>
       <button type="button" className="remove" aria-label={`Remove step ${i + 1}`} disabled={list.length === 1} onClick={() => { setKeys(keys.filter((_, j) => j !== i)); onChange(list.filter((_, j) => j !== i)) }}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" /></svg></button>
     </li>)}</ol>
     <label className="add" htmlFor={add}><span className="visually-hidden">Add an action</span>

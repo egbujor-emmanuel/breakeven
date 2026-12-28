@@ -4,6 +4,7 @@ import { Beam } from './Beam.tsx'
 import { Below } from './Below.tsx'
 import { Editor } from './Editor.tsx'
 import { explain } from './explain.ts'
+import { refusal } from './refusals.ts'
 import { PAIRS, type Bug, type PairId } from './protocol.ts'
 import { useEngine } from './useEngine.ts'
 import pool from './bugs.json'
@@ -23,7 +24,7 @@ const Money = ({ text }: { text: string }) => { const i = text.indexOf('.'); ret
 export function App() {
   const [pair, setPair] = useState<PairId>('hidden'), [which, setWhich] = useState(0), [list, setList] = useState<List>(HIDDEN[0]!.list), [load, setLoad] = useState(0), [turn, setTurn] = useState(0)
   const { status, play, clear } = useEngine('hidden'), it = PAIRS.find((p) => p.id === pair)!, bug = pair === 'hidden' ? HIDDEN[which]!.bug : null
-  const told = status.kind === 'done' ? explain(status.result, it) : null, busy = status.kind === 'busy', found = pair === 'hidden' && told !== null && told.sentence !== 'The books balance. This list misses the mistake.'
+  const told = status.kind === 'done' ? explain(status.result, it, status.result.refused.map((x) => refusal(list[x.step]!, x))) : null, busy = status.kind === 'busy', found = pair === 'hidden' && told !== null && told.sentence !== 'The books balance. This list misses the mistake.'
   const answer = useRef<HTMLDivElement>(null)
   // On a phone the answer is below the list; bring it into view once the page has tipped.
   useEffect(() => { const el = answer.current; if (status.kind !== 'done' || !el || el.getBoundingClientRect().bottom <= innerHeight) return; el.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, [status])

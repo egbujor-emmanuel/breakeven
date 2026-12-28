@@ -1,5 +1,5 @@
 /** The actions a visitor can edit in place. Everything else in a list still plays; it is shown as a sentence. */
-import type { Arg, Step } from '../../engine/src/list.ts'
+import type { Arg, List, Step } from '../../engine/src/list.ts'
 export type Field = 'amount' | 'net' | 'person' | 'hotkey'
 export type Part = string | readonly [arg: number, as: Field]
 export interface Form { label: string; parts: readonly Part[]; start: readonly Arg[] }
@@ -23,4 +23,9 @@ export const newStep = (action: string): Step => (action === 'wait' ? ['wait', 7
 export function toUnits(text: string): number | string | null {
   const m = /^(\d{1,9})(?:\.(\d{0,9}))?$/.exec(text.replace(/,/g, '').trim()); if (!m) return null
   const n = BigInt(m[1]!) * 1_000_000_000n + BigInt((m[2] ?? '').padEnd(9, '0')); return n <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(n) : String(n)
+}
+/** Changing who does a step changes the same person in the steps after it, and the coins they hold under their own name. */
+export function newPerson(list: List, at: number, to: string): List {
+  const from = String(list[at]![0]), own = `@${from}_hk`
+  return list.map((s, i) => (i < at || s[0] !== from ? s : s.map((x, j) => (j === 0 ? to : x === own ? `@${to}_hk` : x)) as unknown as Step))
 }

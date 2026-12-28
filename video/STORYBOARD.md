@@ -8,7 +8,7 @@ About 2 minutes 20 seconds. Voice: bf_emma. No music, no captions. Sounds: click
 |---|---|---|
 | 1 | "Dave borrows twelve TAO and puts down thirty coins. He pays it back. And his thirty coins never return." | The site. Cursor follows each line of the list, clicks Play. The page tips, the coins roll off, "30 of subnet 2's coins went missing" |
 | 2 | "This is Bittensor's real code, with one mistake we hid in it. One wrong comparison, and nobody notices until somebody tries exactly that." | Cursor on "Our copy of 603", then on the sentence naming the changed instruction |
-| 3 | "Bittensor has shipped thirteen releases this month. Each goes live once two of three keyholders sign, and the middle wait is twenty-two minutes. Nobody can check by hand whose money the new code changes." | The measured list of releases, the middle one marked |
+| 3 | "In the first four weeks of December, Bittensor published thirteen releases. Each goes live once two of three keyholders sign, and the middle wait is twenty-two minutes. Nobody can check by hand whose money the new code changes." | The measured list of releases, the middle one marked |
 | 4 | "Breakeven checks for them. It plays the same money actions on the old release and the new one, and answers on one page: whose money changes, and do the books still balance?" | The page switches to two real releases |
 | 5 | "If you sign releases, run one command. Here is a real upgrade from December. The old books were slightly out. The new ones are exact. You can sign." | Terminal: `npm run compare` on 507 and 508. Cursor on "Fixed by this release" |
 | 6 | "If you just want to try it, open the site. Change the person, change the amount, press play. No wallet." | Cursor changes Dave to Eve and 30 to 50, plays |

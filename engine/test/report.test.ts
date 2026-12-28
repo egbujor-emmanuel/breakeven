@@ -4,7 +4,7 @@ import { shortest, verdict } from '../src/report.ts'
 import { coins, sayStep } from '../src/words.ts'
 import type { Compared } from '../src/release.ts'
 import type { List } from '../src/list.ts'
-const same: Compared = { outcome: 'both', why: null, changes: [], answers: [], books: [], accepted: [1, 1] }
+const same: Compared = { outcome: 'both', why: null, changes: [], answers: [], books: [], accepted: [1, 1], refused: [] }
 test('the shortest list keeps only the steps that matter', () => {
   const l: List = [['Eve', 'a.x'], ['wait', 9], ['Dave', 'a.y'], ['wait', 5], ['Bob', 'a.z']]
   assert.deepEqual(shortest(l, (x) => x.some((s) => s[1] === 'a.y') && x.some((s) => s[0] === 'wait')), [['wait', 1], ['Dave', 'a.y']])

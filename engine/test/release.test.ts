@@ -15,7 +15,7 @@ test('v507 to v508: the subnet books go from wrong to exact', async () => {
 })
 test('v602 to v603: ordinary activity ends the same for everybody', async () => {
   const [a, b] = [await load('v602'), await load('v603')], w = makeWorld(a, true)
-  for (const l of [idle, swap]) { const { accepted, ...r } = compare(w, a, b, l); assert.deepEqual(r, { outcome: 'both', why: null, changes: [], answers: [], books: [] }); assert.equal(accepted[0], accepted[1]) }
+  for (const l of [idle, swap]) { const { accepted, ...r } = compare(w, a, b, l); assert.deepEqual(r, { outcome: 'both', why: null, changes: [], answers: [], books: [], refused: [] }); assert.equal(accepted[0], accepted[1]) }
 })
 test('an action only one release knows is reported as that, and its books are still checked', async () => {
   const [a, b] = [await load('v507'), await load('v508')], l: List = [['Ferdie', 'lending.openShortWithRootStake', 2, 300000000, 200000000000, 0, '@Alice_hk'], ['wait', 1]], r = compare(makeWorld(a, true), a, b, l)

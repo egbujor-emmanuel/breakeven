@@ -14,7 +14,7 @@ export interface Book { book: string; before: string | null; after: string }
 export interface Moved { who: string; what: string; before: string; after: string }
 export interface Result {
   outcome: 'both' | 'new action' | 'removed action' | 'halts new' | 'halts old' | 'neither'; why: string | null
-  books: Book[]; changes: Moved[]; answers: { step: number; before: string; after: string }[]; accepted: [number, number]; ms: number
+  books: Book[]; changes: Moved[]; answers: { step: number; before: string; after: string }[]; accepted: [number, number]; refused: { step: number; why: string }[]; ms: number
 }
 export type Ask = { kind: 'ready'; pair: PairId } | { kind: 'play'; id: number; pair: PairId; bug: Bug | null; list: List }
 export type Tell = { kind: 'stage'; text: string } | { kind: 'ready'; pair: PairId } | { kind: 'result'; id: number; result: Result } | { kind: 'failed'; id: number | null; text: string }
