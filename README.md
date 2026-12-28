@@ -68,6 +68,18 @@ Miners run no server and open no port. Nobody, including us, knows the answers w
 - **Burn through the owner key** means the subnet never pays for work nobody did.
 - **The released chain code** is the thing being tested, byte for byte the version running on the network.
 
+## Does knowing the chain pay?
+
+We hid 239 bugs in Bittensor's real code and gave each side the same search budget and the same number of entries, all locked before the bugs were drawn.
+
+| Side | Bugs caught |
+|---|---|
+| One general tool that knows nothing about Bittensor | 48 |
+| The same tool, split into four copies | 47 |
+| Four specialists, each knowing one corner of the chain | 70 |
+
+The specialists caught 22 that the general tool missed, and missed none that it caught. Copying a tool gains nothing; knowing something others don't is what earns. Method and full numbers: [evidence/contest-2](evidence/contest-2).
+
 ## Safe to run
 
 - A list contains no code, and anything outside a small set of plain values is refused before the chain sees it.

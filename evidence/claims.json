@@ -1,9 +1,10 @@
 [
-  { "claim": "Release 507's books were out and 508's are exact", "file": "evidence/releases/v507-v508.json", "check": "fixed" },
-  { "claim": "600 to 601: books balance, two actions cost 0.00004375 and 0.00007875 TAO more", "file": "evidence/releases/v600-v601.txt", "contains": ["Books balance", "Dave ends with 0.00004375 less", "Ferdie ends with 0.00007875 less"] },
-  { "claim": "601 to 602: nobody's money changes", "file": "evidence/releases/v601-v602.json", "check": "same" },
-  { "claim": "602 to 603: nobody's money changes", "file": "evidence/releases/v602-v603.json", "check": "same" },
-  { "claim": "Over 11 releases the middle wait was 22 minutes and 8 were live within the hour", "file": "evidence/releases/signing-window.txt", "check": "window" },
-  { "claim": "A browser and Node reach the same state", "file": "evidence/browser/same-answer.txt", "contains": ["e607a4bd"] },
-  { "claim": "Lighthouse 100 in four categories", "file": "evidence/site/lighthouse.json", "check": "lighthouse" }
+  {"claim": "Release 507's books were out and 508's are exact", "file": "evidence/releases/v507-v508.json", "check": "fixed"},
+  {"claim": "600 to 601: books balance, two actions cost 0.00004375 and 0.00007875 TAO more", "file": "evidence/releases/v600-v601.txt", "contains": ["Books balance", "Dave ends with 0.00004375 less", "Ferdie ends with 0.00007875 less"]},
+  {"claim": "601 to 602: nobody's money changes", "file": "evidence/releases/v601-v602.json", "check": "same"},
+  {"claim": "602 to 603: nobody's money changes", "file": "evidence/releases/v602-v603.json", "check": "same"},
+  {"claim": "Over 11 releases the middle wait was 22 minutes and 8 were live within the hour", "file": "evidence/releases/signing-window.txt", "check": "window"},
+  {"claim": "A browser and Node reach the same state", "file": "evidence/browser/same-answer.txt", "contains": ["e607a4bd"]},
+  {"claim": "Lighthouse 100 in four categories", "file": "evidence/site/lighthouse.json", "check": "lighthouse"},
+  {"claim": "Specialists caught 70 of 239 hidden bugs, a general tool 48, with the same budget", "file": "evidence/contest-2/result.txt", "contains": ["239 hidden bugs", "one       caught 48", "copies    caught 47", "crowd     caught 70", "informed  caught 66", "crowd only 22, one only 0"]}
 ]
