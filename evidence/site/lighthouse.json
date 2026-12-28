@@ -1,0 +1,12 @@
+{
+ "lighthouse": "13.5.0",
+ "at": "2026-12-28T12:00:06.176Z",
+ "url": "local build served with its own security headers",
+ "device": "mobile",
+ "scores": {
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "agentic-browsing": 100
+ }
+}

@@ -1,0 +1,10 @@
+# Breakeven
+
+> Plays the same money actions on two versions of Bittensor's released chain code and shows whose money changes and whether the books balance. A Bittensor subnet pays miners for the lists of actions.
+
+## Reports
+
+- [Release 507 to 508](/reports/v507-v508.txt): the books were out on 507 and exact on 508
+- [Release 600 to 601](/reports/v600-v601.txt): books balance, two actions cost slightly more
+- [Release 601 to 602](/reports/v601-v602.txt): nobody's money changes
+- [Release 602 to 603](/reports/v602-v603.txt): nobody's money changes

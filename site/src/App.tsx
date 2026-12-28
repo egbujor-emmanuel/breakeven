@@ -18,6 +18,8 @@ const SHOWS: Record<Exclude<PairId, 'hidden'>, List> = {
   '507-508': [['Dave', 'subtensorModule.addStake', '@Dave_hk', 2, 50_000_000_000], ['wait', 14]],
   '602-603': [['Dave', 'subtensorModule.removeStake', '@Dave_hk', 2, 20_000_000_000], ['wait', 7]],
 }
+/** A long amount may break at its decimal point, never in the middle of the digits. */
+const Money = ({ text }: { text: string }) => { const i = text.indexOf('.'); return i < 0 ? text : <>{text.slice(0, i + 1)}<wbr />{text.slice(i + 1)}</> }
 export function App() {
   const [pair, setPair] = useState<PairId>('hidden'), [which, setWhich] = useState(0), [list, setList] = useState<List>(HIDDEN[0]!.list), [load, setLoad] = useState(0), [turn, setTurn] = useState(0)
   const { status, play, clear } = useEngine('hidden'), it = PAIRS.find((p) => p.id === pair)!, bug = pair === 'hidden' ? HIDDEN[which]!.bug : null
@@ -45,7 +47,7 @@ export function App() {
           <div className="books"><table>
             <caption className="visually-hidden">The books on both versions</caption>
             <thead><tr><td /><th scope="col">{it.oldName}</th><th scope="col">{it.newName}</th></tr></thead>
-            <tbody>{(told?.lines.length ? told.lines : ['TAO in wallets', 'TAO in the pools', 'Subnet 2 coins', 'Subnet 3 coins'].map((label) => ({ label, old: '', new: '', off: false }))).map((l) => <tr key={l.label} className={l.off ? 'off' : undefined}><th scope="row">{l.label}</th><td>{l.old}</td><td>{l.new}</td></tr>)}</tbody>
+            <tbody>{(told?.lines.length ? told.lines : ['TAO in wallets', 'TAO in the pools', 'Subnet 2 coins', 'Subnet 3 coins'].map((label) => ({ label, old: '', new: '', off: false }))).map((l) => <tr key={l.label} className={l.off ? 'off' : undefined}><th scope="row">{l.label}</th><td><Money text={l.old} /></td><td><Money text={l.new} /></td></tr>)}</tbody>
           </table>{told && told.more > 0 && <p className="more">{told.more} more balance{told.more === 1 ? '' : 's'} changed</p>}</div>
         </div>
       </Beam>
