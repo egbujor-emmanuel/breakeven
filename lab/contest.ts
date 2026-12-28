@@ -55,10 +55,11 @@ function score(part: number, parts: number, bugs: number): void {
   const sides = Object.entries(SIDES).map(([side, m]) => ({ side, entries: Array.from({ length: m }, (_, i) => (JSON.parse(fs.readFileSync(path.join(out, `${side}-${i}.json`), 'utf8')).entries as Entry[]).map((e) => ({ ...e, miner: i, set: new Set(e.seen), real: undefined as Map<string, string> | undefined }))).flat() }))
   const reach = [...new Set(sides.flatMap((s) => s.entries.flatMap((e) => e.seen)))].sort((x, y) => x - y), r = rng(BUG_SEED), drawn = new Set<number>()
   while (drawn.size < Math.min(bugs, reach.length)) drawn.add(reach[r(reach.length)]!)
-  const file = path.join(out, `score-${part}.jsonl`); fs.writeFileSync(file, '')
+  const file = path.join(out, `score-${part}.jsonl`); if (!fs.existsSync(file)) fs.writeFileSync(file, '')
+  const done = new Set(fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l).id as number)) // a restart carries on; the seed draws the same bugs
   let k = 0
   for (const id of drawn) {
-    if (k++ % parts !== part) continue
+    if (k++ % parts !== part || done.has(id)) continue
     const broken = hideout.planted(id), row: Record<string, unknown> = { id, fn: hideout.sites[id]!.name }
     for (const s of sides) {
       let hit: unknown = null, tried = 0
