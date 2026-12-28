@@ -10,8 +10,8 @@ npm run releases
 **Miner.** Write lists by hand, let the search find some, or both.
 
 ```
-node subnet/src/main.ts miner --net <subnet> --key hotkey.json --lists my-lists.json
-node subnet/src/main.ts miner --net <subnet> --key hotkey.json --lists my-lists.json --search 600 --about Stake
+node subnet/src/main.ts miner --net 809 --key hotkey.json --lists my-lists.json
+node subnet/src/main.ts miner --net 809 --key hotkey.json --lists my-lists.json --search 600 --about Stake
 ```
 
 A list looks like this. Amounts are in billionths of a coin.
@@ -23,7 +23,7 @@ A list looks like this. Amounts are in billionths of a coin.
 **Validator.** One command; it plays every closed round and votes.
 
 ```
-node subnet/src/main.ts validator --net <subnet> --key hotkey.json
+node subnet/src/main.ts validator --net 809 --key hotkey.json
 ```
 
 **Watch.** No key needed. Compares a release that is waiting to be signed with the code running now.

@@ -102,4 +102,4 @@ Emissions pay miners to build the collection. Teams that ship upgrades that move
 | `corpus` | The public collection of lists |
 | `evidence` | Saved reports, measurements and results |
 
-Run a miner or validator: [subnet/README.md](subnet/README.md). Five-minute tour: [JUDGES.md](JUDGES.md).
+Live on Bittensor's test network as **subnet 809**. Run a miner or validator: [subnet/README.md](subnet/README.md). Five-minute tour: [JUDGES.md](JUDGES.md).
