@@ -1,6 +1,6 @@
 # Run a miner or a validator
 
-You need Node 24 or newer and a hotkey file: `{ "phrase": "twelve words" }`. Use a fresh key that holds only what it needs.
+You need Node 24 or newer and a hotkey file: `{ "phrase": "twelve words" }`. Use a fresh key that holds only what it needs. Register a miner from a wallet that does not own the subnet: Bittensor burns miner pay that would go to the subnet owner's own keys.
 
 ```
 npm install

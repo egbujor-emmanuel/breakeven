@@ -65,9 +65,27 @@ test('a whole round on the real chain code', async (t) => {
   })
   await t.test('the public record says who earned what, and the lists that earned join the collection', () => { const rec = publicRecord(round, g, a, 'v603', [], r); assert.equal(rec.entries.length, 2); assert.equal(rec.alarms, 0); assert.ok(learned(g, a).length > 0) })
 })
+test('coins reach a miner with its own wallet; a miner run from the owner\'s wallet gets nothing', () => {
+  const c = makeWorld(spec, true), q = (spec.api.tx as any).subtensorModule, A = (n: string) => spec.address(n), held = (n: string) => BigInt(c.json('subtensorModule', 'totalHotkeyAlpha', A(n), NET) ?? 0), uid = (n: string) => c.json('subtensorModule', 'uids', NET, A(n)) as number
+  for (const who of ['Alice', 'Ferdie']) assert.deepEqual(c.block([[who, q.burnedRegister(NET, A(who + '_h2'))]]), ['ok'])
+  const both = [uid('Alice_h2'), uid('Ferdie_h2')]; assert.deepEqual(c.block([['Alice_hk', q.setWeights(NET, both, [65535, 65535], 0)]]), ['ok'])
+  for (let i = 0; i < 20; i++) c.block()
+  const pay = c.json('subtensorModule', 'incentive', NET) as number[]; for (const u of both) assert.ok(pay[u]! > 0, 'the chain works out a share for both')
+  assert.ok(held('Ferdie_h2') > 0n, 'coins landed'); assert.equal(held('Alice_h2'), 0n, 'the chain burned the owner\'s own mining pay')
+})
 test('opening the subnet: the plan alone sends nothing; doing it twice does nothing twice', async () => {
-  const c = makeWorld(spec, true), sent: { section: string; method: string; args: any[] }[] = [], net = as(c, 'Ferdie', sent), A = (n: string) => spec.address(n), p = { owner: A('Ferdie'), validator: A('Ferdie_hk'), miners: [A('Ferdie_h2'), A('Ferdie_h3')], stake: 50_000_000_000n, most: 10n ** 15n }
-  assert.equal(await setup(net, p, false, () => {}, null), null); assert.equal(sent.length, 0)
-  const n = (await setup(net, p, true, () => {}, null))!; assert.equal(n, 4); assert.deepEqual(sent.map((x) => x.method), ['registerNetwork', 'startCall', 'burnedRegister', 'burnedRegister', 'addStake'])
-  assert.equal(await setup(net, p, true, () => {}, n), n); assert.equal(sent.length, 5); assert.equal(await setup(net, p, true, () => {}, null), n, 'a restart finds the first one'); assert.equal(sent.length, 5); await assert.rejects(setup(net, p, true, () => {}, 2), /not ours/); await assert.rejects(setup(as(makeWorld(spec, true), 'Ferdie'), { ...p, most: 1n }, true, () => {}, null), /may cost more/)
+  const c = makeWorld(spec, true), sent: { section: string; method: string; args: any[] }[] = [], net = as(c, 'Ferdie', sent), crew = as(c, 'Eve', sent), A = (n: string) => spec.address(n)
+  const p = { owner: A('Ferdie'), crew: A('Eve'), validator: A('Ferdie_hk'), miners: [A('Eve_h2'), A('Eve_h3')], stake: 50_000_000_000n, most: 10n ** 15n }, run = (go: boolean, n: number | null, plan = p) => setup(net, crew, plan, go, () => {}, n)
+  assert.equal(await run(false, null), null); assert.equal(sent.length, 0)
+  const n = (await run(true, null))!; assert.equal(n, 4); assert.deepEqual(sent.map((x) => x.method), ['registerNetwork', 'startCall', 'burnedRegister', 'burnedRegister', 'addStake'])
+  assert.equal(c.json('subtensorModule', 'owner', A('Eve_h2')), A('Eve'), 'miners belong to their own wallet')
+  assert.equal(await run(true, n), n); assert.equal(sent.length, 5); assert.equal(await run(true, null), n, 'a restart finds the first one'); assert.equal(sent.length, 5); await assert.rejects(run(true, 2), /not ours/)
+  await assert.rejects(run(true, n, { ...p, crew: p.owner }), /own wallet/)
+  const d = makeWorld(spec, true); await assert.rejects(setup(as(d, 'Ferdie'), as(d, 'Eve'), { ...p, most: 1n }, true, () => {}, null), /may cost more/)
+})
+test('an empty miners\' wallet is given exactly enough to join, and no more than allowed', async () => {
+  const c = makeWorld(spec, true), sent: { section: string; method: string; args: any[] }[] = [], A = (n: string) => spec.address(n), p = { owner: A('Alice'), crew: A('Zed'), validator: A('Alice_hk'), miners: [A('Zed_hk'), A('Zed_h2'), A('Zed_h3')], stake: 0n, most: 10n ** 15n }
+  await assert.rejects(setup(as(c, 'Alice'), as(c, 'Zed'), { ...p, most: 1n }, true, () => {}, NET), /joining costs/)
+  assert.equal(await setup(as(c, 'Alice', sent), as(c, 'Zed', sent), p, true, () => {}, NET), NET); assert.deepEqual(sent.map((x) => x.method), ['transferKeepAlive', 'burnedRegister', 'burnedRegister', 'burnedRegister'])
+  const left = BigInt(c.json('system', 'account', A('Zed')).data.free), given = sent[0]!.args[1] as bigint; assert.ok(left < given / 10n, `left over: ${left} of ${given}`)
 })
