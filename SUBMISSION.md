@@ -46,6 +46,8 @@ NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the 
 ## Links
 | What | Where |
 |---|---|
+| Site | https://breakeven-subnet.pages.dev |
+| Code | https://github.com/egbujor-emmanuel/breakeven |
 | Code and setup | [README.md](README.md), [subnet/README.md](subnet/README.md) |
 | Five-minute tour | [JUDGES.md](JUDGES.md) |
 | Work out a finished round again yourself | `npm run replay`, in [subnet/README.md](subnet/README.md) |

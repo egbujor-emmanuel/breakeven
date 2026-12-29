@@ -2,11 +2,71 @@
  "net": 809,
  "rounds": [
   {
+   "round": 19577,
+   "closed": 1798519164,
+   "miners": 4,
+   "lists": 4,
+   "hidden": 40,
+   "caught": 2,
+   "by": 2,
+   "voted": true
+  },
+  {
+   "round": 19576,
+   "closed": 1798513764,
+   "miners": 3,
+   "lists": 3,
+   "hidden": 40,
+   "caught": 2,
+   "by": 1,
+   "voted": true
+  },
+  {
+   "round": 19575,
+   "closed": 1798508364,
+   "miners": 4,
+   "lists": 11,
+   "hidden": 40,
+   "caught": 2,
+   "by": 1,
+   "voted": true
+  },
+  {
+   "round": 19574,
+   "closed": 1798502964,
+   "miners": 4,
+   "lists": 10,
+   "hidden": 40,
+   "caught": 2,
+   "by": 2,
+   "voted": true
+  },
+  {
+   "round": 19573,
+   "closed": 1798497564,
+   "miners": 4,
+   "lists": 20,
+   "hidden": 40,
+   "caught": 4,
+   "by": 2,
+   "voted": true
+  },
+  {
+   "round": 19572,
+   "closed": 1798492164,
+   "miners": 4,
+   "lists": 34,
+   "hidden": 40,
+   "caught": 4,
+   "by": 2,
+   "voted": true
+  },
+  {
    "round": 19571,
    "closed": 1798486764,
    "miners": 4,
    "lists": 32,
-   "hidden": 30,
+   "hidden": 40,
    "caught": 5,
    "by": 2,
    "voted": true
@@ -19,26 +79,6 @@
    "hidden": 8,
    "caught": 1,
    "by": 1,
-   "voted": true
-  },
-  {
-   "round": 19568,
-   "closed": 1798470564,
-   "miners": 4,
-   "lists": 48,
-   "hidden": 8,
-   "caught": 2,
-   "by": 2,
-   "voted": true
-  },
-  {
-   "round": 19567,
-   "closed": 1798465164,
-   "miners": 4,
-   "lists": 48,
-   "hidden": 8,
-   "caught": 3,
-   "by": 3,
    "voted": true
   }
  ]

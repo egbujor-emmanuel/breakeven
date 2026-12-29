@@ -43,7 +43,7 @@ export function App() {
   }, [play, clear])
   useEffect(() => { document.title = told ? `${told.sentence} Breakeven` : 'Breakeven: does the money still add up?' }, [told?.sentence])
   return <main>
-    <header className="top"><a className="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13.5 29 10v3.6L3 17z" /><path d="M16 15.5 23 28H9z" /></svg>Breakeven</a></header>
+    <header className="top"><a className="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13.5 29 10v3.6L3 17z" /><path d="M16 15.5 23 28H9z" /></svg>Breakeven</a><nav aria-label="Project"><a href="https://github.com/egbujor-emmanuel/breakeven#readme">Code</a><a href="https://github.com/egbujor-emmanuel/breakeven/blob/main/subnet/README.md">Run a miner</a></nav></header>
     <section className="hero" aria-labelledby="title">
       <h1 id="title">Does the money still add up?</h1>
       <p className="lede">Every Bittensor release changes the code that holds people’s money. Play the same actions on two versions of the real code, and see who ends up with what.</p>

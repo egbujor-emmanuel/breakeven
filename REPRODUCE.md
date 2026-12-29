@@ -3,7 +3,7 @@
 Node 24 or newer, about 100 MB of downloads, no keys and no wallet.
 
 ```
-git clone <this repository> breakeven
+git clone https://github.com/egbujor-emmanuel/breakeven
 cd breakeven
 npm install
 npm run releases

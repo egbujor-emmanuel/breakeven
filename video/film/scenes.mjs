@@ -55,7 +55,7 @@ const SCENES = {
   },
   async live(r) {
     await top(r, 'section:has(#rounds)', 78); const row = r.page.locator('.rounds tbody tr').first(), cell = n => row.locator('td').nth(n);
-    await r.until(r.at('test')); await r.point([430, 118], { s: 0.6 }); await r.until(r.at('round') - 0.4); await r.point(row.locator('th'), { s: 0.6 }); await r.until(r.at('caught')); await r.point(cell(2), { dx: 0.75, s: 0.5 }); await r.until(r.at('new') - 0.35); await r.point(cell(1), { dx: 0.75, s: 0.45 });
+    await r.until(r.at('test')); await r.point([430, 118], { s: 0.6 }); await r.until(r.at('round') - 0.4); await r.point(row.locator('th'), { s: 0.6 }); await r.until(r.at('caught')); await r.point(cell(2), { dx: 0.75, s: 0.5 }); await r.until(r.at('earlier') - 0.2); await r.point(cell(3), { dx: 0.75, s: 0.6 });
   },
   async wallet(r) { const rows = r.at('paid') - 0.4; await r.go({ rows }); const n = await r.page.locator('.row').count(); for (let i = 0; i < n; i++) r.sound('pop', rows + i * 0.25); await r.until(rows); await r.point('.row >> nth=0', { dx: 0.9, s: 0.5 }); await r.wait(0.2); await r.point(`.row >> nth=${n - 1}`, { dx: 0.9, s: 0.8 }); },
   async contest(r) {

@@ -1,12 +1,14 @@
 # Breakeven
 
+[Try it](https://breakeven-subnet.pages.dev) · [Five-minute tour](JUDGES.md) · [Run a miner](subnet/README.md) · [Round records](evidence/testnet)
+
 **When Bittensor changes the code that holds people's money, does the money still add up?** Breakeven answers on one page, before the release is signed.
 
 Say Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong comparison in the new code, his 30 coins never return, and nobody notices until somebody tries exactly that. Breakeven pays people to try it first.
 
 ## Try it
 
-**On the site, about ten seconds, no wallet.** Press "Play the list". Your browser runs Bittensor's real released code twice, once with a mistake hidden in it, and the page tips when the books are out. Change the list and play again, or switch to two real releases. Every result has its own link, so you can send it to somebody.
+**[On the site](https://breakeven-subnet.pages.dev), about ten seconds, no wallet.** Press "Play the list". Your browser runs Bittensor's real released code twice, once with a mistake hidden in it, and the page tips when the books are out. Change the list and play again, or switch to two real releases. Every result has its own link, so you can send it to somebody.
 
 **On your machine** (Node 24 or newer):
 

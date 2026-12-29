@@ -4,21 +4,22 @@ import { sayStep } from '../../engine/src/words.ts';
 const ROOT = '../..', LIVE = '../../../breakeven', txt = f => read(`${f.startsWith('data/') ? LIVE : ROOT}/${f}`, 'utf8'), round = Number(process.argv[2]);
 const waits = [...txt('evidence/releases/signing-window.txt').matchAll(/^(v\d+) .* blocks (\d+) hours/gm)].filter(m => m[1] !== 'v500').map(m => ({ tag: m[1], minutes: Math.round((m[2] * 12) / 60) })).sort((a, b) => a.minutes - b.minutes);
 const rec = JSON.parse(txt(`data/809/records/${round}.json`)), locked = JSON.parse(read('data/locked.json', 'utf8'));
-const log = readdirSync(`${LIVE}/data/logs`).filter(f => /^miner.*\.log$/.test(f)).sort().flatMap(f => txt(`data/logs/${f}`).split('\n'));
-const me = rec.entries.find(e => e.uid === locked.out[0].uid), short = me.hotkey.slice(0, 6), end = log.findIndex((l, i) => i && l.includes(`${short} round ${round}: ok`) && log[i - 1].includes(`${short} tried`));
+const log = readdirSync(`${LIVE}/data/logs`).filter(f => /^miner.*\.log$/.test(f)).sort().flatMap(f => txt(`data/logs/${f}`).split(/\r?\n/));
+// The miner with the most lists shows how an entry is made.
+const me = rec.entries.reduce((m, e) => (e.lists.length > m.lists.length ? e : m)), mine = locked.out.find(o => o.uid === me.uid), short = me.hotkey.slice(0, 6), end = log.findLastIndex((l, i) => i && l.includes(`${short} round ${round}: ok`) && log[i - 1].includes(`${short} tried`));
 if (end < 0) throw new Error(`no saved lines of ${short} for round ${round}`);
 const contest = txt('evidence/contest-2/result.txt'), won = n => Number(new RegExp(`^${n}\\s+caught (\\d+)`, 'm').exec(contest)[1]);
 const plain = l => l.map(s => sayStep(s)), shown = new Set(), rows = l => l.reduce((n, s) => n + Math.ceil(s.length / 25), 0),
   // What of a list fits a miner's card, in plain words: all of it, or a few steps in a row and how many more there are.
-  plainly = l => l.every(s => !/[({]|: /.test(s)),
+  plainly = l => l.every((s, i) => !/[({]|: /.test(s) && !(i && s.startsWith('wait') && l[i - 1].startsWith('wait'))),
   card = l => { if (l.length <= 4 && rows(l) <= 8 && plainly(l)) return l; for (let k = 3; k > 1; k--) for (let i = 0; i + k <= l.length; i++) { const some = l.slice(i, i + k); if (rows(some) <= 7 && plainly(some)) return [...some, `and ${l.length - k} more steps`]; } },
   // One list per miner, whole if possible, and not one already shown for another miner.
   pick = e => { const all = e.lists.filter(l => l.length > 1).map(l => card(plain(l))).filter(Boolean).sort((a, b) => / more steps$/.test(a.at(-1)) - / more steps$/.test(b.at(-1)) || b.length - a.length), l = all.find(x => !shown.has(x.join())) ?? all[0]; shown.add(l.join()); return l; };
-const hex = locked.out[0].value.info.fields[0].timelockEncrypted;
+const hex = mine.value.info.fields[0].timelockEncrypted;
 const out = {
   releases: JSON.parse(read('data/releases.json', 'utf8')), waits, report: txt('evidence/releases/v507-v508.txt').trimEnd().split('\n'),
-  miner: log.slice(end - 1, end + 1), entry: { block: locked.block, uid: locked.out[0].uid, hex: hex.encrypted, opens: hex.revealRound },
-  round: { n: round, number: rec.drand.round, randomness: rec.drand.randomness, hidden: rec.hidden, quota: rec.quota ?? 8, paid: rec.paid.map(p => ({ miner: p.miner, bug: p.bug })), entries: rec.entries.map(e => ({ uid: e.uid, lists: e.lists.length, words: pick(e), hex: locked.out.find(o => o.uid === e.uid).value.info.fields[0].timelockEncrypted.encrypted.slice(2, 322) })) },
+  miner: log.slice(end - 1, end + 1), entry: { block: locked.block, uid: me.uid, hex: hex.encrypted, opens: hex.revealRound },
+  round: { n: round, number: rec.drand.round, randomness: rec.drand.randomness, hidden: rec.paid.length + rec.missed.length + rec.already.length, quota: rec.quota ?? 8, paid: rec.paid.map(p => ({ miner: p.miner, bug: p.bug })), entries: rec.entries.map(e => ({ uid: e.uid, lists: e.lists.length, words: pick(e), hex: locked.out.find(o => o.uid === e.uid).value.info.fields[0].timelockEncrypted.encrypted.slice(2, 322) })) },
   attacks: read('data/attacks.txt', 'utf8').split('\n').filter(l => l.startsWith('✔')), contest: { of: Number(/^(\d+) hidden/.exec(contest)[1]), one: won('one'), crowd: won('crowd') },
 };
 const corpus = JSON.parse(txt('corpus/lists.json')), words = n => plain(corpus.find(x => x.name === n).list), report = s => s.trimEnd().split(/\r?\n/);

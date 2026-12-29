@@ -4,16 +4,6 @@
 
 Read the matching section of `PRD.md` before changing behaviour, `THREAT_MODEL.md` before changing the subnet, and `site/DESIGN_SYSTEM.md` before changing the site.
 
-## The rubric
-| Points | Criterion | We answer with |
-|---|---|---|
-| 30 | Incentive mechanism | Locked entries, mistakes picked by a number nobody knows yet, one payment per mistake, burn for the rest. Every attack has a named test |
-| 25 | Technical execution | Subnet 809 on the test network; the real released code in Node and in a browser; `npm run replay` |
-| 15 | Market relevance | The one page for the people who sign releases; the report on 507 to 508 |
-| 10 | Suitability for Bittensor | `evidence/contest-2`: knowing one corner of the chain is what earns |
-| 10 | Scalability and economic sustainability | `evidence/scale`; private rounds |
-| 10 | Go-to-market | `SUBMISSION.md` |
-
 ## Neighbours to credit
 - The Bittensor team already runs `try_state` checks, tests upgrades on a copy of the main network, and has a randomised test for lending. Never say nobody checks.
 - Security reviews and bug bounties look for the same kind of mistake once. We play a growing collection on every release.

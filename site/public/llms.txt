@@ -2,6 +2,11 @@
 
 > Plays the same money actions on two versions of Bittensor's released chain code and shows whose money changes and whether the books balance. A Bittensor subnet pays miners for the lists of actions.
 
+## Code
+
+- [Source, setup and tests](https://github.com/egbujor-emmanuel/breakeven)
+- [Run a miner or a validator](https://github.com/egbujor-emmanuel/breakeven/blob/main/subnet/README.md)
+
 ## Reports
 
 - [Release 507 to 508](/reports/v507-v508.txt): the books were out on 507 and exact on 508

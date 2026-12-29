@@ -1,8 +1,0 @@
-Title: Breakeven: when Bittensor's code changes, does the money still add up?
-
-When Bittensor changes the code that holds people's money, Breakeven shows on one page whose money changes and whether the books balance, before the release is signed.
-
-Miners send short lists of ordinary money actions. Validators play them on a private copy running Bittensor's real released code. Live on Bittensor's test network, subnet 809.
-
-Try it: SITE
-Code: REPO

@@ -48,7 +48,7 @@ All five keys are ours. The first round with entries is 19567.
 - 4 miners, 32 lists, all opened by the chain. None void.
 - 40 mistakes tried: 10 were already caught by the public collection, 30 were new. 5 of the 30 were caught, four by miner 8 and one by miner 7. The first 8 caught are paid, so three shares go to the key that burns.
 - Scored and voted 3 minutes after the entries were read. The vote is locked and opens at block 8762105. Full record: `rounds/19571.json`.
-- We played the round again from that record alone. The same 5 mistakes were caught by the same miners, the same 25 were missed, and the vote came out the same. Anyone can do it: `npm run replay -- evidence/testnet/rounds/19571.json`, about five minutes.
+- We played the round again from that record alone. The same 5 mistakes were caught by the same miners, the same 35 paid nobody, and the vote came out the same. Anyone can do it: `npm run replay -- evidence/testnet/rounds/19571.json`, about five minutes.
 
 ## First coins to a miner, block 8762105
 
@@ -71,3 +71,19 @@ All five keys are ours. The first round with entries is 19567.
 ## All four miners paid, block 8762881
 
 Read back from the chain on 28 December 2026: miner 5 holds 55.35 subnet coins, miner 6 holds 36.90, miner 7 holds 18.45 and miner 8 holds 73.80. All four are ours.
+
+## Rounds 19574 to 19577
+
+| Round | Lists | Mistakes hidden | Paid | Paid nobody |
+|---|---|---|---|---|
+| 19574 | 10 | 40 | 2, to miners 6 and 7 | 38 |
+| 19575 | 11 | 40 | 2, both to miner 8 | 38 |
+| 19576 | 3 | 40 | 2, both to miner 8 | 38 |
+| 19577 | 4 | 40 | 2, to miners 6 and 7 | 38: in 11 a miner's list caught what the collection already catches, 27 were caught by no miner |
+
+- The chain took every vote.
+- The collection reached its limit of 200 lists. Playing all of it against mistakes no miner had caught made round 19576 take 31 minutes to score. From round 19577 on the miners' few lists are played first, and the collection only when one of them catches something. A mistake still pays only if a miner catches it and the collection does not, so nobody's pay changes: round 19576, worked out again the new way, gives the same payments and the same vote. Round 19577 took 11 minutes on one processor core, beside the four miners.
+
+## What the miners hold at block 8764664
+
+Read back from the chain on 29 December 2026: miner 5 holds 92.25 subnet coins, miner 6 holds 129.15, miner 7 holds 36.90 and miner 8 holds 184.50. All four are ours.

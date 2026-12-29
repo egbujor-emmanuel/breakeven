@@ -11,7 +11,7 @@ k3: Three: decide.|Here, the books balance on every list.|When they don't, the f
 m1: Here's how a miner earns.|One: write a few lists,|and lock them on the chain|until a public random number arrives.
 m2: Two: the number opens every entry,|and picks the mistakes to hide|in copies of the real code.
 m3: Three: the first list to catch a mistake|gets paid.|Copy somebody's entry, and it's thrown out.|Send a hundred identities,|and a mistake still pays once.
-m4: It's running on Bittensor's test network,|with our own validator and {4=four} miners.|In this round they caught|{4=four} of the {30=thirty} hidden mistakes.
+m4: It's running on Bittensor's test network,|with our own validator and {4=four} miners.|In this round they caught {2=two} mistakes|that no earlier list had caught.
 m6: And the chain has paid|all {4=four} miners.
 m5: And knowledge pays. With the same budget,|a general tool caught {49=forty-nine} hidden mistakes.|Four specialists caught {71=seventy-one}.
 t1: You can try it yourself.|Change the person, change the amount,|and press play. No wallet.|Then send anybody the link.
