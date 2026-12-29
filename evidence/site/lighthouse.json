@@ -1,7 +1,7 @@
 {
  "lighthouse": "13.5.0",
- "at": "2026-12-28T12:00:06.176Z",
- "url": "local build served with its own security headers",
+ "at": "2026-12-29T05:49:24.560Z",
+ "url": "https://breakeven-subnet.pages.dev/",
  "device": "mobile",
  "scores": {
   "accessibility": 100,
