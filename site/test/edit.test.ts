@@ -45,3 +45,11 @@ test('a loan the new release refuses never reads as coins lost', async () => {
   assert.deepEqual(told.lines.slice(4).map((l) => l.label), ["Dave's coins held in a loan on subnet 2", "Dave's stake, subnet 2", "Dave's TAO borrowed on subnet 2"])
   assert.ok(!/less|lost/.test(told.sentence + told.next))
 })
+test('when every step is refused, only a real change in the fee is called one', () => {
+  const l: List = [['Dave', 'subtensorModule.lockStake', '@Dave_hk', 2, 5e15], ['wait', 7]], r = { ...run(l), books: [], answers: [], ms: 0 }, no = r.refused.map((x) => refusal(l[x.step]!, x))
+  assert.equal(no.length, 1)
+  const same = explain({ ...r, changes: [] }, PAIRS[0]!, no, 1); assert.equal(same.sentence, 'The books balance. This list misses the mistake.'); assert.doesNotMatch(same.next, /You found/)
+  assert.equal(explain({ ...r, changes: [] }, PAIRS[1]!, no, 1).sentence, 'The books balance, and everybody has the same money.')
+  const fee = explain({ ...r, changes: [{ who: 'Dave', what: 'coins', before: '1000000', after: '956250' }] }, PAIRS[1]!, no, 1)
+  assert.equal(fee.sentence, 'The books balance. Every step was refused, and the fee for trying is 0.00004375 TAO higher.'); assert.match(fee.next, /^Step 1 was refused: Dave does not have that many coins there\./)
+})

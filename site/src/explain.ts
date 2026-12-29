@@ -36,7 +36,7 @@ export function explain(r: Result, pair: Pair, refused: readonly string[] = [], 
   const top = moved.find((c) => c.who !== 'Pool') ?? moved[0], d = top ? BigInt(top.after) - BigInt(top.before) : 0n
   const change = top ? `${top.who === 'Pool' ? 'A pool' : top.who} ends with ${about(d)} ${unit(top.what)} ${d < 0n ? 'less' : 'more'}` : ''
   // The chain keeps a fee for an action it refuses. When it refused them all, nothing else can have changed somebody's wallet.
-  const fee = refused.length >= actions && moved.every((c) => c.what === 'coins')
+  const fee = d !== 0n && refused.length >= actions && moved.every((c) => c.what === 'coins')
   // Money that only sits somewhere else must never read as money lost: a loan that is refused leaves the coins in the stake.
   const turned = r.answers.find((a) => (a.before === 'ok') !== (a.after === 'ok')), spread = top !== undefined && top.who !== 'Pool' && moved.some((c) => c !== top && c.who === top.who && size(c) * ALSO >= size(top))
   const story = turned ? `${pair.newName} ${turned.after === 'ok' ? 'allows' : 'refuses'} step ${turned.step + 1}, which ${hidden ? 'the real one' : pair.oldName} ${turned.after === 'ok' ? 'refuses' : 'allowed'}.` : spread ? `${top.who} has the money in different places.` : fee ? `Every step was refused, and the fee for trying is ${about(d)} TAO ${d < 0n ? 'higher' : 'lower'}.` : null
