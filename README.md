@@ -11,7 +11,7 @@
 
 Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong comparison in the new code, his 30 coins never return, and nobody notices until somebody tries exactly that. Breakeven pays people to try it first.
 
-| Start here | |
+| Start here | What it is |
 |---|---|
 | **[Open the site](https://breakeven-subnet.pages.dev)** | Play a list on Bittensor's real code in your browser. No wallet |
 | **[Five-minute tour](JUDGES.md)** | What to press and what it shows, minute by minute |

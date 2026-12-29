@@ -7,6 +7,8 @@ npm install
 npm run releases
 ```
 
+![One real round in five sheets: miners lock their lists, a public number opens them, the same number hides 40 mistakes, validators play every list, and the first list to catch a mistake is paid](../docs/images/round.png)
+
 **Miner.** Write lists by hand, let the search find some, or both.
 
 ```
