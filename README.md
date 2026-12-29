@@ -16,6 +16,7 @@ Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong compar
 | **[Open the site](https://breakeven-subnet.pages.dev)** | Play a list on Bittensor's real code in your browser. No wallet |
 | **[Five-minute tour](JUDGES.md)** | What to press and what it shows, minute by minute |
 | **[Run a miner](subnet/README.md)** | One command, no server, no open port |
+| **[Public check](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl)** | GitHub's computers work rounds out again from the chain alone and write down whether our vote was right |
 | **[Pitch deck](deck/breakeven.pdf)** | Nine slides |
 | **[Round records](evidence/testnet/rounds)** | Every scored round of subnet 809, ready to be worked out again |
 
