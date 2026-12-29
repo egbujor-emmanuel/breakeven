@@ -17,9 +17,14 @@ const once = <T>(m: Map<string, Promise<T>>, k: string, make: () => Promise<T>):
   const had = m.get(k); if (had) return had
   const p = make(); m.set(k, p); p.catch(() => m.delete(k)); return p
 }
+/** Waits before each new try, in milliseconds. A short break in the connection should pass unnoticed. */
+const AGAIN = [0, 700, 2500]
 async function get(path: string): Promise<Uint8Array> {
-  const r = await fetch(path); if (!r.ok) throw new Error('Part of the engine did not download. Check your connection and play again.')
-  return new Uint8Array(await r.arrayBuffer())
+  for (const wait of AGAIN) {
+    await new Promise((go) => setTimeout(go, wait))
+    try { const r = await fetch(path); if (r.ok) return new Uint8Array(await r.arrayBuffer()) } catch { /* no connection: try again, then say so below */ }
+  }
+  throw new Error('Part of the chain code did not download. Check your connection and play again.')
 }
 const release = (v: string): Promise<Loaded> => once(releases, v, async () => {
   stage(`Fetching release ${v.slice(1)}`)

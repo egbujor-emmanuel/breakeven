@@ -10,6 +10,7 @@
     "check": "tsc --noEmit",
     "prepare-data": "node scripts/code.ts && node scripts/reports.ts && node scripts/worlds.ts v507 v600 v602 v603",
     "check:a11y": "node scripts/axe.mjs",
+    "check:use": "node scripts/tryall.mjs money && node scripts/tryall.mjs rest",
     "test": "node --test test/*.test.ts"
   },
   "dependencies": {
