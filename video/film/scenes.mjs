@@ -1,4 +1,5 @@
 // node scenes.mjs <scene ...> [--draft]
+import { readFileSync } from 'node:fs';
 import { record, done } from './record.mjs';
 import { CLIPS } from './timing.mjs';
 const args = process.argv.slice(2), draft = args.includes('--draft'), PAGE = 'http://127.0.0.1:4174/';
@@ -54,7 +55,8 @@ const SCENES = {
     for (const i of [0, 1]) { await r.until(type[i]); keys(r, type[i], 9, 0.7); await r.point('#k' + i, { dx: 0.6, dy: 0.9, s: 0.5 }); await r.until(out[i] - 0.3); r.sound('pop', out[i]); await r.point('#a' + i, { dx: 0.72, dy: 0.95, s: 0.5 }); }
   },
   async live(r) {
-    await top(r, 'section:has(#rounds)', 78); const row = r.page.locator('.rounds tbody tr').first(), cell = n => row.locator('td').nth(n);
+    await top(r, 'section:has(#rounds)', 78); const n = JSON.parse(readFileSync('data/stage.json', 'utf8')).round.n, i = await r.page.evaluate(async n => (await (await fetch('/rounds.json')).json()).rounds.findIndex(x => x.round === n), n); if (i < 0) throw new Error(`round ${n} is not on the page`);
+    const row = r.page.locator('.rounds tbody tr').nth(i), cell = n => row.locator('td').nth(n);
     await r.until(r.at('test')); await r.point([430, 118], { s: 0.6 }); await r.until(r.at('round') - 0.4); await r.point(row.locator('th'), { s: 0.6 }); await r.until(r.at('caught')); await r.point(cell(2), { dx: 0.75, s: 0.5 }); await r.until(r.at('earlier') - 0.2); await r.point(cell(3), { dx: 0.75, s: 0.6 });
   },
   async wallet(r) { const rows = r.at('paid') - 0.4; await r.go({ rows }); const n = await r.page.locator('.row').count(); for (let i = 0; i < n; i++) r.sound('pop', rows + i * 0.25); await r.until(rows); await r.point('.row >> nth=0', { dx: 0.9, s: 0.5 }); await r.wait(0.2); await r.point(`.row >> nth=${n - 1}`, { dx: 0.9, s: 0.8 }); },

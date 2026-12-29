@@ -13,7 +13,7 @@ Breakeven plays the same money actions on the old release and the new one, on a 
 The lists of actions come from miners on our subnet. They lock short lists on the chain. A public random number then opens every entry and hides single mistakes in copies of the real code. The first list to catch a mistake earns its share, and every list joins the collection that checks each new release.
 
 ## Test network
-NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the four miners running today are ours. Round records: [evidence/testnet](evidence/testnet).
+NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the four miners running today are ours. Round records: [evidence/testnet](evidence/testnet). GitHub's computers work rounds out again from the chain alone and compare them with our vote: [public record](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl).
 
 ## Against the criteria
 
