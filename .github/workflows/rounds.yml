@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: '11,41 * * * *' # twice an hour, because GitHub drops some; a run with nothing new changes nothing
   workflow_dispatch:
+    inputs:
+      first:
+        description: Write the record again from this round. The old one stays in the history of the branch.
+        type: number
 permissions:
   contents: write
 concurrency:
@@ -44,7 +48,15 @@ jobs:
           fi
       - name: Work the next rounds out from the chain
         id: check
-        run: npm run check -- --log record/rounds.jsonl --most 3 --from-start
+        env:
+          FIRST: ${{ inputs.first }}
+        run: |
+          if [ -n "$FIRST" ]; then
+            rm -f record/rounds.jsonl
+            npm run check -- --log record/rounds.jsonl --round "$FIRST" --most 20 --from-start
+          else
+            npm run check -- --log record/rounds.jsonl --most 3 --from-start
+          fi
       - name: Publish the record
         if: always() && steps.check.outcome != 'skipped'
         env:
