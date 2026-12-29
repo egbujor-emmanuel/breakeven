@@ -80,6 +80,8 @@ Two of three keyholders sign a release, and it goes live. This is the page they 
 | [601 to 602](evidence/releases/v601-v602.txt) | Books balance, nobody's money changes |
 | [602 to 603](evidence/releases/v602-v603.txt) | Books balance, nobody's money changes |
 
+While opening our subnet we also found three wrong starting values in Bittensor's own guides, checked them against the code and the test network, and sent the team the correction: [pull request 3603](https://github.com/RaoFoundation/subtensor/pull/3603).
+
 The Bittensor team already checks its own totals, rehearses upgrades on a copy of the main network, and tests lending with random actions. Breakeven adds the question those leave open: not only whether the totals hold, but which person ends up with a different amount, shown in the fewest steps, by a collection that grows every round.
 
 ## How the subnet works
