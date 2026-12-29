@@ -205,7 +205,7 @@ test('a real round: honest miners are paid, junk is void, a late copy earns noth
     },
     [a, b] = await Promise.all([playRound(round, 100, 1), playRound(round, 100, 2)])
   assert.deepEqual(b, a, 'the answer does not depend on how many players share the work')
-  assert.equal(a.paid.length + a.missed.length, 3)
+  assert.equal(a.paid.length + a.known.length + a.missed.length, 3)
   assert.ok(a.paid.length > 0)
   assert.ok(a.paid.every((p) => p.miner === 3))
   assert.deepEqual(

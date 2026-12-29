@@ -97,6 +97,32 @@ test('a round keeps hiding bugs until enough are caught, and half the tries are 
   assert.equal(none.missed.length, 20)
   assert.ok(none.missed.slice(0, 10).every((p) => p >= 25))
 })
+test('asking the miners before the collection changes no payment, and asks the collection far less', async () => {
+  // The rule as it reads: a mistake pays the first miner to catch it, unless the collection catches it. Checked here the long way round.
+  let asked = 0
+  for (let n = 0; n < 40; n++) {
+    const some = (from: number) => all.filter((p) => (p * 7 + n * 13 + from) % 5 < 2),
+      known = [0, 1, 2, 3].map((i) => l(...some(i * 3))),
+      entries = [1, 2, 3].map((m) => e(m, 10 + m, l(...some(m)), l(...some(m + 7)))),
+      sees = (x: List, p: number) => has(x, p) && (p + n) % 3 > 0,
+      counted: Play = {
+        reaches: has,
+        first: async (lists, p) => {
+          if (lists.some((x) => known.includes(x))) asked++
+          return lists.findIndex((x) => sees(x, p))
+        },
+      },
+      r = await score(entries, known, counted, { ...o, seed: `n${n}` })
+    for (const p of r.paid) {
+      assert.ok(!known.some((x) => sees(x, p.place)))
+      assert.equal(p.miner, entries.find((x) => x.lists.some((y) => sees(y, p.place)))!.miner)
+    }
+    for (const p of r.known) assert.ok(known.some((x) => sees(x, p)))
+    for (const p of r.missed) assert.ok(!entries.some((x) => x.lists.some((y) => sees(y, p))))
+    asked -= r.paid.length + r.known.length
+  }
+  assert.ok(asked <= 0, 'the collection was asked about a mistake no miner caught')
+})
 test('no entries burns the whole round', async () => assert.equal((await score([], [], play, o)).burned, 1))
 test('changing one number in a list changes the seal', () =>
   assert.notEqual(seal([l(1, 2)], 's'), seal([l(1, 3)], 's')))

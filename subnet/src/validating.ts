@@ -6,6 +6,7 @@ import { openRound, readTime } from './clock.ts'
 import { folder, PRIVATE, save, say } from './disk.ts'
 import { hotkey } from './keys.ts'
 import { live, type Net } from './net.ts'
+import { hiddenIn } from './referee.ts'
 import { upTo, work } from './scoring.ts'
 import { publicRecord, vote } from './validator.ts'
 
@@ -36,7 +37,7 @@ async function settle(net: Net, netuid: number, round: number, me: Uint8Array, p
     )
   save(recordOf(netuid, round), publicRecord(round, g, a, w.live, w.known, v, w.next, w.found))
   say(
-    `round ${round}: ${a.paid.length} bugs paid, ${a.missed.length} missed, ${a.alarms.length} alarms, vote ${v.answer}`,
+    `round ${round}: ${hiddenIn(a)} hidden, ${a.paid.length} bugs paid, ${a.known.length} caught before, ${a.missed.length} missed, ${a.alarms.length} alarms, vote ${v.answer}`,
   )
   await upTo(net, netuid, round, players)
 }

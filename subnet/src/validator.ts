@@ -7,7 +7,7 @@ import { opensAt } from './epoch.ts'
 import type { Gathered } from './gather.ts'
 import { lock, roundAt } from './lock.ts'
 import { whole, type Net } from './net.ts'
-import type { Answer, Job } from './referee.ts'
+import { hiddenIn, type Answer, type Job } from './referee.ts'
 import { isOpening, type Fixed } from './reports.ts'
 import { toWeights } from './weights.ts'
 
@@ -113,7 +113,7 @@ export function publicRecord(
     owner: g.owner,
     quota: a.quota,
     tries: a.tries,
-    hidden: a.paid.length + a.missed.length,
+    hidden: hiddenIn(a),
     places: a.places,
     entries: g.entries.map((e) => ({
       uid: e.uid,

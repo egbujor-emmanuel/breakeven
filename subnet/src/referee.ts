@@ -35,6 +35,9 @@ export interface Answer {
   /** What the public collection already shows about the waiting release, and who showed something worse. */
   release: { before: Verdict; raised: Raise[] } | null
 }
+/** How many mistakes the round hid. */
+export const hiddenIn = (a: Pick<Answer, 'paid' | 'known' | 'missed'>): number =>
+  a.paid.length + a.known.length + a.missed.length
 const LEVELS: readonly Verdict[] = ['same', 'money moves', 'books off', 'chain stops'],
   RELEASE_SLICE = 1 / 6,
   FOUND_SLICE = 1 / 2

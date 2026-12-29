@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import type { Collection } from '../subnet/src/collection.ts'
-import { playRound, type Job } from '../subnet/src/referee.ts'
+import { hiddenIn, playRound, type Job } from '../subnet/src/referee.ts'
 const at = (p: string) => new URL('../' + p, import.meta.url),
   rounds = [19570, 19568, 19567].map((n) =>
     JSON.parse(fs.readFileSync(at(`evidence/testnet/rounds/${n}.json`), 'utf8')),
@@ -30,6 +30,6 @@ for (const run of process.argv.slice(2)) {
     players,
   )
   console.log(
-    `${miners} miners, ${players} players: ${Math.round((Date.now() - t) / 1000)} s, ${a.paid.length} caught of ${a.paid.length + a.missed.length} hidden`,
+    `${miners} miners, ${players} players: ${Math.round((Date.now() - t) / 1000)} s, ${a.paid.length} caught of ${hiddenIn(a)} hidden`,
   )
 }

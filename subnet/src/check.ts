@@ -8,6 +8,7 @@ import { openRound, readTime } from './clock.ts'
 import { digest } from './collection.ts'
 import { opensAt } from './epoch.ts'
 import { blockAt, live, whole, type Net } from './net.ts'
+import { hiddenIn } from './referee.ts'
 import { upTo, work } from './scoring.ts'
 import { toWeights } from './weights.ts'
 
@@ -94,7 +95,7 @@ export async function check(net: Net, netuid: number, round: number): Promise<Om
     checked: new Date().toISOString(),
     agrees: isDeepStrictEqual([uids, values], [cast.uids, cast.values]),
     entries: w.g.entries.length,
-    hidden: w.a.paid.length + w.a.missed.length,
+    hidden: hiddenIn(w.a),
     caught: w.a.paid.map((p) => ({ miner: p.miner, bug: p.bug })),
     collection: digest(w.known),
     vote: { uids: cast.uids, values: cast.values },

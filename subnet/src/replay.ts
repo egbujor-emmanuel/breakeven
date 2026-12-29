@@ -70,7 +70,12 @@ export async function replay(r: ReturnType<typeof publicRecord>, seconds: number
     ),
     plain = (v: unknown) => JSON.parse(JSON.stringify(v))
   check(`the same ${a.paid.length} mistakes were caught, by the same miners`, isDeepStrictEqual(plain(a.paid), r.paid))
-  check(`the same ${a.missed.length} were missed`, isDeepStrictEqual(a.missed, r.missed))
+  // Rounds before 19578 asked the collection first, so they sorted the unpaid ones differently. Which ones they were is the same.
+  const unpaid = (missed: number[], known: number[]) => [...missed, ...known].sort((x, y) => x - y)
+  check(
+    `the same ${a.missed.length + a.known.length} paid nobody`,
+    isDeepStrictEqual(unpaid(a.missed, a.known), unpaid(r.missed, r.already)),
+  )
   const w = toWeights(new Map(a.shares), r.owner)
   check(
     'the vote gives each miner exactly what they earned, and burns the rest',

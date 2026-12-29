@@ -21,7 +21,9 @@ export interface Paid {
 }
 export interface Result {
   paid: Paid[]
+  /** Mistakes a miner caught that the public collection catches too. They pay nobody. */
   known: number[]
+  /** Mistakes no miner caught. */
   missed: number[]
   shares: Map<number, number>
   burned: number
@@ -75,10 +77,7 @@ export async function score(
       const been = known.filter((l) => play.reaches(l, place)).sort((a, b) => lengthOf(a) - lengthOf(b))
       if (untouched && been.length) continue
       used.add(place)
-      if ((await play.first(been, place)) >= 0) {
-        res.known.push(place)
-        continue
-      }
+      // The miners' few lists go first. Only when one of them catches the mistake does it matter whether the whole collection does.
       const hit =
         reached[
           await play.first(
@@ -86,8 +85,9 @@ export async function score(
             place,
           )
         ]
-      if (hit) res.paid.push({ place, miner: hit.e.miner, list: hit.i })
-      else res.missed.push(place)
+      if (!hit) res.missed.push(place)
+      else if ((await play.first(been, place)) >= 0) res.known.push(place)
+      else res.paid.push({ place, miner: hit.e.miner, list: hit.i })
     }
   const tally = new Map<number, number>()
   for (const p of res.paid) tally.set(p.miner, (tally.get(p.miner) ?? 0) + 1)
