@@ -33,6 +33,16 @@ const CHECKS: Record<string, (text: string) => void> = {
     assert.equal(Math.round(each), 23)
     assert.ok((3000 - s('4 miners, 3 players')) / each + 4 > 100)
   },
+  rounds: () => {
+    const all = Array.from({ length: 8 }, (_, i) => JSON.parse(read(`evidence/testnet/rounds/${19571 + i}.json`))),
+      sum = (count: (r: any) => number) => all.reduce((n, r) => n + count(r), 0)
+    assert.deepEqual([sum((r) => r.tries), sum((r) => r.paid.length), sum((r) => r.already.length)], [320, 22, 92])
+    assert.equal(sum((r) => r.paid.length + r.already.length + r.missed.length), 320)
+  },
+  tests: (t) => {
+    const sum = (word: string) => [...t.matchAll(new RegExp(`^\\w+ ${word} (\\d+)`, 'gm'))].reduce((n, m) => n + Number(m[1]), 0)
+    assert.deepEqual([sum('tests'), sum('pass'), sum('fail'), sum('skipped')], [159, 159, 0, 0])
+  },
   lighthouse: (t) => assert.deepEqual(Object.values(JSON.parse(t).scores), [100, 100, 100, 100]),
 }
 let bad = 0

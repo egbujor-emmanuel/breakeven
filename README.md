@@ -1,43 +1,79 @@
 # Breakeven
 
-[Try it](https://breakeven-subnet.pages.dev) · [Five-minute tour](JUDGES.md) · [Run a miner](subnet/README.md) · [Round records](evidence/testnet) · [Rounds checked by GitHub](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl)
+[![checks](https://github.com/egbujor-emmanuel/breakeven/actions/workflows/ci.yml/badge.svg)](https://github.com/egbujor-emmanuel/breakeven/actions/workflows/ci.yml)
+[![live site](https://img.shields.io/badge/live-breakeven--subnet.pages.dev-1f43ff)](https://breakeven-subnet.pages.dev)
+[![subnet 809](https://img.shields.io/badge/Bittensor_test_network-subnet_809-14161c)](subnet/README.md)
+[![licence MIT](https://img.shields.io/badge/licence-MIT-14161c)](LICENSE)
 
-**When Bittensor changes the code that holds people's money, does the money still add up?** Breakeven answers on one page, before the release is signed.
+**When Bittensor changes the code that holds people's money, does the money still add up? Breakeven answers on one page, before the release is signed.**
 
-Say Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong comparison in the new code, his 30 coins never return, and nobody notices until somebody tries exactly that. Breakeven pays people to try it first.
+[![Pressing "Play the list" on the site. Bittensor's real code runs twice, and about 30 of subnet 2's coins go missing in the copy with a mistake in it](docs/images/play.gif)](https://breakeven-subnet.pages.dev)
 
-## Try it
+Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong comparison in the new code, his 30 coins never return, and nobody notices until somebody tries exactly that. Breakeven pays people to try it first.
 
-**[On the site](https://breakeven-subnet.pages.dev), about ten seconds, no wallet.** Press "Play the list". Your browser runs Bittensor's real released code twice, once with a mistake hidden in it, and the page tips when the books are out. Change the list and play again, or switch to two real releases. Every result has its own link, so you can send it to somebody.
+| Start here | |
+|---|---|
+| **[Open the site](https://breakeven-subnet.pages.dev)** | Play a list on Bittensor's real code in your browser. No wallet |
+| **[Five-minute tour](JUDGES.md)** | What to press and what it shows, minute by minute |
+| **[Run a miner](subnet/README.md)** | One command, no server, no open port |
+| **[Round records](evidence/testnet/rounds)** | Every scored round of subnet 809, ready to be worked out again |
 
-**On your machine** (Node 24 or newer):
+## Check it yourself
+
+**In your browser, about ten seconds.** Open [the site](https://breakeven-subnet.pages.dev) and press "Play the list". Your browser runs Bittensor's released code twice, once with a mistake hidden in it, and the letter V rises by the amount that went missing. Change a person or an amount and play again, or switch to two real releases. Every result has its own link.
+
+![The list on the left, and both sets of books on the right. Subnet 2's coins are 29.999999892 short in the copy with the mistake](docs/images/books.png)
+
+**On your machine**, with Node 24 or newer. No keys, no wallet, about 100 MB of downloads.
 
 ```
+git clone https://github.com/egbujor-emmanuel/breakeven
+cd breakeven
 npm install
 npm run releases
-npm run compare -- runtimes/v600.wasm runtimes/v601.wasm
 npm run check
-npm test
 ```
 
 | Command | What you see |
 |---|---|
-| `npm run releases` | Downloads seven official releases and checks each against the Bittensor team's published fingerprint |
-| `npm run compare -- old.wasm new.wasm` | The one page: whose money changes, by how much, the shortest list of actions that shows it, and whether the books balance. Exit code 2 means ask before signing |
-| `npm run check` | Our last finished round, worked out again from the chain alone and compared with the vote our validator cast. Takes nothing from us and needs no key |
-| `npm test` | Engine and subnet tests, including a whole round played on Bittensor's own code |
-| `npm run site` | The site on your machine |
+| `npm run releases` | Seven official releases, each checked against the Bittensor team's published fingerprint |
+| `npm run check` | Our last finished round, worked out again from the chain alone and compared with the vote our validator cast. It takes nothing from us |
+| `npm run compare -- runtimes/v600.wasm runtimes/v601.wasm` | The one page: whose money changes, by how much, the shortest list of actions that shows it, and whether the books balance |
+| `npm run replay -- evidence/testnet/rounds/19571.json` | One round scored again from its public record |
+| `npm test` | Every test, including a whole round played on Bittensor's own code |
+| `npm run evidence` | `ok` beside every number on this page |
+
+[REPRODUCE.md](REPRODUCE.md) has the same from an empty folder, with what you should see at each step.
+
+## Measured
+
+| What | Result | Where it comes from |
+|---|---|---|
+| Hidden mistakes in the last 8 recorded rounds | 320 hidden. Miners were paid for 22, and the public collection already caught 92 more | [rounds 19571 to 19578](evidence/testnet/rounds) |
+| Specialists against one general tool, same search budget | 71 against 49, of 240 hidden mistakes | [evidence/contest-2](evidence/contest-2) |
+| Playing 189 lists on two releases | 248 seconds on a small laptop that was also running the subnet | [v602-v603.txt](evidence/releases/v602-v603.txt) |
+| Each extra miner | About 23 seconds more for a validator in a 90-minute round | [evidence/scale](evidence/scale/README.md) |
+| Browser and Node | The same list ends in the same state, to the last bit | [same-answer.txt](evidence/browser/same-answer.txt) |
+| Time a release waits before it goes live | 22 minutes in the middle, over 11 releases | [signing-window.txt](evidence/releases/signing-window.txt) |
+| Tests | 159 pass, 0 fail, on GitHub's computers | [github.txt](evidence/tests/github.txt) |
+| Site audit (Lighthouse, phone) | 100 for accessibility, best practices, SEO and agentic browsing | [lighthouse.json](evidence/site/lighthouse.json) |
+
+The validator and the four miners behind these rounds are ours.
 
 ## What it found in Bittensor's own history
 
+Two of three keyholders sign a release, and it goes live. This is the page they would read first, for release 601:
+
+![The report on releases 600 and 601. Books balance. Dave's loan is refused by the new release, and two fees differ](docs/images/report.png)
+
 | Upgrade | Result |
 |---|---|
-| 507 to 508 | The books were out on 507 and exact on 508: the report shows the team's own fix of 16 December working |
-| 600 to 601 | Books balance. Dave locks 9 coins, then borrows against 30 more: 600 allowed it, 601 refuses it, as the team had announced. The lists we started with missed this. A list from one of our miners on the test network found it. Two fees also differ, by 0.000275 and 0.00016625 TAO |
-| 601 to 602 | Books balance, nobody's money changes |
-| 602 to 603 | Books balance, nobody's money changes |
+| [507 to 508](evidence/releases/v507-v508.txt) | The books were out on 507 and exact on 508. The report shows the team's own fix of 16 December working |
+| [600 to 601](evidence/releases/v600-v601.txt) | Books balance. Dave locks 9 coins, then borrows against 30 more: 600 allowed it, 601 refuses it, as the team had announced. The lists we started with missed this. A list from one of our miners on the test network found it. Two fees also differ, by 0.000275 and 0.00016625 TAO |
+| [601 to 602](evidence/releases/v601-v602.txt) | Books balance, nobody's money changes |
+| [602 to 603](evidence/releases/v602-v603.txt) | Books balance, nobody's money changes |
 
-The full reports are in [evidence/releases](evidence/releases). A release goes live once 2 of 3 keyholders sign it. Over 11 recent releases the middle wait was 22 minutes ([measured on chain](evidence/releases/signing-window.txt)). Playing all 189 lists took under five minutes on a small laptop that was also running our validator and miners.
+The Bittensor team already checks its own totals, rehearses upgrades on a copy of the main network, and tests lending with random actions. Breakeven adds the question those leave open: not only whether the totals hold, but which person ends up with a different amount, shown in the fewest steps, by a collection that grows every round.
 
 ## How the subnet works
 
@@ -57,56 +93,74 @@ flowchart LR
   K --> S[One page for the people who sign]
 ```
 
-1. Miners lock up to 12 lists, 240 blocks long in all, on the Bittensor chain. A list is names, amounts and waits, never a program.
-2. Every 90 minutes a public random number opens all entries at once, and picks which single instructions to break in copies of the real code.
-3. Validators play every list on the real code and on the broken copies.
-4. Up to 40 mistakes are hidden in a round, and the first 8 that somebody catches pay one eighth each. A mistake pays once, to the first list that catches it, and only if the public collection does not. A share nobody earned is burned.
-5. Every sound list joins the collection once it is open. Sent again, by anybody, it earns nothing for what the collection already catches. `npm run compare` plays the whole collection on every new release, and names the miner behind each find.
-6. When a release is waiting to be signed, the first lists to show more trouble in it than the collection does share up to half the round.
-7. A list that breaks the code running today is never sent open. The miner locks in its fingerprint, tells the Bittensor team in private, and is paid half a round once a release has fixed it.
+1. **Miners lock their lists.** Up to 12 lists, 240 blocks long in all. A list is names, amounts and waits, never a program.
+2. **One number opens everything.** Every 90 minutes a public random number opens all entries at once, and picks which single instructions to break in copies of the real code. Nobody, including us, knows the answers while entries are open.
+3. **Validators play every list** on the real code and on the broken copies.
+4. **The first list to catch a mistake is paid.** Up to 40 mistakes are hidden, and the first 8 that somebody catches pay one eighth each. A mistake the public collection already catches pays nobody. A share nobody earned is burned.
+5. **Every sound list joins the collection**, up to 200 lists. `npm run compare` plays the whole collection on every new release, and names the miner behind each find.
+6. **A release waiting to be signed pays more.** The first lists to show more trouble in it than the collection does share up to half the round.
+7. **A list that breaks today's code is never sent open.** The miner locks in its fingerprint, tells the Bittensor team in private, and is paid half a round once a release has fixed it.
 
-Miners run no server and open no port. Nobody, including us, knows the answers while entries are open.
+![Eight rounds of 40 hidden mistakes. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
 
-## Why this needs Bittensor
+*Our last eight recorded rounds. Solid squares were caught by a miner first, hatched ones by the public collection. Times are UTC.*
 
-- **Commitments and timelock encryption** hold the entries. The chain itself opens them, so no validator can peek and no miner can hold back.
-- **Commit-reveal weights** stop validators copying each other's scores.
-- **Burn through the owner key** means the subnet never pays for work nobody did.
-- **The released chain code** is the thing being tested, byte for byte the version running on the network.
+## Every part of Bittensor it uses
+
+| Part | What it does here | Code |
+|---|---|---|
+| Released chain code | The thing being tested, byte for byte the version running on the network | [get.ts](engine/src/get.ts), [runtime.ts](engine/src/runtime.ts) |
+| Commitments | Hold every entry on the chain, so miners run no server | [miner.ts](subnet/src/miner.ts), [gather.ts](subnet/src/gather.ts) |
+| Timelock encryption | The chain opens the entries itself. No validator can peek and no miner can hold back | [lock.ts](subnet/src/lock.ts) |
+| drand numbers stored on the chain | Close each round and choose the hidden mistakes | [clock.ts](subnet/src/clock.ts), [gather.ts](subnet/src/gather.ts) |
+| Commit-reveal weights | Validators cannot copy each other's scores | [validator.ts](subnet/src/validator.ts), [epoch.ts](subnet/src/epoch.ts) |
+| Burn through the owner's key | The subnet never pays for work nobody did | [weights.ts](subnet/src/weights.ts) |
+| Pending upgrades | Tells miners a release is waiting to be signed | [watch.ts](subnet/src/watch.ts) |
 
 ## Does knowing the chain pay?
 
-We hid 240 bugs in Bittensor's real code and gave each side the same search budget and the same number of entries, all locked before the bugs were drawn.
+We hid 240 mistakes in Bittensor's real code and gave each side the same search budget and the same number of entries, all locked before the mistakes were drawn.
 
-| Side | Bugs caught |
+| Side | Caught |
 |---|---|
-| One general tool that knows nothing about Bittensor | 49 |
-| The same tool, split into four copies | 48 |
+| Four specialists we wrote, each knowing one corner of the chain | **71** |
 | One tool given everything the four specialists know | 67 |
-| Four specialists we wrote, each knowing one corner of the chain | 71 |
+| One general tool that knows nothing about Bittensor | 49 |
+| The same general tool, split into four copies | 48 |
 
-The specialists caught 22 that the general tool missed, and missed none that it caught. Copying a tool gains nothing; knowing something others don't is what earns. Method and full numbers: [evidence/contest-2](evidence/contest-2).
+The specialists caught 22 that the general tool missed, and missed none that it caught. Copying a tool gains nothing. Knowing something others don't is what earns. Method and full numbers: [evidence/contest-2](evidence/contest-2).
 
 ## Safe to run
 
-- A list contains no code, and anything outside a small set of plain values is refused before the chain sees it.
-- Lists are played by separate processes that can read no key, write no file and start no program. The program that decides the pay never runs a list.
-- A list that breaks the real code stays on the miner's computer. The miner's program never sends it before a release has fixed it, only its fingerprint, and the validator leaves such a list out of every record it writes.
+- **A list contains no code.** Anything outside a small set of plain values is refused before the chain sees it.
+- **Lists are played by separate processes** that can read no key, write no file and start no program. The program that decides the pay never runs a list.
+- **A list that breaks the real code stays on the miner's computer.** Only its fingerprint is sent until a release has fixed it, and the validator leaves such a list out of every record it writes.
 
 [THREAT_MODEL.md](THREAT_MODEL.md) names the test behind each of these.
 
 ## Who pays
 
-Emissions pay miners to build the collection. Teams that ship upgrades that move money, on Bittensor or on any chain built with the same kit, pay for a private round against code they have not released yet.
+Emissions pay miners to build the collection, and the people who sign Bittensor's releases read the page free. Teams that ship upgrades that move money, on Bittensor or on any chain built with the same kit, pay for a private round against code they have not released yet. The plan and its sources are in [SUBMISSION.md](SUBMISSION.md).
+
+## For judges
+
+| Criterion | Weight | Where to see it |
+|---|---|---|
+| Incentive mechanism | 30 | [How the subnet works](#how-the-subnet-works), and every attack with its test in [THREAT_MODEL.md](THREAT_MODEL.md) |
+| Technical execution | 25 | `npm run check` scores a real round from the chain alone. [Every part of Bittensor it uses](#every-part-of-bittensor-it-uses) |
+| Market relevance | 15 | [What it found in Bittensor's own history](#what-it-found-in-bittensors-own-history) |
+| Suitability for Bittensor | 10 | [Does knowing the chain pay?](#does-knowing-the-chain-pay) |
+| Scalability and economics | 10 | [Measured](#measured), [evidence/scale](evidence/scale/README.md) |
+| Go-to-market | 10 | [SUBMISSION.md](SUBMISSION.md#go-to-market) |
 
 ## Where things are
 
 | Folder | What it holds |
 |---|---|
-| `engine` | The private copy of the chain, the money rules, the comparison and the one-page report |
-| `subnet` | Miner, validator, timelock, weights and the sandbox |
-| `site` | The page that runs the engine in a browser |
-| `corpus` | The public collection of lists |
-| `evidence` | Saved reports, measurements and results |
+| [engine](engine) | The private copy of the chain, the money rules, the comparison and the one-page report |
+| [subnet](subnet) | Miner, validator, timelock, weights and the sandbox |
+| [site](site) | The page that runs the engine in a browser |
+| [corpus](corpus) | The public collection of lists |
+| [evidence](evidence) | Saved reports, measurements and results |
 
-Live on Bittensor's test network as **subnet 809**. Run a miner or validator: [subnet/README.md](subnet/README.md). Five-minute tour: [JUDGES.md](JUDGES.md). Licence: [MIT](LICENSE).
+Licence: [MIT](LICENSE).
