@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { check, linesOf, append, votedFor } from '../src/check.ts'
+import { check, lastVoted, linesOf, append, votedFor } from '../src/check.ts'
 import { closes, closeTime, QUIET, readTime, STEP } from '../src/clock.ts'
 import { catchUp, type Collection } from '../src/collection.ts'
 import { pack } from '../src/entry.ts'
@@ -93,6 +93,10 @@ test('a round our validator never voted on is written down as missed, and the lo
     vote: null,
   } satisfies Awaited<ReturnType<typeof check>>
   assert.equal(linesOf(append('', line)).at(-1)!.vote, null)
+})
+test('however long our validator has been off, the last round it voted on is the one to check', async () => {
+  assert.equal(await lastVoted(chain({ pulse: true, cast: block(readTime(round)) + 20 }), NET), round)
+  assert.equal(await lastVoted(chain({ pulse: true, cast: block(readTime(round - 40)) + 20 }), NET), round - 40)
 })
 test('an old list is recognised with other people, other amounts, or a step added or left out', () => {
   const l = (...actions: string[]): List => actions.flatMap((a, i): List => [['Eve', a, i], ['wait', 1]]),

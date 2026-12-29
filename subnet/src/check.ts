@@ -55,6 +55,16 @@ export async function votedFor(
 /** Blocks. The chain opens a vote in the first blocks of an epoch. */
 const AFTER = 6
 
+/** The last round our validator voted on. After it there is nothing to check, however long ago that was. */
+export async function lastVoted(net: Net, netuid: number): Promise<number> {
+  const get = (item: string, ...keys: unknown[]) => net.get('subtensorModule', item, netuid, ...keys),
+    owner = await get('subnetOwnerHotkey'),
+    n = whole(await get('subnetworkN')),
+    keys = await Promise.all(Array.from({ length: n }, (_, uid) => get('keys', uid))),
+    cast = whole((await get('lastUpdate'))[keys.indexOf(owner)])
+  return openRound(await net.madeAt(cast)) - 1
+}
+
 /** One line a round. Each line carries the fingerprint of the one before it, so an earlier line cannot be changed or dropped without it showing. */
 export interface Line {
   round: number
@@ -142,12 +152,13 @@ if (import.meta.main) {
   let text = past,
     disagreed = false
   try {
-    // A vote opens within two rounds. With a log, carry on after its last line; without one, check the newest round that can be.
+    // With a log, carry on after its last line. Without one, check the newest round whose vote the chain has opened: that takes up to two rounds.
     const done = linesOf(past).at(-1)?.round,
-      newest = openRound() - 2
-    let next = o.round ? Number(o.round) : (done ?? newest - 1) + 1
-    if (!o.round && done === undefined && !(await votedFor(net, netuid, next))) next--
-    for (let i = 0; i < Number(o.most) && next <= openRound() - 1; i++, next++) {
+      last = await lastVoted(net, netuid)
+    let next = o.round ? Number(o.round) : done === undefined ? last : done + 1
+    if (!o.round && done === undefined) for (let back = 0; back < 2 && !(await votedFor(net, netuid, next)); back++) next--
+    if (!o.round && next > last) console.log(`nothing new: our validator last voted on round ${last}`)
+    for (let i = 0; i < Number(o.most) && next <= (o.round ? openRound() - 1 : last); i++, next++) {
       const line = await check(net, netuid, next, o['from-start'])
       if (!line) {
         console.log(`round ${next}: no opened vote on the chain yet`)
