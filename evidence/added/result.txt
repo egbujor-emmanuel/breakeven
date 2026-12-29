@@ -7,6 +7,8 @@ round 19579: miners' lists caught 22, the 20 starting lists alone catch 13 of th
 round 19580: miners' lists caught 17, the 20 starting lists alone catch 13 of them
 round 19581: miners' lists caught 0, the 20 starting lists alone catch 0 of them
 round 19582: miners' lists caught 12, the 20 starting lists alone catch 5 of them
-total: 120 caught, 77 of them by the starting lists, 43 only because miners sent more
+round 19583: miners' lists caught 10, the 20 starting lists alone catch 7 of them
+round 19584: miners' lists caught 16, the 20 starting lists alone catch 8 of them
+total: 146 caught, 92 of them by the starting lists, 54 only because miners sent more
 hiding places reached by the starting lists: 2023 of 9859
-hiding places reached by the collection after round 19582: 2735 of 9859
+hiding places reached by the collection after round 19584: 2761 of 9859

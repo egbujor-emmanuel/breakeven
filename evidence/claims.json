@@ -63,7 +63,7 @@
     ]
   },
   {
-    "claim": "Of 120 mistakes caught, the 20 lists we began with catch 77; 2,735 of 9,859 places reached, up from 2,023",
+    "claim": "Of 146 mistakes caught, the 20 lists we began with catch 92; 2,761 of 9,859 places reached, up from 2,023",
     "file": "evidence/added/result.txt",
     "check": "added"
   },
@@ -72,5 +72,5 @@
     "file": "README.md",
     "check": "rounds"
   },
-  { "claim": "179 tests pass and none fail on GitHub's computers", "file": "evidence/tests/github.txt", "check": "tests" }
+  { "claim": "180 tests pass and none fail on GitHub's computers", "file": "evidence/tests/github.txt", "check": "tests" }
 ]

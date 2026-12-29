@@ -54,15 +54,15 @@ npm run check
 
 | What | Result | Where it comes from |
 |---|---|---|
-| Hidden mistakes in rounds 19574 to 19582 | 320 hidden. Miners were paid for 16, and the public collection already caught 104 more | [Every record](evidence/testnet/rounds). Round 19574 is the first under all of today's pay rules. Nobody sent lists in 19581, so it hid nothing |
-| What miners added to the lists we began with | Of 120 mistakes caught, our first 20 lists catch 77. The other 43 were caught only because miners kept sending lists | [evidence/added](evidence/added/result.txt), `node lab/added.ts` |
-| Places where a mistake can be hidden | 9,859 in release 603. All lists together have reached 2,735, up from 2,023 | Same file |
+| Hidden mistakes in rounds 19574 to 19584 | 400 hidden. Miners were paid for 20, and the public collection already caught 126 more | [Every record](evidence/testnet/rounds). Round 19574 is the first under all of today's pay rules. Nobody sent lists in 19581, so it hid nothing |
+| What miners added to the lists we began with | Of 146 mistakes caught, our first 20 lists catch 92. The other 54 were caught only because miners kept sending lists | [evidence/added](evidence/added/result.txt), `node lab/added.ts` |
+| Places where a mistake can be hidden | 9,859 in release 603. All lists together have reached 2,761, up from 2,023 | Same file |
 | Specialists against one general tool, same search budget | 71 against 49, of 240 hidden mistakes | [evidence/contest-2](evidence/contest-2) |
 | Playing 220 lists on two releases | 286 seconds on a small laptop that was also running the subnet | [v602-v603.txt](evidence/releases/v602-v603.txt) |
 | Each extra miner | About 35 seconds more for a validator in a 90-minute round. This 2013 laptop has room for about 80 | [evidence/scale](evidence/scale/README.md) |
 | Browser and Node | The same list ends in the same state, to the last bit | [same-answer.txt](evidence/browser/same-answer.txt) |
 | Time a release waits before it goes live | 22 minutes in the middle, over 11 releases. A twelfth, v500, was replaced before it was signed and is not counted | [signing-window.txt](evidence/releases/signing-window.txt) |
-| Tests | 179 pass, 0 fail, on GitHub's computers | [github.txt](evidence/tests/github.txt) |
+| Tests | 180 pass, 0 fail, on GitHub's computers | [github.txt](evidence/tests/github.txt) |
 | Site audit (Lighthouse, phone) | 100 for accessibility, best practices, SEO and agentic browsing | [lighthouse.json](evidence/site/lighthouse.json) |
 
 The validator and the four miners behind these rounds are ours.
@@ -116,9 +116,9 @@ flowchart LR
 6. **A new release pays more.** In the round a release goes live, the first lists to show more trouble in it than the collection does share up to half the pay.
 7. **A list that breaks today's code is never sent open.** The miner locks in its fingerprint instead. Nothing is paid until an official release fixes the mistake, so the way to earn is to tell the Bittensor team in private. The first release that fixes it pays the miner half a round, once.
 
-![Eight rounds of 40 hidden mistakes between 19574 and 19582. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
+![Ten rounds of 40 hidden mistakes between 19574 and 19584. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
 
-*Rounds 19574 to 19582, without 19581, which had no entries. Solid squares were caught by a miner first, hatched ones by the public collection. Times are UTC.*
+*Rounds 19574 to 19584, without 19581, which had no entries. Solid squares were caught by a miner first, hatched ones by the public collection. Times are UTC.*
 
 ## Every part of Bittensor it uses
 
