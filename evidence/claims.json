@@ -72,5 +72,5 @@
     "file": "README.md",
     "check": "rounds"
   },
-  { "claim": "174 tests pass and none fail on GitHub's computers", "file": "evidence/tests/github.txt", "check": "tests" }
+  { "claim": "179 tests pass and none fail on GitHub's computers", "file": "evidence/tests/github.txt", "check": "tests" }
 ]

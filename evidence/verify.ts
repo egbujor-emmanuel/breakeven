@@ -63,7 +63,7 @@ const CHECKS: Record<string, (text: string) => void> = {
   },
   tests: (t) => {
     const sum = (word: string) => [...t.matchAll(new RegExp(`^\\w+ ${word} (\\d+)`, 'gm'))].reduce((n, m) => n + Number(m[1]), 0)
-    assert.deepEqual([sum('tests'), sum('pass'), sum('fail'), sum('skipped')], [174, 174, 0, 0])
+    assert.deepEqual([sum('tests'), sum('pass'), sum('fail'), sum('skipped')], [179, 179, 0, 0])
   },
   lighthouse: (t) => assert.deepEqual(Object.values(JSON.parse(t).scores), [100, 100, 100, 100]),
 }
