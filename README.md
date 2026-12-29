@@ -59,7 +59,7 @@ npm run check
 | Places where a mistake can be hidden | 9,859 in release 603. All lists together have reached 2,708, up from 2,023 | Same file |
 | Specialists against one general tool, same search budget | 71 against 49, of 240 hidden mistakes | [evidence/contest-2](evidence/contest-2) |
 | Playing 189 lists on two releases | 248 seconds on a small laptop that was also running the subnet | [v602-v603.txt](evidence/releases/v602-v603.txt) |
-| Each extra miner | About 23 seconds more for a validator in a 90-minute round | [evidence/scale](evidence/scale/README.md) |
+| Each extra miner | About 35 seconds more for a validator in a 90-minute round. This 2013 laptop has room for about 80 | [evidence/scale](evidence/scale/README.md) |
 | Browser and Node | The same list ends in the same state, to the last bit | [same-answer.txt](evidence/browser/same-answer.txt) |
 | Time a release waits before it goes live | 22 minutes in the middle, over 11 releases. A twelfth, v500, was replaced before it was signed and is not counted | [signing-window.txt](evidence/releases/signing-window.txt) |
 | Tests | 179 pass, 0 fail, on GitHub's computers | [github.txt](evidence/tests/github.txt) |

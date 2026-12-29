@@ -31,8 +31,8 @@ const CHECKS: Record<string, (text: string) => void> = {
   scale: (t) => {
     const s = (run: string) => Number(new RegExp(`^${run}: (\\d+) s`, 'm').exec(t)![1])
     const each = (s('12 miners, 3 players') - s('4 miners, 3 players')) / 8
-    assert.equal(Math.round(each), 23)
-    assert.ok((3000 - s('4 miners, 3 players')) / each + 4 > 100)
+    assert.equal(Math.round(each), 35)
+    assert.ok(Math.abs((3000 - s('4 miners, 3 players')) / each + 4 - 80) < 5)
   },
   rounds: (readme) => {
     const all = fs

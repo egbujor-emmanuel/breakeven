@@ -1,6 +1,6 @@
 [
   {
-    "claim": "Each extra miner adds about 23 seconds to a round on a small laptop",
+    "claim": "Each extra miner adds about 35 seconds to a round on a small laptop, which has room for about 80",
     "file": "evidence/scale/README.md",
     "check": "scale"
   },
