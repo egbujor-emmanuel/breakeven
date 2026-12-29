@@ -20,7 +20,7 @@ export function Miners() {
       <p>We played our first lists again on every mistake that was caught in rounds {c.first} to {c.last}. There is plenty left to earn: all lists together have reached {n(c.reached)} of the {n(c.places)} places where a mistake can be hidden, and every release brings new code.</p></div>
     <table className="pays"><caption className="visually-hidden">The four miners, which are ours, since round {c.first}</caption>
       <thead><tr><th scope="col">Miner, and where it looks</th><th scope="col">Lists sent</th><th scope="col">Caught first</th><th scope="col">Test coins held</th><th scope="col">Last entry</th></tr></thead>
-      <tbody>{c.miners.map((m) => <tr key={m.uid}><th scope="row"><b title={m.key}>{m.key.slice(0, 6)}</b><span>{m.knows}</span></th><td>{m.lists}</td><td>{m.caught}</td><td>{short(m.holds)}</td><td><a href={BLOCK + m.last.block} aria-label={`Block ${m.last.block}, where the last entry of miner ${m.key.slice(0, 6)} stands on the chain`}>{n(m.last.block)}</a></td></tr>)}</tbody>
+      <tbody>{c.miners.map((m) => <tr key={m.uid}><th scope="row"><b title={m.key}>{m.key.slice(0, 6)}</b><span>{m.knows}</span></th><td>{m.lists}</td><td>{m.caught}</td><td>{short(m.holds)}</td><td><a href={BLOCK + m.last.block}><span className="visually-hidden">block </span>{n(m.last.block)}</a></td></tr>)}</tbody>
       <tfoot><tr><td colSpan={5}>Coins of subnet {c.net} on the test network, as the chain had them at block <a href={BLOCK + c.block}>{n(c.block)}</a>, {day.format(c.at * 1000)}.</td></tr></tfoot></table>
   </div>
 }
