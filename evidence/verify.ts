@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 const root = new URL('../', import.meta.url),
   read = (f: string): string => fs.readFileSync(new URL(f, root), 'utf8')
 const BLOCK_SECONDS = 12,
+  FIRST_ROUND = 19571,
   REPLACED = 'v500' // v501 replaced v500 before it was signed
 const CHECKS: Record<string, (text: string) => void> = {
   fixed: (t) => {
@@ -33,11 +34,21 @@ const CHECKS: Record<string, (text: string) => void> = {
     assert.equal(Math.round(each), 23)
     assert.ok((3000 - s('4 miners, 3 players')) / each + 4 > 100)
   },
-  rounds: () => {
-    const all = Array.from({ length: 8 }, (_, i) => JSON.parse(read(`evidence/testnet/rounds/${19571 + i}.json`))),
-      sum = (count: (r: any) => number) => all.reduce((n, r) => n + count(r), 0)
-    assert.deepEqual([sum((r) => r.tries), sum((r) => r.paid.length), sum((r) => r.already.length)], [320, 22, 92])
-    assert.equal(sum((r) => r.paid.length + r.already.length + r.missed.length), 320)
+  rounds: (readme) => {
+    const all = fs
+        .readdirSync(new URL('evidence/testnet/rounds/', root))
+        .map((f) => parseInt(f))
+        .filter((n) => n >= FIRST_ROUND)
+        .sort((a, b) => a - b)
+        .map((n) => JSON.parse(read(`evidence/testnet/rounds/${n}.json`))),
+      sum = (count: (r: any) => number) => all.reduce((n, r) => n + count(r), 0),
+      hidden = sum((r) => r.paid.length + r.already.length + r.missed.length),
+      paid = sum((r) => r.paid.length),
+      known = sum((r) => r.already.length)
+    assert.deepEqual(all.map((r) => r.round), all.map((_, i) => FIRST_ROUND + i), 'a round is missing')
+    assert.ok(all.every((r) => r.paid.length + r.already.length + r.missed.length <= r.tries))
+    const line = `in rounds ${FIRST_ROUND} to ${all.at(-1).round} | ${hidden} hidden. Miners were paid for ${paid}, and the public collection already caught ${known} more |`
+    assert.ok(readme.includes(line), `the README should say: ${line}`)
   },
   tests: (t) => {
     const sum = (word: string) => [...t.matchAll(new RegExp(`^\\w+ ${word} (\\d+)`, 'gm'))].reduce((n, m) => n + Number(m[1]), 0)

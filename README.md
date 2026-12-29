@@ -54,7 +54,7 @@ npm run check
 
 | What | Result | Where it comes from |
 |---|---|---|
-| Hidden mistakes in the last 8 recorded rounds | 320 hidden. Miners were paid for 22, and the public collection already caught 92 more | [rounds 19571 to 19578](evidence/testnet/rounds) |
+| Hidden mistakes in rounds 19571 to 19581 | 400 hidden. Miners were paid for 25, and the public collection already caught 128 more | [Every record](evidence/testnet/rounds). Nobody sent lists in 19581, so it hid nothing |
 | Specialists against one general tool, same search budget | 71 against 49, of 240 hidden mistakes | [evidence/contest-2](evidence/contest-2) |
 | Playing 189 lists on two releases | 248 seconds on a small laptop that was also running the subnet | [v602-v603.txt](evidence/releases/v602-v603.txt) |
 | Each extra miner | About 23 seconds more for a validator in a 90-minute round | [evidence/scale](evidence/scale/README.md) |
@@ -112,9 +112,9 @@ flowchart LR
 6. **A release waiting to be signed pays more.** The first lists to show more trouble in it than the collection does share up to half the round.
 7. **A list that breaks today's code is never sent open.** The miner locks in its fingerprint instead. Nothing is paid until an official release fixes the mistake, so the way to earn is to tell the Bittensor team in private. The first release that fixes it pays the miner half a round, once.
 
-![Eight rounds of 40 hidden mistakes. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
+![Eight rounds of 40 hidden mistakes, 19573 to 19580. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
 
-*Our last eight recorded rounds. Solid squares were caught by a miner first, hatched ones by the public collection. Times are UTC.*
+*Rounds 19573 to 19580. Solid squares were caught by a miner first, hatched ones by the public collection. Times are UTC.*
 
 ## Every part of Bittensor it uses
 

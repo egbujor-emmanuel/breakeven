@@ -63,8 +63,8 @@
     ]
   },
   {
-    "claim": "Rounds 19571 to 19578: 320 mistakes hidden, miners paid for 22, the collection already caught 92 more",
-    "file": "evidence/testnet/rounds/19578.json",
+    "claim": "What the README says about the rounds since 19571 is the sum of every record since then",
+    "file": "README.md",
     "check": "rounds"
   },
   { "claim": "174 tests pass and none fail on GitHub's computers", "file": "evidence/tests/github.txt", "check": "tests" }
