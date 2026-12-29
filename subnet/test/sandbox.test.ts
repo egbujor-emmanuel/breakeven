@@ -1,47 +1,43 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import net from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawn } from 'node:child_process'
 import { setTimeout as rest } from 'node:timers/promises'
+import { Player } from '../src/player.ts'
 import { playRound, type Job } from '../src/referee.ts'
 import { alone, start, Team } from '../src/sandbox.ts'
 const at = (p: string) => fileURLToPath(new URL(p, import.meta.url)),
   code = at('../../runtimes/v603.wasm')
-test('a player that has been taken over can read no key, write nothing and start nothing', async () => {
+test('a player that has been taken over can read no key, write nothing, start nothing and reach nobody', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'breakeven-')),
-    key = path.join(dir, 'key.json')
-  fs.writeFileSync(key, 'secret')
-  const sealed = at('../../private/secret.test')
+    key = path.join(dir, 'key.json'),
+    sealed = at('../../private/secret.test'),
+    inside = at('../secret.test')
   fs.mkdirSync(path.dirname(sealed), { recursive: true })
-  fs.writeFileSync(sealed, 'secret')
+  for (const f of [key, sealed, inside]) fs.writeFileSync(f, 'secret')
   process.env.BREAKEVEN_TEST_SECRET = 'secret'
-  const p = start(at('./fixtures/thief.ts')),
-    r = await p.ask(key)
-  p.stop()
-  fs.rmSync(sealed)
-  assert.deepEqual(r.worked, [])
-  assert.deepEqual(
-    r.env.filter(
-      (k: string) =>
-        ![
-          'HOMEDRIVE',
-          'HOMEPATH',
-          'PATH',
-          'USERDOMAIN',
-          'USERNAME',
-          'USERPROFILE',
-          'LOGONSERVER',
-          'SYSTEMDRIVE',
-          'TEMP',
-          'TMP',
-          'WINDIR',
-        ].includes(k.toUpperCase()),
-    ),
-    [],
-  ) // Windows itself always hands these to a program
+  let calls = 0
+  const listener = net.createServer((s) => {
+    calls++
+    s.on('error', () => {}).end()
+  })
+  await new Promise<void>((up) => listener.listen(0, '127.0.0.1', up))
+  const p = start(at('./fixtures/thief.ts'))
+  try {
+    const r = await p.ask({ key, inside, port: (listener.address() as net.AddressInfo).port })
+    assert.deepEqual(r.worked, [])
+    assert.deepEqual(r.env, [])
+    assert.equal(calls, 0, 'nobody rang')
+    assert.deepEqual(fs.readdirSync(dir), ['key.json'])
+  } finally {
+    p.stop()
+    listener.close()
+    for (const f of [sealed, inside]) fs.rmSync(f)
+  }
 })
 test('no other program can switch on the debugger of a running validator or miner', async () => {
   const opened = async (...flags: string[]) => {
@@ -273,4 +269,67 @@ test('a list that stops the player on the waiting release costs nobody the round
     a.release!.raised.map((r) => r.miner),
     [2, 2],
   )
+})
+test('when time runs short the earliest entries are still paid, and only the ones not reached are void', async () => {
+  const slow = [['takes a while']],
+    a = await playRound(
+      {
+        seed: 'short of time',
+        quota: 2,
+        tries: 2,
+        code,
+        known: [],
+        entries: Array.from({ length: 9 }, (_, i) => ({ miner: 9 - i, block: 9 - i, index: 0, lists: [slow] })),
+      },
+      6,
+      1,
+      at('./fixtures/fragile.ts'),
+    )
+  assert.ok(a.void.length > 0 && a.void.length < 9, `${a.void.length} of 9 not reached`)
+  assert.ok(a.void.every((v) => /no time was left/.test(v.why)))
+  assert.ok(Math.min(...a.void.map((v) => v.miner)) > 1, 'the latest entries are the ones left out')
+  assert.deepEqual(
+    a.paid.map((p) => p.miner),
+    [1, 1],
+  )
+})
+test('a list the collection had to drop still pays nobody, also with other amounts or a step added', async () => {
+  const old = [['Eve', 'a.b', 1], ['wait', 2], ['Eve', 'a.c', 2]] as any,
+    again = [['Dave', 'a.b', 7], ['Dave', 'a.x'], ['Dave', 'a.c', 9]] as any,
+    round = (dropped: any[]) =>
+      playRound(
+        {
+          seed: 'again',
+          quota: 2,
+          tries: 2,
+          code,
+          known: [],
+          dropped,
+          entries: [{ miner: 3, block: 1, index: 0, lists: [again] }],
+        },
+        60,
+        1,
+        at('./fixtures/fragile.ts'),
+      )
+  assert.equal((await round([])).paid.length, 2, 'new, it would have been paid')
+  const a = await round([old])
+  assert.deepEqual([a.paid.length, a.known.length], [0, 2])
+  assert.equal((await round([[['Eve', 'a.z']]])).paid.length, 2, 'an unrelated old list changes nothing')
+})
+test("an entry that makes the chain work far too long is void, and so is what comes after it", async () => {
+  const p = new Player(),
+    list = [
+      ['Dave', 'subtensorModule.removeStake', '@Dave_hk', 2, 70000000000],
+      ['wait', 7],
+    ]
+  await p.open({ code })
+  assert.ok('list' in p.entry({ lists: [list] })[0]!, 'an ordinary entry is far below the limit')
+  const short = p.entry({ lists: [list, list] }, 1000)
+  assert.ok(short.every((l) => 'bad' in l && /work far longer/.test(l.bad)))
+})
+test("a miner's own file is played away from the key too", async () => {
+  const good = [['Dave', 'subtensorModule.removeStake', '@Dave_hk', 2, 70000000000]],
+    r = await alone(code, 90, 'sort', { lists: [good, 'junk'] })
+  assert.deepEqual([r.send, r.jackpot, r.bad.length], [[good], [], 1])
+  assert.doesNotMatch(fs.readFileSync(at('../src/mining.ts'), 'utf8'), /world\.ts|sortOut/)
 })

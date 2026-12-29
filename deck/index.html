@@ -64,8 +64,8 @@ ol { list-style: none; padding: 0; counter-reset: s; border-top: 2px solid var(-
     <tr><td>Run many identities</td><td>Each mistake pays once, however many catch it</td></tr>
     <tr><td>Learn the mistakes early</td><td>They come from a random number that does not exist until entries close</td></tr>
     <tr><td>Resend old public lists</td><td>What the collection already catches pays nobody</td></tr>
-    <tr><td>Attack or stall the validator</td><td>A list is plain data with a length limit, played by a process that holds no keys</td></tr>
-    <tr><td>Publish a way to break the real chain</td><td>Sent open, it earns nothing. Sealed and told to the Bittensor team in private, it earns half a round once it is fixed</td></tr>
+    <tr><td>Attack or stall the validator</td><td>A list is plain data with a length limit, played by a process that holds no keys and reaches no network</td></tr>
+    <tr><td>Publish a way to break the real chain</td><td>Sent open, it earns nothing. Sealed, it earns half a round, and only once an official release has fixed it</td></tr>
   </table></div>
 </section>
 
@@ -80,7 +80,7 @@ ol { list-style: none; padding: 0; counter-reset: s; border-top: 2px solid var(-
   <h2>It runs today on Bittensor’s test network, subnet 809</h2>
   <p>In the last {{ROUNDS_N}} recorded rounds we hid {{ROUNDS_HIDDEN}} mistakes, and miners were paid for {{ROUNDS_PAID}}. Solid squares were caught by a miner first, hatched ones by the public collection.</p>
   <div class="fill"><img src="{{SQUARES}}" alt="Recorded rounds as squares, one for each hidden mistake" style="width:1130px;justify-self:center"></div>
-  <small>The validator and the four miners running today are ours. The chain opens the entries and the votes and works out the pay. Anybody can work a round out again from the chain alone with <b>npm run check</b>. Each extra miner adds about 23 seconds for a validator on a small laptop, which leaves room for more than 100.</small>
+  <small>The validator and the four miners running today are ours. The chain opens the entries and the votes and works out the pay. Anybody can read a round from the chain and work it out again with <b>npm run check</b>. Each extra miner adds about 23 seconds for a validator on a small laptop, which leaves room for more than 100.</small>
 </section>
 
 <section>

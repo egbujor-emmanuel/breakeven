@@ -1,4 +1,4 @@
-# Every round of subnet 809, worked out again on GitHub's computers from the chain alone, and compared with the vote our validator cast.
+# Every round of subnet 809, worked out again on GitHub's computers from what is on the chain and the lists the subnet began with, and compared with the vote our validator cast.
 # The result is one line a round in rounds.jsonl on the branch "record". Each line carries the fingerprint of the line before it.
 name: rounds
 on:
@@ -44,7 +44,7 @@ jobs:
           fi
       - name: Work the next rounds out from the chain
         id: check
-        run: npm run check -- --log record/rounds.jsonl --most 3
+        run: npm run check -- --log record/rounds.jsonl --most 3 --from-start
       - name: Publish the record
         if: always() && steps.check.outcome != 'skipped'
         env:

@@ -8,9 +8,10 @@ import { makeWorld } from '../../engine/src/world.ts'
 import { Hideout } from '../../engine/src/planted.ts'
 import { fair, onReal } from '../../engine/src/judge.ts'
 import { callOf, checkList, lengthOf, type List } from '../../engine/src/list.ts'
+import { sortOut } from './miner.ts'
 import { compare, type Compared } from '../../engine/src/release.ts'
 import { page, report, verdict, type Named, type Side, type Verdict } from '../../engine/src/report.ts'
-import { BUDGET } from './entry.ts'
+import { BUDGET, TURNS } from './entry.ts'
 import { freeze, thaw } from './frozen.ts'
 import { isNote } from './reports.ts'
 import { search } from './search.ts'
@@ -39,6 +40,8 @@ export interface Questions {
     answer: { report: string; text: string }
   }
   level: { ask: { old: string; new: string; list: List }; answer: Verdict }
+  /** Which lists of a miner's own file can be sent? The file may come from somebody else, so it is played here, away from the key. */
+  sort: { ask: { lists: unknown[] }; answer: ReturnType<typeof sortOut> }
   /** A miner looks for new lists. It plays the public collection, which strangers wrote, so it happens here too. */
   search: {
     ask: { known: List[]; seeds: List[]; about: string | null; seed: number; seconds: number }
@@ -51,7 +54,7 @@ const load = async (f: string) => {
   return { wasm, spec: await Spec.load(Runtime.limited(wasm)) }
 }
 
-class Player {
+export class Player {
   private spec!: Spec
   private world!: Chain
   private hide!: Hideout
@@ -64,7 +67,7 @@ class Player {
     this.hide = new Hideout(spec, wasm)
     return { places: this.hide.sites.length }
   }
-  entry({ lists }: { lists: unknown[] }): Look[] {
+  entry({ lists }: { lists: unknown[] }, turns = TURNS): Look[] {
     let left = BUDGET
     return lists.map((raw) => {
       if (isNote(raw)) return { aside: true }
@@ -72,16 +75,19 @@ class Player {
       try {
         list = checkList(this.spec, raw)
         for (const s of list) if (s[0] !== 'wait') callOf(this.spec, s)
+        if (turns < 0) throw new Error('the entry makes the chain work far longer than ordinary lists do')
         if (lengthOf(list) > left) throw new Error(`the entry is longer than ${BUDGET} blocks`)
         left -= lengthOf(list)
       } catch (x: any) {
         return { bad: String(x.message).slice(0, 200) }
       }
       const real = fair(this.world, list, this.spec)
+      turns -= real.work
       if (real.caught) {
         left += lengthOf(list)
         return { alarm: real.why! }
       }
+      if (turns < 0) return { bad: 'the entry makes the chain work far longer than ordinary lists do' }
       return { list, felt: this.felt({ list }) }
     })
   }
@@ -96,6 +102,9 @@ class Player {
     } catch {
       return false
     }
+  }
+  sort({ lists }: { lists: unknown[] }): Questions['sort']['answer'] {
+    return sortOut(this.spec, this.world, lists)
   }
   catch({ place, list, truth }: Questions['catch']['ask']): Questions['catch']['answer'] {
     if (this.broken?.place !== place) this.broken = { place, spec: this.hide.planted(place) }

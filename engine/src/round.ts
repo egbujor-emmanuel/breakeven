@@ -13,6 +13,10 @@ export interface Entry {
 export interface Play {
   reaches(list: List, place: number): boolean
   first(lists: readonly List[], place: number): Promise<number>
+  /** Lists the public collection once held that are like this one. Whoever sends one again is not paid for it. */
+  before?(list: List): readonly List[]
+  /** No time is left to hide another mistake. */
+  late?(): boolean
 }
 export interface Paid {
   place: number
@@ -68,7 +72,7 @@ export async function score(
     [false, o.quota, o.tries],
   ] as const)
     for (const place of order(o.seed, o.places)) {
-      if (res.paid.length >= until || used.size >= most) break
+      if (res.paid.length >= until || used.size >= most || play.late?.()) break
       if (used.has(place)) continue
       const reached = first.flatMap((e) =>
         e.lists.flatMap((list, i) => (play.reaches(list, place) ? [{ e, i, list }] : [])),
@@ -87,6 +91,7 @@ export async function score(
         ]
       if (!hit) res.missed.push(place)
       else if ((await play.first(been, place)) >= 0) res.known.push(place)
+      else if ((await play.first(play.before?.(hit.list) ?? [], place)) >= 0) res.known.push(place)
       else res.paid.push({ place, miner: hit.e.miner, list: hit.i })
     }
   const tally = new Map<number, number>()

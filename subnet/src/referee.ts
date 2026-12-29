@@ -3,6 +3,7 @@ import { score, type Entry, type Paid } from '../../engine/src/round.ts'
 import type { List } from '../../engine/src/list.ts'
 import type { Verdict } from '../../engine/src/report.ts'
 import type { Look, Truth } from './player.ts'
+import { relatedTo } from './related.ts'
 import { Fatal, spare, Team } from './sandbox.ts'
 
 export interface Job {
@@ -11,6 +12,8 @@ export interface Job {
   tries: number
   code: string
   known: List[]
+  /** Lists the collection had to drop. They still count as known. */
+  dropped?: List[]
   entries: { miner: number; block: number; index: number; lists: unknown[] }[]
   release?: { old: string; new: string } | null
   /** The miner who proved a real find this round (reports.ts), if anybody did. */
@@ -38,6 +41,9 @@ export interface Answer {
 /** How many mistakes the round hid. */
 export const hiddenIn = (a: Pick<Answer, 'paid' | 'known' | 'missed'>): number =>
   a.paid.length + a.known.length + a.missed.length
+/** Parts of a round's time kept back: for scoring once the entries are read, and for closing it. */
+const PLAYING = 0.4,
+  CLOSING = 0.1
 const LEVELS: readonly Verdict[] = ['same', 'money moves', 'books off', 'chain stops'],
   RELEASE_SLICE = 1 / 6,
   FOUND_SLICE = 1 / 2
@@ -45,7 +51,7 @@ const LEVELS: readonly Verdict[] = ['same', 'money moves', 'books off', 'chain s
 export async function playRound(job: Job, seconds: number, players = spare(), script?: string): Promise<Answer> {
   const team = new Team(players, job.code, seconds, script)
   try {
-    return await referee(job, team)
+    return await referee(job, team, Date.now() + seconds * 1000)
   } finally {
     team.stop()
   }
@@ -57,14 +63,27 @@ export const inspect = (team: Team, lists: readonly unknown[]): Promise<Look[]> 
     if (x instanceof Fatal) return lists.map(() => ({ bad: 'the entry stopped the program that plays it' }))
     throw x
   })
+/** The earliest entries first. When too little time is left to score what is already read, the rest is void: a part of the round paid is better than none. */
+async function inspectAll(team: Team, entries: Job['entries'], time: () => boolean): Promise<Look[][]> {
+  const queue = entries.map((e, n) => ({ e, n })).sort((a, b) => a.e.block - b.e.block || a.e.index - b.e.index),
+    looks: Look[][] = entries.map((e) => e.lists.map(() => ({ bad: 'no time was left to play it' })))
+  await Promise.all(
+    Array.from({ length: team.size }, async () => {
+      for (let q = queue.shift(); q && time(); q = queue.shift()) looks[q.n] = await inspect(team, q.e.lists)
+    }),
+  )
+  return looks
+}
 const first = (entries: readonly Entry[]): Entry[] =>
   [...entries].sort((x, y) => x.block - y.block || x.index - y.index)
-async function referee(job: Job, team: Team): Promise<Answer> {
-  const places = await team.open(),
+async function referee(job: Job, team: Team, end: number): Promise<Answer> {
+  const begun = Date.now(),
+    places = await team.open(),
     out: Pick<Answer, 'void' | 'alarms'> = { void: [], alarms: [] },
     number = new Map<List, number>(),
     felt = new Map<List, Set<number>>()
-  const looks = await Promise.all(job.entries.map((e) => inspect(team, e.lists))),
+  const left = (part: number) => end - Date.now() > part * (end - begun),
+    looks = await inspectAll(team, job.entries, () => left(PLAYING)),
     entries: Entry[] = job.entries.map((e, n) => ({
       ...e,
       lists: looks[n]!.flatMap((look, i) => {
@@ -82,12 +101,16 @@ async function referee(job: Job, team: Team): Promise<Answer> {
         return [look.list]
       }),
     }))
-  if (felt.size)
-    await Promise.all(job.known.map(async (l) => felt.set(l, new Set(await team.ask('felt', { list: l })))))
+  if (felt.size) (await team.reach(job.known)).forEach((f, i) => felt.set(job.known[i]!, new Set(f)))
   const r = await score(
     entries,
     job.known,
-    { reaches: (l, p) => felt.get(l)!.has(p), first: catcher(team) },
+    {
+      reaches: (l, p) => felt.get(l)!.has(p),
+      first: catcher(team),
+      before: (l) => relatedTo(l, job.dropped ?? []),
+      late: () => !left(CLOSING),
+    },
     { seed: job.seed, places, quota: job.quota, tries: job.tries },
   )
   const paid = await Promise.all(
@@ -97,7 +120,7 @@ async function referee(job: Job, team: Team): Promise<Answer> {
       ...(await team.ask('name', { place: p.place })),
     })),
   )
-  const release = job.release ? await raise(job.release, job.known, entries, number, team) : null,
+  const release = job.release && left(CLOSING) ? await raise(job.release, job.known, entries, number, team) : null,
     slice = (release?.raised.length ?? 0) * RELEASE_SLICE + (job.found ? FOUND_SLICE : 0),
     shares = new Map([...r.shares].map(([m, s]) => [m, s * (1 - slice)]))
   for (const x of release?.raised ?? []) shares.set(x.miner, (shares.get(x.miner) ?? 0) + RELEASE_SLICE)

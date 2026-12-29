@@ -10,13 +10,13 @@ const Amount = ({ same, own }: { same: string; own: string }) => <>{same}{own &&
 
 const By = ({ found }: { found: Found | null }) => (found ? <p className="by">Found by our miner {found.miner} in round {found.round}</p> : null)
 
-const Change = ({ m }: { m: Moved }) => {
-  const [same, before, after] = split(m.before, m.after)
-  return <tr>
-    <th scope="row"><b>{m.who} ends with {m.by} {m.more ? 'more' : 'less'}</b><span>{m.what}</span>{m.why && <p className="by">{m.why[0]!.toUpperCase() + m.why.slice(1)}</p>}<By found={m.found} /><details><summary>Shortest way to see it</summary><ol>{m.steps.map((s, i) => <li key={i}>{s}</li>)}</ol></details></th>
+const Change = ({ m }: { m: Moved }) => <>{m.rows.map((r, i) => {
+  const [same, before, after] = split(r.before, r.after)
+  return <tr key={r.what} className={i ? 'and' : undefined}>
+    <th scope="row">{i === 0 && <b>{m.title}</b>}<span>{r.what}</span>{i === m.rows.length - 1 && <><By found={m.found} /><details><summary>Shortest way to see it</summary><ol>{m.steps.map((s, n) => <li key={n}>{s}</li>)}</ol></details></>}</th>
     <td><Amount same={same} own={before} /></td><td><Amount same={same} own={after} /></td>
   </tr>
-}
+})}</>
 const Two = ({ about, first, from, to, children }: { about: string; first: string; from: string; to: string; children: ReactNode }) => <table className="moved"><caption className="visually-hidden">{about}</caption>
   <thead><tr><th scope="col">{first}</th><th scope="col">Release {from}</th><th scope="col">Release {to}</th></tr></thead><tbody>{children}</tbody></table>
 
@@ -24,7 +24,7 @@ function Pair({ r, from, to }: { r: Read; from: string; to: string }) {
   return <>
     <div className="notes"><div><h4>Do the books balance?</h4>{r.books.map((b) => <p key={b}>{b}</p>)}</div>
       {r.quiet.length > 0 && <div><h4>Whose money changes?</h4>{r.quiet.map((q) => <p key={q}>{q}</p>)}</div>}</div>
-    {r.moved.length > 0 && <Two about="Changed amounts on both releases" first="Whose money changes" from={from} to={to}>{r.moved.map((m) => <Change key={m.who + m.what} m={m} />)}</Two>}
+    {r.moved.length > 0 && <Two about="Changed amounts on both releases" first="Whose money changes" from={from} to={to}>{r.moved.map((m) => <Change key={m.title} m={m} />)}</Two>}
     {r.answers.length > 0 && <Two about="Actions answered differently by the two releases" first="Actions that get a different answer" from={from} to={to}>{byAction(r.answers).map((a) => <tr key={a.what}><th scope="row"><b>{a.what}</b><By found={a.found} /></th><td>{a.before}</td><td>{a.after}</td></tr>)}</Two>}
     <details className="rest"><summary>How it was checked</summary>{[...r.summary, ...r.rest].map((l) => <p key={l}>{l}</p>)}</details>
   </>

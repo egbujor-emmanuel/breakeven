@@ -190,7 +190,7 @@ test('a whole round on the real chain code', async (t) => {
     for (const u of quiet) assert.equal(pay[u], 0)
   })
   const start: Collection = { round: round - 1, lists: [], reports: [], fixed: [] },
-    after = await catchUp(start, { net: v, netuid: NET, to: round, code: async () => v603, seconds: 100 })
+    after = await catchUp(start, { net: v, netuid: NET, to: round, code: async () => v603, releases: async () => [], seconds: 100 })
   await t.test('every sound list the chain opened joins the collection, with the miner it came from', () => {
     assert.deepEqual(after, {
       round,
@@ -235,7 +235,7 @@ test('a whole round on the real chain code', async (t) => {
       until(c, closeTime(next) + 12)
       await drand(c, closes(next))
       settled(c, next)
-      const o = { net: v, netuid: NET, to: next, code: async () => v603, seconds: 100 },
+      const o = { net: v, netuid: NET, to: next, code: async () => v603, releases: async () => [], seconds: 100 },
         always = await catchUp(after, o),
         fresh = await catchUp(start, { ...o, players: 1 })
       assert.equal(always.round, next)

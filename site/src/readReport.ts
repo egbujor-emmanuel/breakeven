@@ -1,5 +1,6 @@
 /** Reads the saved one-page report, so the page can set the two releases side by side. The report stays the source. */
-export interface Moved { who: string; what: string; by: string; more: boolean; before: string; after: string; found: Found | null; steps: string[]; why: string | null }
+/** `title`: what happened to somebody, in one sentence. `rows`: the amounts that came out different, one or several. */
+export interface Moved { title: string; rows: { what: string; before: string; after: string }[]; found: Found | null; steps: string[] }
 /** The miner whose list showed it, and the round it came from. */
 export interface Found { miner: string; round: number }
 export interface Answer { what: string; before: string; after: string; found: Found | null }
@@ -7,7 +8,8 @@ export interface Read { verdict: string; summary: string[]; books: string[]; qui
 
 const MOVED = /^\s{2}(.+?) ends with (.+?) (less|more): (.+), (\S+) -> (\S+)\.(?: Found by miner (\w+), round (\d+)\.)? Shortest way to see it:$/
 const ANSWER = /^\s{2}(.+): was "(.+)", now "(.+?)"(?: \(found by miner (\w+), round (\d+)\))?$/, ABOUT_ANSWERS = 'Actions that now get a different answer:'
-const STEP = /^\s{4}\d+\. (.+)$/, WHY = /^\s{4}Why: (.+)$/, ABOUT_BOOKS = 'Do the books balance on the new release?', ABOUT_MONEY = 'Whose money changes?'
+const TURNED = /^\s{2}(.+? (?:is (?:refused|allowed) step \d+, .+?|has the money in different places))\.(?: Found by miner (\w+), round (\d+)\.)? Shortest way to see it:$/
+const STEP = /^\s{4}\d+\. (.+)$/, AFTER = /^\s{4}Afterwards, (.+): (\S+) -> (\S+)$/, ABOUT_BOOKS = 'Do the books balance on the new release?', ABOUT_MONEY = 'Whose money changes?'
 
 const foundBy = (miner?: string, round?: string): Found | null => (miner && round ? { miner, round: Number(round) } : null)
 
@@ -23,11 +25,13 @@ export function readReport(text: string): Read {
     if (a) return { r: { ...r, answers: [...r.answers, { what: a[1]!, before: a[2]!, after: a[3]!, found: foundBy(a[4], a[5]) }] }, part }
     if (part === 'answers') return { r: { ...r, rest: [...r.rest, line.trim()] }, part: 'rest' }
     const m = part === 'quiet' ? MOVED.exec(line) : null
-    if (m) return { r: { ...r, moved: [...r.moved, { who: m[1]!, by: m[2]!, more: m[3] === 'more', what: m[4]!, before: m[5]!, after: m[6]!, found: foundBy(m[7], m[8]), steps: [], why: null }] }, part }
+    if (m) return { r: { ...r, moved: [...r.moved, { title: `${m[1]} ends with ${m[2]} ${m[3]}`, rows: [{ what: m[4]!, before: m[5]!, after: m[6]! }], found: foundBy(m[7], m[8]), steps: [] }] }, part }
+    const t = part === 'quiet' ? TURNED.exec(line) : null
+    if (t) return { r: { ...r, moved: [...r.moved, { title: t[1]!, rows: [], found: foundBy(t[2], t[3]), steps: [] }] }, part }
     const s = part === 'quiet' ? STEP.exec(line) : null, last = r.moved.at(-1)
     if (s && last) return { r: { ...r, moved: [...r.moved.slice(0, -1), { ...last, steps: [...last.steps, s[1]!] }] }, part }
-    const w = part === 'quiet' ? WHY.exec(line) : null
-    if (w && last) return { r: { ...r, moved: [...r.moved.slice(0, -1), { ...last, why: w[1]! }] }, part }
+    const w = part === 'quiet' ? AFTER.exec(line) : null
+    if (w && last) return { r: { ...r, moved: [...r.moved.slice(0, -1), { ...last, rows: [...last.rows, { what: w[1]!, before: w[2]!, after: w[3]! }] }] }, part }
     return { r: { ...r, [part]: [...r[part], line.trim()] }, part }
   }, { r: empty, part: 'summary' }).r
 }

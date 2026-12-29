@@ -10,3 +10,8 @@ export const openRound = (now = Date.now() / 1000): number => Math.floor((roundA
  *  A validator that is early, late or new therefore sees exactly the same entries. */
 export const GRACE = 240
 export const readTime = (k: number): number => closeTime(k) + GRACE
+/** Seconds. Validators read the last round in the first minutes of the next one, so miners leave those free. An entry sent in them counts as sent at their end: rushing wins nothing. */
+export const QUIET = 600
+/** Two rules came while subnet 809 was running: rushing wins nothing, and dropped lists are remembered (collection.ts). Its older rounds are worked out by the rules they were scored under. */
+const SINCE = 19590
+export const newRules = (netuid: number, round: number): boolean => netuid !== 809 || round >= SINCE

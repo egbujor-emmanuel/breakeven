@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { setTimeout as rest } from 'node:timers/promises'
-import { openRound, readTime } from './clock.ts'
+import { closeTime, openRound, readTime } from './clock.ts'
 import { folder, PRIVATE, save, say } from './disk.ts'
 import { hotkey } from './keys.ts'
 import { live, type Net } from './net.ts'
@@ -13,7 +13,7 @@ import { publicRecord, vote } from './validator.ts'
 /** Seconds. SETTLE: wait after the reading block, so every node agrees on it. */
 const SETTLE = 36,
   PAUSE = 30,
-  VOTES = 4
+  SLOWEST = 10
 
 async function settle(net: Net, netuid: number, round: number, me: Uint8Array, players?: number): Promise<void> {
   const w = await work(net, netuid, round, players)
@@ -21,9 +21,9 @@ async function settle(net: Net, netuid: number, round: number, me: Uint8Array, p
   const { g, a } = w,
     shares = new Map(a.shares)
   let v = await vote(net, netuid, me, shares, g.owner)
-  for (let i = 1; v.answer !== 'ok' && i < VOTES; i++) {
+  for (let i = 1; v.answer !== 'ok' && Date.now() / 1000 < closeTime(round + 1); i++) {
     say('vote refused:', v.answer)
-    await rest(PAUSE * 1000 * i)
+    await rest(PAUSE * 1000 * Math.min(i, SLOWEST))
     v = await vote(net, netuid, me, shares, g.owner)
   }
   if (a.alarms.length)

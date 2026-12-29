@@ -2,7 +2,7 @@
 import type { Chain, Spec } from './chain.ts'
 import { LIMITS, type List } from './list.ts'
 import { compare, type Book, type Change, type Compared } from './release.ts'
-import { coins, exact, sayStep } from './words.ts'
+import { coins, exact, isMoney, purseName, sayStep } from './words.ts'
 
 export interface Named {
   name: string
@@ -16,8 +16,10 @@ export interface Finding {
   by?: string
   change: Change
   shortest: List
-  /** The first step the new release refuses and the old one allowed, if that is what makes the difference. */
-  refused?: number
+  /** Everything else of this person's that came out different by at least a tenth as much. Money that only sits somewhere else must never read as money lost. */
+  also: Change[]
+  /** The first step the two releases answer differently: refused now and allowed before, or the other way round. */
+  turned?: { step: number; now: 'refused' | 'allowed' }
 }
 export type Verdict = 'chain stops' | 'books off' | 'money moves' | 'same'
 export interface Report {
@@ -88,10 +90,10 @@ export function report(
 ): Report {
   const idle = compare(world, a, b, IDLE),
     rows = lists.map((n, i) => ({ ...n, ...played[i]! })),
-    drift = size(diff(biggest(idle.changes) ?? { who: '', what: '', before: 0n, after: 0n }))
+    drift = size(diff(biggest(idle.changes.filter((c) => isMoney(c.what))) ?? { who: '', what: '', before: 0n, after: 0n }))
   const real = rows
     .flatMap((r) => {
-      const top = biggest(r.changes)
+      const top = biggest(r.changes.filter((c) => isMoney(c.what)))
       return top && size(diff(top)) > drift * ABOVE_DRIFT ? [{ r, top }] : []
     })
     .sort((x, y) => (size(diff(y.top)) > size(diff(x.top)) ? 1 : -1))
@@ -119,13 +121,17 @@ export function report(
     if (told.has(kind)) continue // the same cause, seen again by another list
     told.add(kind)
     const seen = compare(world, a, b, short),
-      refused = seen.answers.find((x) => x.before === 'ok')?.step
+      change = at(seen.changes)!,
+      turned = seen.answers.find((x) => (x.before === 'ok') !== (x.after === 'ok'))
     found.push({
       name: easy.name,
       by: easy.by,
       shortest: short,
-      change: at(seen.changes)!,
-      ...(refused === undefined ? {} : { refused }),
+      change,
+      also: seen.changes
+        .filter((c) => c !== change && c.who === change.who && isMoney(c.what) && size(diff(c)) * 10n >= size(diff(change)))
+        .sort((x, y) => (size(diff(y)) > size(diff(x)) ? 1 : -1)),
+      ...(turned ? { turned: { step: turned.step, now: turned.after === 'ok' ? 'allowed' : 'refused' } } : {}),
     })
   }
   const A = actions(a),
@@ -153,8 +159,17 @@ export interface Side {
 const plural = (n: number, w: string): string => `${n} ${w}${n === 1 ? '' : 's'}`,
   bookName = (b: string): string =>
     ({ coins: 'wallet coins', stake: 'staked TAO' })[b] ?? b.replace('subnet', 'subnet ')
-const money = (c: Change): string =>
-  c.what === 'coins' ? 'TAO in the wallet' : c.what.replace(/ with (.*)_h[a-z0-9]$/, ' with $1')
+const money = (c: Change): string => purseName(c.what)
+/** What happened to somebody, in one sentence. Only an amount that changed alone is told as more or less. */
+function told(f: Finding): string {
+  const who = f.change.who === 'Pool' ? 'A pool' : f.change.who,
+    d = diff(f.change),
+    { turned } = f
+  if (turned)
+    return `${who} is ${turned.now} step ${turned.step + 1}, which the old release ${turned.now === 'refused' ? 'allowed' : 'refused'}.`
+  if (f.also.length) return `${who} has the money in different places.`
+  return `${who} ends with ${exact(d)} ${d < 0n ? 'less' : 'more'}: ${money(f.change)}, ${coins(f.change.before)} -> ${coins(f.change.after)}.`
+}
 export const HEADLINE: Record<Verdict, string> = {
   'chain stops': 'ASK FIRST. The new release stops the chain.',
   'books off': 'ASK FIRST. On the new release the money does not add up.',
@@ -205,13 +220,11 @@ export function page(r: Report, from: Side, to: Side, seconds: number, spec: Spe
           : '  Nothing could be compared.',
     )
   for (const f of r.found) {
-    const d = diff(f.change)
-    say(
-      `  ${f.change.who === 'Pool' ? 'A pool' : f.change.who} ends with ${exact(d)} ${d < 0n ? 'less' : 'more'}: ${money(f.change)}, ${coins(f.change.before)} -> ${coins(f.change.after)}.${f.by ? ` Found by ${f.by}.` : ''} Shortest way to see it:`,
-    )
+    say(`  ${told(f)}${f.by ? ` Found by ${f.by}.` : ''} Shortest way to see it:`)
     f.shortest.forEach((s, i) => say(`    ${i + 1}. ${sayStep(s, spec)}`))
-    if (f.refused !== undefined)
-      say(`    Why: the new release refuses step ${f.refused + 1}, which the old one allowed, so it does not happen.`)
+    if (f.turned || f.also.length)
+      for (const c of [f.change, ...f.also])
+        say(`    Afterwards, ${money(c)}: ${coins(c.before)} -> ${coins(c.after)}`)
   }
   const other = r.rows.filter((x) => x.answers.length)
   if (other.length) {

@@ -49,8 +49,8 @@ This is the jackpot and the danger. The list must not become a public recipe.
 
 1. The miner runs the same free engine locally, so it knows first. Its program keeps the list in a private file and never sends it as an ordinary entry, because the chain opens those to everybody.
 2. It puts only a fingerprint of the list, the miner's name and a secret number into its next entry. The chain records who had it and when.
-3. The miner tells the Bittensor team in private. That is the only way to earn: nothing is paid until a release fixes it.
-4. When a release does, the miner's program opens the list. Every validator plays it on the code that ran before and on the code that runs now. If it broke the first, no longer breaks the second, and was locked in before the fixed code was built, it earns half that round. Each release pays one such find. No one has to be trusted, including us.
+3. The miner tells the Bittensor team in private. The software cannot check that they did; what it checks is that a release fixed it, and nothing is paid before then.
+4. When a release does, the miner's program opens the list. Every validator plays it on the code that ran before and on the code that runs now. If it broke the first, no longer breaks the second, and was locked in before the fixed code was built, it earns half that round. Only the first official release that fixes a list pays for it, and each release pays one such find. No one has to be trusted, including us.
 
 A list that breaks the real code and is sent open anyway earns nothing, and the validator leaves it out of every record it writes. The chain has already shown it by then; no software can undo that, which is why the miner's program refuses to send it.
 
@@ -62,7 +62,7 @@ Checked against history: between v507 and v508 it finds the team's own 16 Decemb
 
 The lists come from strangers and this may be a keyholder's own computer, so they only ever run inside the same locked-down players the validator uses.
 
-The code is public on GitHub before the proposal. Never say nobody could have looked earlier.
+The code is already public on GitHub before the proposal, so a comparison can start earlier than the proposal.
 
 ## 6. The money rules
 
@@ -84,14 +84,13 @@ All read from the chain's own state after every block.
 | `corpus/` | The collection the subnet starts from; one command runs them against any release |
 | `evidence/` | Every public number, with the file it comes from |
 
-## 8. What must be true before we submit
+## 8. What has to stay true
 
 - The crowd-versus-tool contest is published whichever way it goes.
 - The same list gives the same answer on two different machines and in a browser.
 - The team's own past bug (fixed by #3490) is caught on the old release, and the same list passes on the new one.
 - Every attack in section 4 has a named test.
 - A live test network subnet with at least one validator and several miners, scored by this mechanism.
-- An outside check: the collection offered to the Bittensor team as a regression pack.
 - The miners' lists show something on a real release that our own lists did not.
 
 ## 9. Who pays when emissions stop
@@ -101,5 +100,5 @@ Teams that build chains on the same kit (Substrate) ship upgrades that move mone
 ## 10. Safety of the people running it
 
 - No list contains a program. Validators never run a stranger's code.
-- Lists are played in separate processes, as many as the computer has spare cores for. They cannot read a key, write a file or start a program (`subnet/test/sandbox.test.ts`).
+- Lists are played in separate processes, as many as the computer has spare cores for. They cannot read a key, write a file, start a program or reach the network (`subnet/test/sandbox.test.ts`).
 - The site never asks for a wallet.

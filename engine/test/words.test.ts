@@ -48,6 +48,16 @@ test('everything to the root network leaves nothing on the other subnets', () =>
     [],
   )
 })
+test('odd values never stop the page: they are shown as the chain names them', () => {
+  const odd = [
+    ['Dave', 'balances.transferAllowDeath', '@Bob', '@Alice'],
+    ['Dave', ['lending.openBuyLong'], 2, 12000000000, 30000000000, '@Dave_hk', 0],
+    ['Dave', 'subtensorModule.addStake'],
+    ['Dave', 'nothing'],
+    ['Dave', null, [[null]]],
+  ] as any[]
+  for (const s of odd) assert.match(sayStep(s), /^Dave: /)
+})
 test('a price limit is the most paid, and nothing happens above it', () => {
   const s = ['Dave', 'subtensorModule.addStakeLimit', '@Dave_hk', 2, '5000000000', '1', true] as const
   assert.equal(sayStep(s), 'Dave stakes up to 5 TAO on subnet 2 with Dave, at a price of 0.000000001 or less')

@@ -39,6 +39,13 @@ export async function replay(r: ReturnType<typeof publicRecord>, seconds: number
     check('the record holds the public collection as it was', false)
     return done
   }
+  if (!r.drand.randomness) {
+    check(
+      'no random number reached the chain in time, so nobody was paid',
+      !r.entries.length && !r.paid.length && isDeepStrictEqual(r.vote.uids, [r.owner]),
+    )
+    return done
+  }
   if (
     !check(
       `random number ${r.drand.round} was signed by drand`,
@@ -62,6 +69,7 @@ export async function replay(r: ReturnType<typeof publicRecord>, seconds: number
         tries: r.tries,
         code: live!,
         known: known.map((k) => ('list' in k ? k.list : k)),
+        dropped: r.dropped ?? [],
         entries: r.entries.map((e) => ({ miner: e.uid, block: e.block, index: e.index, lists: e.lists })),
         release: next ? { old: live!, new: next } : null,
         found: finder ? { miner: finder.uid } : null,

@@ -5,9 +5,10 @@ import fs from 'node:fs'
 import { makeWorld } from '../src/world.ts'
 import { judge, onReal, PATIENCE } from '../src/judge.ts'
 import { LOOP_LIMIT } from '../src/runtime.ts'
-import { play, type List } from '../src/list.ts'
+import { lengthOf, play, type List } from '../src/list.ts'
 import { compare } from '../src/release.ts'
 import { Hideout } from '../src/planted.ts'
+import { BUDGET, TURNS } from '../../subnet/src/entry.ts'
 import { spec as load, wasm } from './kit.ts'
 const spec = await load('v603'),
   world = makeWorld(spec, true),
@@ -28,6 +29,10 @@ test('ordinary lists use a small part of the limit', () => {
     }),
   )
   assert.ok(most * 5 < LOOP_LIMIT, `${most} turns in one block`)
+})
+test('an entry of ordinary lists stays far below what one entry may make the chain work', () => {
+  const heaviest = Math.max(...lists.map((l) => onReal(world, l).work / lengthOf(l)))
+  assert.ok(heaviest * BUDGET * 4 < TURNS, `${Math.round(heaviest)} turns a block`)
 })
 test('the same list always takes exactly the same work', () =>
   assert.equal(onReal(world, lists[0]!).work, onReal(world, lists[0]!).work))

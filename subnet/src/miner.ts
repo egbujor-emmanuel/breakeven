@@ -3,7 +3,7 @@ import type { Spec } from '../../engine/src/chain.ts'
 import type { Chain } from '../../engine/src/chain.ts'
 import { callOf, checkList, lengthOf, type List } from '../../engine/src/list.ts'
 import { fair } from '../../engine/src/judge.ts'
-import { closes, closeTime, openRound, STEP } from './clock.ts'
+import { closes, closeTime, openRound, QUIET, STEP } from './clock.ts'
 import { BUDGET, locked, MAX_LISTS } from './entry.ts'
 import type { Net } from './net.ts'
 import type { Opening, Sealing } from './reports.ts'
@@ -44,7 +44,7 @@ export async function sendEntry(
   lists: readonly List[],
   now = Date.now() / 1000,
   notes: readonly (Sealing | Opening)[] = [],
-): Promise<{ round: number; answer: string; bytes: number }> {
+): Promise<{ round: number; answer: string; bytes: number; notes: readonly (Sealing | Opening)[] }> {
   const round = openRound(now),
     left = closeTime(round) - now
   if (left > STEP * 3 - QUIET)
@@ -55,9 +55,9 @@ export async function sendEntry(
     fields = boxes.map((encrypted) => ({ TimelockEncrypted: { encrypted, revealRound: closes(round) } }))
   return {
     round,
+    notes: about,
     bytes: boxes.reduce((n, b) => n + (b.length - 2) / 2, 0),
     answer: await net.send('commitments', 'setCommitment', netuid, { fields }),
   }
 }
-export const QUIET = 600,
-  LATEST = 60
+const LATEST = 60

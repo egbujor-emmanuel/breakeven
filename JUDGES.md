@@ -1,5 +1,7 @@
 # Five minutes
 
+The first four steps need only a browser. For the rest, have Node 24 and run `npm install` and `npm run releases` first (about 100 MB).
+
 | Time | Do this | What it shows |
 |---|---|---|
 | 0:00 | Open [the site](https://breakeven-subnet.pages.dev) and press "Play the list" | About 30 coins vanish, and the letter V rises by that amount. That is Bittensor's real code with one instruction changed |

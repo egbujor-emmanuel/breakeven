@@ -7,18 +7,19 @@ const DIR = new URL('../public/reports/', import.meta.url), read = (f: string) =
 
 test('no line of any saved report is lost', () => {
   for (const f of fs.readdirSync(DIR)) {
-    const text = read(f), r = readReport(text), kept = [r.verdict, ...r.summary, ...r.books, ...r.quiet, ...r.rest].length + r.answers.length + (r.answers.length ? 1 : 0) + r.moved.reduce((n, m) => n + 1 + m.steps.length + (m.why ? 1 : 0), 0)
+    const text = read(f), r = readReport(text), kept = [r.verdict, ...r.summary, ...r.books, ...r.quiet, ...r.rest].length + r.answers.length + (r.answers.length ? 1 : 0) + r.moved.reduce((n, m) => n + 1 + m.steps.length + (m.rows.length > 1 ? m.rows.length : 0), 0)
     const lines = text.split('\n').slice(1).filter((l) => l.trim() && !/^(Do the books|Whose money)/.test(l)).length
     assert.equal(kept, lines, f)
   }
 })
-test('a changed balance keeps its two amounts, its size, who found it and the way to see it', () => {
+test('a refused loan is told as one, with every amount that moved, who found it and the way to see it', () => {
   const [loan, , fee] = readReport(read('v600-v601.txt')).moved
-  assert.match(loan!.why!, /refuses step 2/); assert.equal(fee!.why, null)
-  assert.deepEqual({ ...loan, steps: loan!.steps.length, why: null }, { why: null, who: 'Dave', what: 'bought long on subnet 2, collateral', by: '30.174929065', more: false, before: '30.174929065', after: '0', found: { miner: '5HEBHz', round: 19571 }, steps: 2 })
-  assert.equal(fee!.before, '997,097.503534467')
+  assert.deepEqual({ ...loan, steps: loan!.steps.length }, { title: 'Dave is refused step 2, which the old release allowed', rows: [
+    { what: 'coins held in a loan on subnet 2', before: '30.174929065', after: '0' }, { what: 'stake on subnet 2 with Dave', before: '294.775798503', after: '324.775798503' }, { what: 'TAO borrowed on subnet 2', before: '12', after: '0' },
+  ], found: { miner: '5HEBHz', round: 19571 }, steps: 2 })
+  assert.deepEqual([fee!.title, fee!.rows.length, fee!.rows[0]!.before], ['Dave ends with 0.00016625 less', 1, '997,097.503534467'])
   const ours = readReport('a -> b\nv\n\nWhose money changes?\n  Dave ends with 1 less: TAO in the wallet, 2 -> 1. Shortest way to see it:\n    1. Dave stakes\n').moved[0]
-  assert.deepEqual([ours!.after, ours!.found, ours!.steps], ['1', null, ['Dave stakes']])
+  assert.deepEqual([ours!.rows[0]!.after, ours!.found, ours!.steps], ['1', null, ['Dave stakes']])
 })
 test('an action the new release refuses is told once, with every reason', () => {
   const rows = byAction(readReport(read('v600-v601.txt')).answers)

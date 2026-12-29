@@ -10,6 +10,7 @@ const refused: [string, unknown, RegExp][] = [
   ['a program instead of a list', 'while(true){}', /at least one step/],
   ['an empty list', [], /at least one step/],
   ['an action that does not exist', [['Eve', 'subtensorModule.steal', 1]], /no action called/],
+  ['an action written as a list, which the plain words could not read', [['Eve', ['balances.transferAll'], '@Bob', false]], /no action called/],
   ['a built-in object name as an action', [['Eve', 'subtensorModule.constructor']], /no action called/],
   ['the admin key', [['Eve', 'sudo.sudo', null]], /no action called/],
   ['the admin person', [['Admin', 'balances.burn', 1, false]], /nobody here is called/],

@@ -19,7 +19,8 @@
     "file": "evidence/releases/v600-v601.txt",
     "contains": [
       "Books balance",
-      "collateral, 30.174929065 -> 0. Found by miner 5HEBHz, round 19571",
+      "Dave is refused step 2, which the old release allowed. Found by miner 5HEBHz, round 19571",
+      "coins held in a loan on subnet 2: 30.174929065 -> 0",
       "was \"ok\", now \"lending.CoverageNotMet\"",
       "Alice ends with 0.000275 more",
       "Dave ends with 0.00016625 less"
@@ -29,7 +30,7 @@
     "claim": "The lists we started with missed the refused loan on 600 to 601",
     "file": "evidence/releases/v600-v601-our-lists-only.txt",
     "contains": ["Books balance"],
-    "missing": ["collateral, 30.174929065", "CoverageNotMet"]
+    "missing": ["30.174929065", "CoverageNotMet"]
   },
   {
     "claim": "Playing all 189 lists took under five minutes on the small laptop that runs the subnet",

@@ -17,9 +17,9 @@ Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong compar
 | **[Watch the film](https://github.com/egbujor-emmanuel/breakeven/releases/tag/film)** | 2 minutes 49 seconds: the problem, the answer, and how a keyholder and a miner use it |
 | **[Five-minute tour](JUDGES.md)** | What to press and what it shows, minute by minute |
 | **[Run a miner](subnet/README.md)** | One command, no server, no open port |
-| **[Public check](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl)** | GitHub's computers work rounds out again from the chain alone and write down whether our vote was right |
+| **[Public check](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl)** | GitHub's computers work our rounds out again from what is on the chain, starting from the lists the subnet began with, and write down whether our vote was right |
 | **[Pitch deck](deck/breakeven.pdf)** | Nine slides |
-| **[Round records](evidence/testnet/rounds)** | Every scored round of subnet 809, ready to be worked out again |
+| **[Round records](evidence/testnet/rounds)** | Rounds of subnet 809 since 19571, each ready to be worked out again |
 
 [![Demo film, 2 minutes 49 seconds](docs/images/film.png)](https://github.com/egbujor-emmanuel/breakeven/releases/download/film/breakeven.mp4)
 
@@ -42,7 +42,7 @@ npm run check
 | Command | What you see |
 |---|---|
 | `npm run releases` | Seven official releases, each checked against the Bittensor team's published fingerprint |
-| `npm run check` | Our last finished round, worked out again from the chain alone and compared with the vote our validator cast. It takes nothing from us |
+| `npm run check` | Our last finished round: entries and vote read from the chain, scored again on your machine, and compared. It starts from the copy of the collection that ships with this code; `npm run check -- --from-start` rebuilds that from the chain too, and takes longer |
 | `npm run compare -- runtimes/v600.wasm runtimes/v601.wasm` | The one page: whose money changes, by how much, the shortest list of actions that shows it, and whether the books balance |
 | `npm run replay -- evidence/testnet/rounds/19571.json` | One round scored again from its public record |
 | `npm test` | Every test, including a whole round played on Bittensor's own code |
@@ -59,7 +59,7 @@ npm run check
 | Playing 189 lists on two releases | 248 seconds on a small laptop that was also running the subnet | [v602-v603.txt](evidence/releases/v602-v603.txt) |
 | Each extra miner | About 23 seconds more for a validator in a 90-minute round | [evidence/scale](evidence/scale/README.md) |
 | Browser and Node | The same list ends in the same state, to the last bit | [same-answer.txt](evidence/browser/same-answer.txt) |
-| Time a release waits before it goes live | 22 minutes in the middle, over 11 releases | [signing-window.txt](evidence/releases/signing-window.txt) |
+| Time a release waits before it goes live | 22 minutes in the middle, over 11 releases. A twelfth, v500, was replaced before it was signed and is not counted | [signing-window.txt](evidence/releases/signing-window.txt) |
 | Tests | 159 pass, 0 fail, on GitHub's computers | [github.txt](evidence/tests/github.txt) |
 | Site audit (Lighthouse, phone) | 100 for accessibility, best practices, SEO and agentic browsing | [lighthouse.json](evidence/site/lighthouse.json) |
 
@@ -110,7 +110,7 @@ flowchart LR
 4. **The first list to catch a mistake is paid.** Up to 40 mistakes are hidden, and the first 8 that somebody catches pay one eighth each. A mistake the public collection already catches pays nobody. A share nobody earned is burned.
 5. **Every sound list joins the collection**, up to 200 lists. `npm run compare` plays the whole collection on every new release, and names the miner behind each find.
 6. **A release waiting to be signed pays more.** The first lists to show more trouble in it than the collection does share up to half the round.
-7. **A list that breaks today's code is never sent open.** The miner locks in its fingerprint, tells the Bittensor team in private, and is paid half a round once a release has fixed it.
+7. **A list that breaks today's code is never sent open.** The miner locks in its fingerprint instead. Nothing is paid until an official release fixes the mistake, so the way to earn is to tell the Bittensor team in private. The first release that fixes it pays the miner half a round, once.
 
 ![Eight rounds of 40 hidden mistakes. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
 
@@ -144,7 +144,7 @@ The specialists caught 22 that the general tool missed, and missed none that it 
 ## Safe to run
 
 - **A list contains no code.** Anything outside a small set of plain values is refused before the chain sees it.
-- **Lists are played by separate processes** that can read no key, write no file and start no program. The program that decides the pay never runs a list.
+- **Lists are played by separate processes** that can read no key, write no file, start no program and reach no network. The program that decides the pay never runs a list.
 - **A list that breaks the real code stays on the miner's computer.** Only its fingerprint is sent until a release has fixed it, and the validator leaves such a list out of every record it writes.
 
 [THREAT_MODEL.md](THREAT_MODEL.md) names the test behind each of these.
@@ -158,7 +158,7 @@ Emissions pay miners to build the collection, and the people who sign Bittensor'
 | Criterion | Weight | Where to see it |
 |---|---|---|
 | Incentive mechanism | 30 | [How the subnet works](#how-the-subnet-works), and every attack with its test in [THREAT_MODEL.md](THREAT_MODEL.md) |
-| Technical execution | 25 | `npm run check` scores a real round from the chain alone. [Every part of Bittensor it uses](#every-part-of-bittensor-it-uses) |
+| Technical execution | 25 | `npm run check` scores a real round again on your machine and compares it with our vote. [Every part of Bittensor it uses](#every-part-of-bittensor-it-uses) |
 | Market relevance | 15 | [What it found in Bittensor's own history](#what-it-found-in-bittensors-own-history) |
 | Suitability for Bittensor | 10 | [Does knowing the chain pay?](#does-knowing-the-chain-pay) |
 | Scalability and economics | 10 | [Measured](#measured), [evidence/scale](evidence/scale/README.md) |

@@ -6,20 +6,20 @@ When Bittensor changes the code that holds people's money, does the money still 
 ## Overview
 Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong comparison in the new code, his 30 coins never return, and nobody notices until somebody tries exactly that.
 
-Bittensor published 13 releases in the first four weeks of December 2026. Each goes live once two of three keyholders sign, and over 11 recent releases the middle wait was 22 minutes. Nobody can work out by hand, in that time, whose money the new code changes.
+Bittensor published 13 releases in the first four weeks of December 2026. Each goes live once two of three keyholders sign, and over 11 recent releases the middle wait was 22 minutes (a twelfth, v500, was replaced before it was signed). Nobody can work out by hand, in that time, whose money the new code changes.
 
 Breakeven plays the same money actions on the old release and the new one, on a private copy running Bittensor's real released code. It names everyone who ends up with a different amount, gives the shortest list of actions that shows it, and says whether the books balance.
 
 The lists of actions come from miners on our subnet. They lock short lists on the chain. A public random number then opens every entry and hides single mistakes in copies of the real code. The first list to catch a mistake earns its share, and every list joins the collection that checks each new release.
 
 ## Test network
-NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the four miners running today are ours. Round records: [evidence/testnet](evidence/testnet). GitHub's computers work rounds out again from the chain alone and compare them with our vote: [public record](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl).
+NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the four miners running today are ours. Round records: [evidence/testnet](evidence/testnet). GitHub's computers work our rounds out again from what is on the chain, starting from the lists the subnet began with, and compare them with our vote: [public record](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl).
 
 ## Against the criteria
 
 | Criterion | Weight | Where to look |
 |---|---|---|
-| Incentive mechanism | 30 | Entries are locked until a random number arrives, and the same number hides the mistakes, so nobody knows the answers early, including us. Each mistake pays once. Unearned shares are burned. Half the mistakes go where the collection has never been, so there is always something new to earn. A miner who finds a real break tells the Bittensor team in private and is paid half a round once a release fixes it. Every attack has a named test in [THREAT_MODEL.md](THREAT_MODEL.md) |
+| Incentive mechanism | 30 | Entries are locked until a random number arrives, and the same number hides the mistakes, so nobody knows the answers early, including us. Each mistake pays once. Unearned shares are burned. Half the mistakes go where the collection has never been, so there is always something new to earn. A miner who finds a real break is paid half a round by the first official release that fixes it, and nothing before that, so the way to earn is to tell the Bittensor team in private. Every attack has a named test in [THREAT_MODEL.md](THREAT_MODEL.md) |
 | Technical execution | 25 | Live on subnet 809. The chain itself opens entries and votes. Any validator can work the whole collection out from the chain and gets the same one. The engine runs Bittensor's released code in Node and in a browser. A full round is rehearsed on the real v603 code in the tests |
 | Market relevance | 15 | Every Bittensor release needs this answer before it is signed. The report on 507 to 508 shows the team's own December fix working. On 600 to 601, lists sent by miners on our subnet found that release's main money change, a loan that used to be allowed and is now refused; the lists we started with had missed it ([report](evidence/releases/v600-v601.txt)). The team had announced that change, and the miners are ours |
 | Suitability for Bittensor | 10 | Knowing the chain is what earns: with the same budget, four specialists we wrote caught 71 of 240 hidden mistakes and a general tool 49 ([evidence/contest-2](evidence/contest-2)). A subnet is a way to pay many people who each know one corner |

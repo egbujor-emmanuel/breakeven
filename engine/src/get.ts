@@ -4,6 +4,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
+import { blake2AsHex } from '@polkadot/util-crypto'
 import { unpack } from './cli.ts'
 /** Everything the tests, the saved reports and the site use. */
 export const NEEDED = ['v491', 'v507', 'v508', 'v600', 'v601', 'v602', 'v603'] as const
@@ -11,8 +12,11 @@ const FROM = 'https://github.com/RaoFoundation/subtensor/releases/download',
   BIG = 16 << 20,
   SECONDS = 240
 const sha = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex')
+/** The team never published this: no such release, or one without a fingerprint. Not the same as a bad connection. */
+export class Unpublished extends Error {}
 async function fetched(url: string): Promise<Uint8Array> {
   const r = await fetch(url, { signal: AbortSignal.timeout(SECONDS * 1000) })
+  if (r.status === 404) throw new Unpublished(`${url} does not exist`)
   if (!r.ok) throw new Error(`${url} answered ${r.status}`)
   const b = new Uint8Array(await r.arrayBuffer())
   if (b.length > BIG) throw new Error(`${url} is far larger than any release`)
@@ -37,7 +41,7 @@ export async function official(name: string, dir: string, from = FROM): Promise<
   const d = JSON.parse(new TextDecoder().decode(await fetched(`${from}/${name}/subtensor-digest.json`))),
     files = d.runtimes ?? d.info?.runtimes,
     sha256 = bare(d.sha256)
-  if (!sha256) throw new Error(`${name} was published without a fingerprint`)
+  if (!sha256) throw new Unpublished(`${name} was published without a fingerprint`)
   const out: Official = {
     name,
     version: Number(name.slice(1)),
@@ -56,7 +60,8 @@ export async function get(name: string, dir: string, from = FROM): Promise<'alre
     file = path.join(dir, `${name}.wasm`)
   if (fs.existsSync(file) && (!want.unpacked || sha(fs.readFileSync(file)) === want.unpacked)) return 'already here'
   const raw = await fetched(`${from}/${name}/subtensor.wasm`)
-  if (sha(raw) !== want.sha256) throw new Error(`${name} does not match the team's fingerprint, so it was not saved`)
+  if (sha(raw) !== want.sha256 || (want.onChain && blake2AsHex(raw, 256) !== `0x${want.onChain}`))
+    throw new Error(`${name} does not match the team's fingerprint, so it was not saved`)
   fs.writeFileSync(file + '.part', unpack(raw))
   fs.renameSync(file + '.part', file)
   return 'downloaded'

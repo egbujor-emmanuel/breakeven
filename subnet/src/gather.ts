@@ -1,6 +1,6 @@
 /** Reads one finished round from the chain. The chain opened the entries; nobody handed us anything. */
 import { createHash } from 'node:crypto'
-import { closes, closeTime, readTime } from './clock.ts'
+import { closes, closeTime, newRules, QUIET, readTime } from './clock.ts'
 import { HEAD, unpack } from './entry.ts'
 import { realPulse } from './lock.ts'
 import { blockAt, whole, type Net } from './net.ts'
@@ -8,11 +8,13 @@ import { blockAt, whole, type Net } from './net.ts'
 export interface Sent {
   uid: number
   hotkey: string
+  /** When it was sent, or the end of the quiet minutes if that is later. */
   block: number
   index: number
   lists: unknown[]
 }
 export interface Gathered {
+  /** Empty when the random number was not on the chain in time. The entries stay shut, and the round pays nobody. */
   number: string
   signature: string
   /** The block everything below was read at. */
@@ -39,17 +41,17 @@ export async function gather(net: Net, netuid: number, round: number): Promise<G
   const read = await blockAt(net, readTime(round))
   if (read === null) return null
   const then = (section: string, item: string, ...keys: unknown[]) => net.was(read, section, item, ...keys)
-  const p = await pulse(net, read, round)
-  if (!p) throw new Error('the random number was not on the chain in time, so this round pays nobody')
+  const p = await pulse(net, read, round),
+    soonest = newRules(netuid, round) ? await blockAt(net, closeTime(round - 1) + QUIET) : null
   const n = whole(await then('subtensorModule', 'subnetworkN', netuid)),
     ownerKey = await then('subtensorModule', 'subnetOwnerHotkey', netuid),
-    out: Gathered = { ...p, read, owner: -1, hotkeys: new Map(), entries: [], void: [] }
+    out: Gathered = { number: p?.number ?? '', signature: p?.signature ?? '', read, owner: -1, hotkeys: new Map(), entries: [], void: [] }
   const seats = await Promise.all(
     Array.from({ length: n }, async (_, uid) => {
       const hotkey = String(await then('subtensorModule', 'keys', netuid, uid)),
         opened = ((await then('commitments', 'revealedCommitments', netuid, hotkey)) ?? []) as [string, number][],
         boxes = opened.map(([h]) => bytes(h)).filter((b) => b.length > HEAD && Buffer.from(b).readUInt32LE(0) === round)
-      if (!boxes.length) return { uid, hotkey, sent: null }
+      if (!p || !boxes.length) return { uid, hotkey, sent: null }
       const block = whole(await then('commitments', 'lastCommitment', netuid, hotkey))
       return { uid, hotkey, sent: { boxes, block, late: (await net.madeAt(block)) >= closeTime(round) } }
     }),
@@ -60,13 +62,13 @@ export async function gather(net: Net, netuid: number, round: number): Promise<G
     if (!sent) continue
     try {
       if (sent.late) throw new Error('sent after the round closed')
-      out.entries.push({ uid, hotkey, block: sent.block, index: 0, lists: unpack(sent.boxes, round, hotkey) })
+      out.entries.push({ uid, hotkey, block: Math.max(sent.block, soonest ?? 0), index: 0, lists: unpack(sent.boxes, round, hotkey) })
     } catch (e: any) {
       out.void.push({ uid, why: String(e.message).slice(0, 200) })
     }
   }
   // Two entries in the same block: the public random number decides who counts as first.
-  const tie = (e: Sent) => sha(`${p.number}/${e.hotkey}`)
+  const tie = (e: Sent) => sha(`${out.number}/${e.hotkey}`)
   ;[...out.entries]
     .sort((a, b) => a.block - b.block || (tie(a) < tie(b) ? -1 : 1))
     .forEach((e, i) => {

@@ -26,6 +26,8 @@ function depth(text: string): number {
 }
 /** All the lists of an entry together. It keeps the work per miner the same however many lists they send, and rewards the short list. */
 export const BUDGET = 240
+/** And in loop turns of the real code: over four times what 240 of the heaviest ordinary blocks take, so only lists built to be slow reach it. */
+export const TURNS = 24_000_000
 export const HEAD = 14
 const SPACE = ROOM - HEAD
 /** Words every entry repeats. Both sides start from the same dictionary, so an entry only pays for what is new in it. Never change it: old entries need it. */

@@ -60,7 +60,11 @@ const round = (...entries: [string, unknown[]][]): Gathered => ({
   void: [],
 })
 const opening = (list: List = find) => ({ found: list, salt: SALT }),
-  proven = (c: Collection, g: Gathered, codes = history) => prove(c, g, codes, 100)
+  /** The releases the team has published in this story. 603 has the fix; so have the ones after it. */
+  LATER = [fixed, code(604, GOOD, closeTime(SEALED + 30)), code(605, GOOD, closeTime(SEALED + 60))],
+  releases = async (after: number, upTo: number) =>
+    LATER.filter((r) => r.version > after && r.version <= upTo && r.built !== null),
+  proven = (c: Collection, g: Gathered, codes = history) => prove(c, g, codes, releases, 100)
 
 test('a list counts as a find only if it broke the older code and no longer breaks the newer', async () => {
   const ask = (old: string, next: string, list: List) => alone(GOOD, 100, 'fixed', { old, new: next, list })
@@ -72,6 +76,17 @@ test('the miner who sealed a find before the fix is paid for it once', async () 
     paid = await proven(known(), g)
   assert.deepEqual(paid, { by: 'ann', reported: SEALED, round: NOW, version: 603, list: find })
   assert.equal(await proven(known({ fixed: [paid!] }), g), null, 'the same version never pays twice')
+  for (const next of LATER.slice(1)) {
+    const live = async (r: number) => (r < NOW - 1 ? faulty : next)
+    assert.equal(await proven(known({ fixed: [paid!] }), g, live), null, `paid on 603, so not again on ${next.version}`)
+    assert.equal((await proven(known(), g, live))?.version, 603, 'opened late, it still counts for the release that fixed it')
+  }
+})
+test('a seal made after the fix was built earns nothing, on that release or on any later one', async () => {
+  const late = known({ reports: [{ seal: sealOf(find, SALT, 'ann'), by: 'ann', round: SEALED + 2 }] }),
+    mine = round(['ann', [opening()]])
+  for (const next of LATER)
+    assert.equal(await proven(late, mine, async (r) => (r < NOW - 1 ? faulty : next)), null, next.name)
 })
 test('nobody else can take a find, and nobody can seal one after reading the fix', async () => {
   const mine = round(['ann', [opening()]])
@@ -81,7 +96,7 @@ test('nobody else can take a find, and nobody can seal one after reading the fix
   assert.equal(await proven(known({ reports: [late] }), mine), null, 'sealed after the fix was built')
   assert.equal(await proven(known(), mine, async () => faulty), null, 'nothing has been fixed yet')
   const nobody = async (r: number) => (r < NOW - 1 ? faulty : { ...fixed, built: null })
-  assert.equal(await proven(known(), mine, nobody), null, 'not an official release')
+  assert.equal(await prove(known(), mine, nobody, async () => [], 100), null, 'not an official release')
 })
 test('a proven find earns half the round, and seals and openings are never played or kept as lists', async () => {
   const seal = { report: sealOf(harmless, SALT, 'bob') },
@@ -126,6 +141,9 @@ test('a proven find earns half the round, and seals and openings are never playe
       )
     assert.ok(record(paid).includes('openBuyLong') || record(paid).includes('lending'))
     assert.ok(!record(null).includes('lending'), 'a list opened too early is not repeated in our record')
+    const unplayed = { ...a, void: [{ miner: 1, list: 1, why: 'the entry is longer than 240 blocks' }] },
+      kept = publicRecord(NOW, g, unplayed, { name: '', sha256: '', file: '' }, known(), { uids: [], values: [], answer: 'ok' })
+    assert.ok('sealed' in (kept.entries[0]!.lists[1] as object), 'a list nobody played to the end is not repeated either')
   } finally {
     team.stop()
   }
@@ -139,6 +157,9 @@ test("the miner's program sends the seal first, and the list only after a releas
   assert.deepEqual(await notes('ann', [f], chain(true), faulty, yes), [], 'the same version is still running')
   assert.deepEqual(await notes('ann', [f], chain(true), fixed, no), [], 'a new version that did not fix it')
   assert.deepEqual(await notes('ann', [f], chain(true), fixed, yes), [opening()])
+  const paid = { by: 'ann', reported: SEALED, round: NOW, version: 603, list: find }
+  assert.deepEqual(await notes('ann', [f], known({ fixed: [paid] }), LATER[1]!, yes), [], 'paid once, never opened again')
+  assert.deepEqual(await notes('ann', [{ ...f, opened: 3 }], chain(true), fixed, yes), [], 'not sent for ever')
 })
 test('only an exact seal or opening counts as one', () => {
   assert.ok(isSealing({ report: 'a'.repeat(64) }) && isOpening(opening()))

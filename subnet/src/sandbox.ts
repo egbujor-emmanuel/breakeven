@@ -1,19 +1,26 @@
-/** Starts players with nothing they could steal or damage: no keys, no environment, read-only access to the code they run. */
+/** Starts players with nothing they could steal or damage: no keys, no environment, no network, read-only access to the code they run. */
 import { spawn } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { List } from '../../engine/src/list.ts'
 import type { Do, Questions } from './player.ts'
+import { keptReach } from './reach.ts'
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url))),
   MAX_ANSWER = 8 << 20,
   ROOM = 700 * 2 ** 20,
   PLAYER = fileURLToPath(new URL('./player.ts', import.meta.url)),
   LOCKDOWN = new URL('./lockdown.ts', import.meta.url).href
-/** What a player needs to read. The rest of the folder stays shut, above all `private`, where lists that break the real chain are kept. */
-const READS = ['engine', 'subnet', 'node_modules', 'runtimes']
+/** What a player needs to read: the code it runs and the releases. The rest of the folder stays shut, above all `private`, where lists that break the real chain are kept. */
+const READS = ['engine/src', 'subnet/src', 'node_modules', 'engine/node_modules', 'subnet/node_modules', 'runtimes']
   .map((d) => path.join(ROOT, d, '*'))
-  .concat(path.join(ROOT, 'package.json'))
-  .map((f) => `--allow-fs-read=${f}`)
+  .concat(['.', 'engine', 'subnet'].map((d) => path.join(ROOT, d, 'package.json')))
+/** Windows gives these to every program that is started without them, so they are handed over empty. */
+const BLANK = 'HOMEDRIVE HOMEPATH LOGONSERVER PATH SYSTEMDRIVE TEMP USERDOMAIN USERNAME USERPROFILE WINDIR'.split(' '),
+  ENV =
+    process.platform === 'win32'
+      ? { SystemRoot: process.env.SystemRoot ?? '', ...Object.fromEntries(BLANK.map((k) => [k, ''])) }
+      : {}
 interface Waiting {
   done(v: any): void
   fail(e: Error): void
@@ -30,7 +37,8 @@ export function start(script: string): Process {
     process.execPath,
     [
       '--permission',
-      ...READS,
+      ...[...READS, script].map((f) => `--allow-fs-read=${f}`),
+      '--no-experimental-sqlite',
       '--max-old-space-size=1500',
       '--disable-warning=ExperimentalWarning',
       '--disable-sigusr1',
@@ -40,7 +48,7 @@ export function start(script: string): Process {
     ],
     {
       cwd: ROOT,
-      env: process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot ?? '' } : {},
+      env: ENV,
       stdio: ['pipe', 'pipe', 'pipe'],
     },
   )
@@ -133,6 +141,20 @@ export class Team {
         this.queue.shift()?.()
       }
     }
+  }
+  /** Where each of these lists goes in the code. That never changes for the same code, so it is worked out once and kept. A list that stops the player goes nowhere. */
+  async reach(lists: readonly List[]): Promise<number[][]> {
+    const ask = (list: List) =>
+      this.ask('felt', { list }).catch((x): number[] => {
+        if (x instanceof Fatal) return []
+        throw x
+      })
+    if (this.script !== PLAYER) return Promise.all(lists.map(ask))
+    const kept = keptReach(this.code),
+      texts = lists.map((l) => JSON.stringify(l)),
+      all = await Promise.all(lists.map(async (l, i) => kept.get(texts[i]!) ?? ask(l)))
+    kept.keep(new Map(texts.map((t, i) => [t, all[i]!])))
+    return all
   }
   async open(): Promise<number> {
     this.idle.push(await this.take())

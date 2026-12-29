@@ -9,11 +9,12 @@ for await (const line of createInterface({ input: process.stdin })) {
     (q.do === 'level' && dies(q.list, 'dies on the release'))
   )
     process.exit(9)
+  if ((q.lists ?? []).some((l: any) => dies(l, 'takes a while'))) await new Promise((r) => setTimeout(r, 700))
   const a = {
     open: { places: 4 },
     entry: q.lists?.map((list: any) => ({ list, felt: [0, 1, 2, 3] })),
     felt: [],
-    catch: { caught: true, truth: { work: 1, held: [] } },
+    catch: { caught: !dies(q.list, 'catches nothing'), truth: { work: 1, held: [] } },
     level: q.list?.[0]?.[0] === 'worse' ? 'books off' : 'same',
     name: { where: 'here', bug: 'a bug' },
   }[q.do as string]

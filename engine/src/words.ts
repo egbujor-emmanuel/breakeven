@@ -79,11 +79,33 @@ const SAY: Record<string, (a: Arg[]) => string> = {
 }
 export function sayStep(s: Step, spec?: Spec): string {
   if (s[0] === 'wait') return `wait ${s[1]} block${s[1] === 1 ? '' : 's'}`
-  const [name, action, ...args] = s as readonly [string, string, ...Arg[]],
-    [p, c] = action.split('.') as [string, string]
-  const known = SAY[action]
-  if (known) return `${who(name)} ${known(args)}`
+  const [name, called, ...args] = s as readonly [string, Arg, ...Arg[]],
+    action = typeof called === 'string' ? called : JSON.stringify(called),
+    [p = '', c = action] = action.split('.')
+  if (Object.hasOwn(SAY, action))
+    try {
+      return `${who(name)} ${SAY[action]!(args)}`
+    } catch {
+      // Values that do not fit the sentence are shown as they are. A stranger's list must never stop the page.
+    }
   const names: string[] = (spec?.api.tx[p] as any)?.[c]?.meta.args.map((a: any) => String(a.name)) ?? []
   return `${who(name)}: ${c.replace(/([A-Z])/g, ' $1').toLowerCase()} (${args.map((a, i) => (names[i] ? names[i] + ' ' : '') + (typeof a === 'string' ? a.replace(/^@/, '') : JSON.stringify(a))).join(', ')})`
 }
 export const say = (l: List, spec?: Spec): string[] => l.map((s) => sayStep(s, spec))
+
+/** Clocks and counters the chain keeps beside a loan. They are nobody's money. */
+const NOTES = /, (openedAt|chargeBy|interestBase|liftedAlpha)$|^short on subnet \d+, liftedTao$/
+export const isMoney = (what: string): boolean => !NOTES.test(what)
+const LOAN: Record<string, string> = {
+  'short collateral': 'TAO held in a loan',
+  'short q': 'coins borrowed',
+  'short proceeds': 'TAO from selling borrowed coins',
+  'long collateral': 'coins held in a loan',
+  'long liftedTao': 'TAO borrowed',
+}
+/** The names release.ts gives to what somebody holds, in plain words. */
+export function purseName(what: string): string {
+  const loan = /^(?:bought )?(short|long) (on subnet \d+), (\w+)$/.exec(what)
+  if (loan) return `${LOAN[`${loan[1]} ${loan[3]}`] ?? loan[3]} ${loan[2]}`
+  return what === 'coins' ? 'TAO in the wallet' : what.replace(/ with (.*)_h[a-z0-9]$/, ' with $1')
+}

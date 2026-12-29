@@ -28,23 +28,26 @@ export const listsIn = (file: string): List[] =>
 export const corpus = (): List[] => listsIn(path.join(ROOT, 'corpus/lists.json'))
 
 /** The collection as it stood after each of the last rounds. */
-const collections = (netuid: number): string => path.join(folder(netuid), 'collections'),
+const collections = (netuid: number, fromStart = false): string =>
+    path.join(folder(netuid), fromStart ? 'collections-from-start' : 'collections'),
   KEPT = 10
-/** The newest copy of the public collection that is not past `round`: this computer's own, or the one that comes with the code. Null if there is none. */
-export function newestCollection(netuid: number, round = Infinity): Collection | null {
-  const dir = collections(netuid),
+/** The newest copy of the public collection that is not past `round`: this computer's own, or the one that comes with the code. Null if there is none.
+ *  `fromStart`: only what this computer worked out from the chain since the subnet's first day. */
+export function newestCollection(netuid: number, round = Infinity, fromStart = false): Collection | null {
+  const dir = collections(netuid, fromStart),
     own = fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => Number(/^(\d+)\.json$/.exec(f)?.[1] ?? NaN)) : [],
     best = Math.max(-1, ...own.filter((r) => r <= round)),
     shipped = read<(Collection & { netuid: number }) | null>(path.join(ROOT, 'corpus/collection.json'), null)
-  if (shipped?.netuid === netuid && shipped.round <= round && shipped.round > best) {
+  if (!fromStart && shipped?.netuid === netuid && shipped.round <= round && shipped.round > best) {
     const { netuid: _, ...collection } = shipped
     return collection
   }
   return best < 0 ? null : read<Collection | null>(path.join(dir, `${best}.json`), null)
 }
-export function keepCollection(netuid: number, c: Collection): void {
-  save(path.join(collections(netuid), `${c.round}.json`), c)
-  fs.rmSync(path.join(collections(netuid), `${c.round - KEPT}.json`), { force: true })
+export function keepCollection(netuid: number, c: Collection, fromStart = false): void {
+  const dir = collections(netuid, fromStart)
+  save(path.join(dir, `${c.round}.json`), c)
+  fs.rmSync(path.join(dir, `${c.round - KEPT}.json`), { force: true })
 }
 
 /** The last round this computer sent an entry for. A miner that starts again must not swap a good entry for what a shorter search finds. */

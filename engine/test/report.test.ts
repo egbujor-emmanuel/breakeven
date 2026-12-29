@@ -1,9 +1,11 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { shortest, verdict } from '../src/report.ts'
+import { page, report, shortest, verdict } from '../src/report.ts'
 import { coins, sayStep } from '../src/words.ts'
 import type { Compared } from '../src/release.ts'
 import type { List } from '../src/list.ts'
+import { makeWorld } from '../src/world.ts'
+import { spec as load } from './kit.ts'
 const same: Compared = {
   outcome: 'both',
   why: null,
@@ -47,7 +49,7 @@ test('two waits left side by side become one', () => {
     ['wait', 8],
     ['Eve', 'a.z'],
   ]
-  const waited = (x: List) => x.reduce((n, s) => n + (s[0] === 'wait' ? s[1] : 0), 0)
+  const waited = (x: List) => x.reduce((n, s) => n + (s[0] === 'wait' ? Number(s[1]) : 0), 0)
   assert.deepEqual(
     shortest(l, (x) => x[0]?.[1] === 'a.x' && x.at(-1)?.[1] === 'a.z' && waited(x) >= 9),
     [
@@ -63,7 +65,7 @@ test('a wait that matters is halved until it no longer does', () => {
     ['wait', 32],
   ]
   assert.deepEqual(
-    shortest(l, (x) => x.some((s) => s[0] === 'wait' && s[1] >= 7)),
+    shortest(l, (x) => x.some((s) => s[0] === 'wait' && Number(s[1]) >= 7)),
     [['wait', 8]],
   )
 })
@@ -104,4 +106,28 @@ test('steps read as sentences, and unknown actions keep their own name', () => {
   )
   assert.equal(sayStep(['wait', 1]), 'wait 1 block')
   assert.equal(sayStep(['Eve', 'swap.somethingNew', 3]), 'Eve: something new (3)')
+})
+test('a loan that is now refused is told as a refusal, with everything that moved: the coins stay in the stake, nobody loses them', async () => {
+  const [a, b] = await Promise.all([load('v600'), load('v601')]),
+    side = (name: string) => ({ name, version: 0, sha256: '' }),
+    lists: { name: string; list: List }[] = [
+      {
+        name: 'the loan',
+        list: [
+          ['Dave', 'subtensorModule.lockStake', '@Dave_hk', 2, 9000000000],
+          ['Dave', 'lending.openBuyLong', 2, 12000000000, 30000000000, '@Dave_hk', 0],
+        ],
+      },
+      {
+        name: 'a fee',
+        list: [['Alice', 'subtensorModule.swapHotkeyV2', '@Alice_hk', '@Ferdie_h2', null, true]],
+      },
+    ],
+    text = page(report(makeWorld(a, true), a, b, lists), side('v600'), side('v601'), 1, b)
+  assert.match(text, /Dave is refused step 2, which the old release allowed\./)
+  assert.match(text, /Afterwards, stake on subnet 2 with Dave: 294\.775798503 -> 324\.775798503/)
+  assert.match(text, /Afterwards, coins held in a loan on subnet 2: 30\.174929065 -> 0/)
+  assert.match(text, /Afterwards, TAO borrowed on subnet 2: 12 -> 0/)
+  assert.doesNotMatch(text, /Dave ends with/)
+  assert.match(text, /Alice ends with 0\.000275 more: TAO in the wallet, /, 'one amount alone is still told in one line')
 })

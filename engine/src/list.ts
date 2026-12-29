@@ -62,13 +62,14 @@ export function checkList(spec: Spec, raw: unknown): List {
       continue
     }
     if (!isPerson(s[0])) fail(`nobody here is called ${s[0].slice(0, 40)}`)
-    const [pallet = '', call = '', ...more] = String(s[1]).split('.')
+    const action = typeof s[1] === 'string' ? s[1] : '',
+      [pallet = '', call = '', ...more] = action.split('.')
     if (more.length) fail('an action is written pallet.action')
     const f: any =
       (OPEN_PALLETS as readonly string[]).includes(pallet) && Object.hasOwn(spec.api.tx[pallet] ?? {}, call)
         ? (spec.api.tx[pallet] as any)[call]
         : undefined
-    if (!f) return fail(`there is no action called ${String(s[1]).slice(0, 60)}`)
+    if (!f) return fail(`there is no action called ${action.slice(0, 60)}`)
     if (
       pallet === 'proxy' ||
       f.meta.args.some((a: any, i: number) => /RuntimeCall/.test(String(a.typeName)) && s[i + 2] !== null)

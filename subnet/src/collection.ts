@@ -1,14 +1,14 @@
 /** The public collection: every sound list the chain has opened, up to a limit. A mistake it already catches pays nobody.
- *  It is worked out from the chain alone, one round after another, so a validator that joins late or misses a round ends up with the same one as everybody else. */
+ *  It is worked out from the lists the subnet began with and what is on the chain, one round after another, so a validator that joins late or misses a round ends up with the same one as everybody else. */
 import { createHash } from 'node:crypto'
 import type { List } from '../../engine/src/list.ts'
 import { keep } from '../../engine/src/round.ts'
-import { closeTime, openRound } from './clock.ts'
+import { closeTime, newRules, openRound } from './clock.ts'
 import { gather, type Gathered } from './gather.ts'
 import { whole, type Net } from './net.ts'
 import { inspect } from './referee.ts'
 import { isOpening, isSealing, sealOf, withReports, type Fixed, type Report } from './reports.ts'
-import { alone, Fatal, spare, Team } from './sandbox.ts'
+import { Fatal, spare, Team } from './sandbox.ts'
 import type { Code } from './watch.ts'
 
 /** A list, and the miner and round it came from. The lists a subnet starts with have neither. */
@@ -24,9 +24,13 @@ export interface Collection {
   /** Seals of finds in the real code that nobody can read yet, and the finds that were opened and paid. */
   reports: Report[]
   fixed: Fixed[]
+  /** Lists that had to make room, oldest first. They are not replayed every round, but whoever sends one again, or something like it, is not paid for it (related.ts). */
+  dropped?: Known[]
 }
 /** Replaying the collection must stay far shorter than a round. */
 export const MOST = 200
+/** Dropped lists that are remembered. */
+const REMEMBERED = 5_000
 
 export const digest = (c: Collection): string =>
   createHash('sha256')
@@ -36,6 +40,7 @@ export const digest = (c: Collection): string =>
         c.lists.map((k) => [k.list, k.by, k.round]),
         c.reports.map((r) => [r.seal, r.by, r.round]),
         c.fixed.map((f) => [f.list, f.by, f.reported, f.round, f.version]),
+        ...(c.dropped ? [c.dropped.map((k) => [k.list, k.by, k.round])] : []),
       ]),
     )
     .digest('hex')
@@ -51,9 +56,16 @@ export async function beginning(net: Net, netuid: number, corpus: readonly List[
   }
 }
 
-/** Did somebody open a seal this round whose list broke the real code then and no longer does? The oldest seal is paid, once for each version that fixes something.
- *  The seal must be older than the fix: whoever waits for the release and reads what changed has found nothing. */
-export async function prove(c: Collection, g: Gathered, code: CodeOf, seconds: number): Promise<Fixed | null> {
+/** Did somebody open a seal this round whose list broke the real code then and no longer does? What counts is the first release that fixed it:
+ *  the seal must be older than that release, and each release pays one find, the oldest seal, once and for all. Whoever reads what a release changed and seals it afterwards
+ *  gets nothing, now or on any later release. */
+export async function prove(
+  c: Collection,
+  g: Gathered,
+  code: CodeOf,
+  releases: Releases,
+  seconds: number,
+): Promise<Fixed | null> {
   const round = c.round + 1,
     opened = g.entries
       .flatMap((e) =>
@@ -68,18 +80,32 @@ export async function prove(c: Collection, g: Gathered, code: CodeOf, seconds: n
       )
       .sort((a, b) => a.report.round - b.report.round || a.e.index - b.e.index)
   if (!opened.length) return null
-  const now = await code(round)
-  if (c.fixed.some((f) => f.version === now.version)) return null
-  for (const { e, list, report } of opened) {
-    if (now.built === null || closeTime(report.round) >= now.built) continue
-    const then = await code(report.round)
-    if (then.version === now.version) continue
-    const real = await alone(now.file, seconds, 'fixed', { old: then.file, new: now.file, list }).catch((x) => {
-      if (x instanceof Fatal) return false
-      throw x
-    })
-    if (real) return { by: e.hotkey, reported: report.round, round, version: now.version, list }
+  const now = await code(round),
+    team = new Team(1, now.file, seconds)
+  try {
+    for (const { e, list, report } of opened) {
+      const then = await code(report.round)
+      if (then.version >= now.version) continue
+      const asked = new Map<string, Promise<boolean>>(),
+        ask = (next: Code) =>
+          team.ask('fixed', { old: then.file, new: next.file, list }).catch((x) => {
+            if (x instanceof Fatal) return false
+            throw x
+          }),
+        fixedBy = (next: Code) => asked.get(next.file) ?? asked.set(next.file, ask(next)).get(next.file)!
+      if (!(await fixedBy(now))) continue
+      const cure = await first(await releases(then.version, now.version), fixedBy)
+      if (!cure || cure.built === null || closeTime(report.round) >= cure.built) continue
+      if (c.fixed.some((f) => f.version === cure.version)) continue
+      return { by: e.hotkey, reported: report.round, round, version: cure.version, list }
+    }
+    return null
+  } finally {
+    team.stop('done')
   }
+}
+async function first<T>(row: readonly T[], yes: (x: T) => Promise<boolean>): Promise<T | null> {
+  for (const x of row) if (await yes(x)) return x
   return null
 }
 
@@ -91,9 +117,10 @@ export async function grow(
   g: Gathered,
   found: Fixed | null,
   most = MOST,
+  remember = false,
 ): Promise<Collection> {
   const round = c.round + 1,
-    seen = new Set(c.lists.map((k) => JSON.stringify(k.list))),
+    seen = new Set([...c.lists, ...(c.dropped ?? [])].map((k) => JSON.stringify(k.list))),
     sent = [...g.entries].sort((a, b) => a.index - b.index),
     looks = await Promise.all(sent.map((e) => inspect(team, e.lists))),
     fresh = sent.flatMap((e, i) =>
@@ -113,21 +140,35 @@ export async function grow(
       sent.flatMap((e) => e.lists.filter(isSealing).map((s) => ({ seal: s.report, by: e.hotkey, round }))),
     ),
     fixed: found ? [...c.fixed, found] : c.fixed,
+    ...(c.dropped ? { dropped: c.dropped } : {}),
   }
   if (all.length <= most) return { ...next, lists: all }
-  const old = await Promise.all(c.lists.map((k) => team.ask('felt', { list: k.list }))),
-    reach = [...old, ...fresh.map((f) => f.felt)].map((f) => new Set(f))
-  return { ...next, lists: keep(reach, most).map((i) => all[i]!) }
+  const old = await team.reach(c.lists.map((k) => k.list)),
+    stay = new Set(
+      keep(
+        [...old, ...fresh.map((f) => f.felt)].map((f) => new Set(f)),
+        most,
+      ),
+    ),
+    gone = all.filter((_, i) => !stay.has(i))
+  return {
+    ...next,
+    lists: all.filter((_, i) => stay.has(i)),
+    ...(remember ? { dropped: [...(c.dropped ?? []), ...gone].slice(-REMEMBERED) } : {}),
+  }
 }
 
 /** The code that ran on the main network when a round closed. */
 export type CodeOf = (round: number) => Promise<Code>
+/** The official releases after one version, up to and including another, oldest first. */
+export type Releases = (after: number, upTo: number) => Promise<Code[]>
 export interface CatchUp {
   net: Net
   netuid: number
   /** The last round to take in. */
   to: number
   code: CodeOf
+  releases: Releases
   seconds: number
   players?: number
   /** Called after every round, so a stop half way loses nothing. */
@@ -150,7 +191,14 @@ export async function catchUp(from: Collection, o: CatchUp): Promise<Collection>
           playing = file
           await team.open()
         }
-        now = await grow(team, now, g, await prove(now, g, o.code, o.seconds))
+        now = await grow(
+          team,
+          now,
+          g,
+          await prove(now, g, o.code, o.releases, o.seconds),
+          MOST,
+          newRules(o.netuid, now.round + 1),
+        )
       } else now = { ...now, round: now.round + 1 }
       o.each?.(now)
     }

@@ -22,9 +22,9 @@ A list looks like this. Amounts are in billionths of a coin. An entry holds up t
 [["Dave", "lending.openLong", 2, 12000000000, 30000000000, "@Dave_hk"], ["wait", 8], ["Dave", "lending.closeLong", 2], ["wait", 7]]
 ```
 
-**If your list breaks the code running today,** the miner's program does not send it. It keeps the list in a private file (in the `private` folder), says so on the screen, and puts only a fingerprint in your next entry. Tell the Bittensor team in private: their [GitHub repository](https://github.com/RaoFoundation/subtensor/security/advisories/new) takes private reports. Once a release has fixed it, the program opens the list by itself and it earns half of that round. Never put such a list in an entry yourself: the chain shows every entry to everybody, and it earns nothing there.
+**If your list breaks the code running today,** the miner's program does not send it. It keeps the list in a private file (in the `private` folder), says so on the screen, and puts only a fingerprint in your next entry. Nothing is paid until an official release fixes the mistake, so tell the Bittensor team in private: their [GitHub repository](https://github.com/RaoFoundation/subtensor/security/advisories/new) takes private reports. After the first release that fixes it, the program opens the list by itself and it earns half of that round, once. The seal has to be older than that release's code. Never put such a list in an entry yourself: the chain shows every entry to everybody, and it earns nothing there.
 
-**Validator.** One command; it plays every closed round and votes. On its first start it works the public collection out from the chain's history, so give it a few minutes.
+**Validator.** One command; it plays every closed round and votes. On its first start it takes the collection that ships with this code and brings it up to date from the chain's history, so give it a few minutes.
 
 ```
 npm run validator -- --net 809 --key hotkey.json
@@ -32,11 +32,12 @@ npm run validator -- --net 809 --key hotkey.json
 
 Replaying uses as many processes as the computer has spare cores and memory for; `--players 4` sets the number. The scores do not depend on it.
 
-**Check our vote.** No key needed, and nothing taken from us. Reads a finished round from the chain, plays it on your computer, and compares the result with the vote our validator cast. The chain opens a vote up to two and a half hours after its round closes, so without `--round` it takes the newest round that can be checked.
+**Check our vote.** No key needed. Reads a finished round's entries and vote from the chain, plays the round on your computer, and compares the two. It starts from the copy of the collection that ships with this code. With `--from-start` it uses only the lists the subnet began with and rebuilds the rest from the chain, which takes longer; the [public record](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl) is made that way. The chain opens a vote up to two and a half hours after its round closes, so without `--round` it takes the newest round that can be checked.
 
 ```
 npm run check
 npm run check -- --round 19574
+npm run check -- --from-start
 ```
 
 **Replay.** No key needed. Works a finished round out again from its public record and compares.

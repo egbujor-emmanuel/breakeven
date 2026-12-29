@@ -8,7 +8,7 @@ import { CODE, corpus, newestCollection, read, save, say } from './disk.ts'
 import { hunt, sendOnce, type Member } from './mining.ts'
 import { live } from './net.ts'
 import { validate } from './validating.ts'
-import { codeAt, waiting } from './watch.ts'
+import { between, codeAt, waiting } from './watch.ts'
 
 const TEST = 'wss://test.finney.opentensor.ai:443',
   GUARD = '--disable-sigusr1',
@@ -35,6 +35,7 @@ async function collection(netuid: number, file?: string): Promise<void> {
         netuid,
         to: openRound() - 2,
         code: (n) => codeAt(CODE, closeTime(n)),
+        releases: (after, upTo) => between(CODE, after, upTo),
         seconds: 3000,
         each: (c) => say(`round ${c.round}: ${c.lists.length} lists, ${digest(c).slice(0, 12)}`),
       }),

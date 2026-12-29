@@ -22,7 +22,7 @@ export function Below() {
       <dl>{TRICKS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </section>
     <section className="ruled" aria-labelledby="real"><h2 id="real">If a list breaks the real code</h2>
-      <p className="big">That is the biggest find of all, and it stays private. The miner locks in only a fingerprint of the list and tells the Bittensor team in private. Once a release has fixed it, the miner opens the list and earns half a round.</p>
+      <p className="big">That is the biggest find of all, and it stays private. The miner locks in only a fingerprint of the list. Nothing is paid until an official release fixes the mistake, so the way to earn is to tell the Bittensor team in private. The first release that fixes it pays the miner half a round.</p>
     </section>
     <footer className="foot">
       <div className="close"><div className="stand" aria-hidden="true" /><div><p className="end">Run it yourself.</p><p>Everything here can be checked from the code and the chain.</p><p className="acts"><a className="play" href={`${HOME}#readme`}>Read the code</a><a className="under" href={`${HOME}/blob/main/subnet/README.md`}>Run a miner</a></p></div></div>

@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { blake2AsHex } from '@polkadot/util-crypto'
 import { unpack } from '../../engine/src/cli.ts'
-import { get, official } from '../../engine/src/get.ts'
+import { get, official, Unpublished } from '../../engine/src/get.ts'
 import { blockAt } from './net.ts'
 
 export const MAIN = 'https://entrypoint-finney.opentensor.ai:443',
@@ -75,6 +75,17 @@ async function released(name: string, dir: string): Promise<Code> {
   const { version, sha256, built } = await official(name, dir)
   return { name, version, sha256, built, file: path.join(dir, `${name}.wasm`) }
 }
+/** Every official release after one version, up to and including another, oldest first. */
+export async function between(dir: string, after: number, upTo: number): Promise<Code[]> {
+  const out: Code[] = []
+  for (let v = after + 1; v <= upTo; v++)
+    try {
+      out.push(await released(`v${v}`, dir))
+    } catch (e) {
+      if (!(e instanceof Unpublished)) throw e // the team skips numbers; a bad connection must not look like that
+    }
+  return out
+}
 /** The code the main network ran at a given moment, so every validator plays a round on the same code, whenever it does so. */
 export async function codeAt(dir: string, seconds: number, urls: readonly string[] = [ARCHIVE, MAIN]): Promise<Code> {
   const why: string[] = []
@@ -108,14 +119,31 @@ interface Release {
   draft: boolean
   prerelease: boolean
 }
+const FEED = `${RELEASES}.atom`
+/** What the team has published, and when. GitHub's list allows few questions an hour from one address, so its public feed is asked when the list does not answer. */
+async function published(): Promise<{ name: string; at: number }[]> {
+  try {
+    return ((await json(API, 40)) as Release[])
+      .filter((r) => !r.draft && !r.prerelease)
+      .map((r) => ({ name: r.tag_name, at: Date.parse(r.published_at) / 1000 }))
+  } catch {
+    return fromFeed(new TextDecoder().decode(await fetched(FEED, 40)))
+  }
+}
+export const fromFeed = (xml: string): { name: string; at: number }[] =>
+  xml
+    .split('<entry>')
+    .slice(1)
+    .flatMap((e) => {
+      const name = /<id>[^<]*\/(v\d{1,5})<\/id>/.exec(e)?.[1],
+        at = Date.parse(/<updated>([^<]+)<\/updated>/.exec(e)?.[1] ?? '') / 1000
+      return name && Number.isFinite(at) ? [{ name, at }] : []
+    })
 /** The newest official release published by a given moment, checked against the team's own published fingerprint. */
 export async function newest(dir: string, seconds = Date.now() / 1000): Promise<Code> {
-  const all = (await json(API, 40)) as Release[],
-    out = all
-      .filter((r) => !r.draft && !r.prerelease && Date.parse(r.published_at) / 1000 <= seconds)
-      .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0]
+  const out = (await published()).filter((r) => r.at <= seconds).sort((a, b) => b.at - a.at)[0]
   if (!out) throw new Error('GitHub lists no release that old')
-  return released(out.tag_name, dir)
+  return released(out.name, dir)
 }
 /** A release that is out but not running yet: the moment our answer is for. Now, or as it stood at an earlier moment. */
 export async function waiting(dir: string, seconds?: number): Promise<{ live: Code; next: Code | null }> {

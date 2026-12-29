@@ -37,3 +37,11 @@ test('every refusal an edit on the page can cause has its own plain words', () =
   }
   assert.deepEqual([...missing], [])
 })
+test('a loan the new release refuses never reads as coins lost', async () => {
+  const [a, b] = await Promise.all([load('v600'), load('v601')]), text = (c: { before: bigint | null; after: bigint }) => ({ before: c.before === null ? null : String(c.before), after: String(c.after) })
+  const r = compare(makeWorld(a, true), a, b, [['Dave', 'subtensorModule.lockStake', '@Dave_hk', 2, 9e9], ['Dave', 'lending.openBuyLong', 2, 12e9, 30e9, '@Dave_hk', 0]])
+  const told = explain({ ...r, ms: 0, books: r.books.map((x) => ({ book: x.book, ...text(x) })), changes: r.changes.map((c) => ({ who: c.who, what: c.what, before: String(c.before), after: String(c.after) })) }, PAIRS[1]!)
+  assert.equal(told.sentence, 'The books balance. Release 601 refuses step 2, which Release 600 allowed.')
+  assert.deepEqual(told.lines.slice(4).map((l) => l.label), ["Dave's coins held in a loan on subnet 2", "Dave's stake, subnet 2", "Dave's TAO borrowed on subnet 2"])
+  assert.ok(!/less|lost/.test(told.sentence + told.next))
+})

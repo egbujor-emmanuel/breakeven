@@ -13,6 +13,8 @@ export interface Verdict {
   gaps: { rule: string; net?: number; off: string }[]
   told: Told[]
   ms: number
+  /** Loop turns it took. */
+  work: number
 }
 /** What the same list does on the real code: who ends up with what, and how much work it took. */
 export interface Real {
@@ -64,6 +66,7 @@ export function judge(world: Chain, list: List, spec: Spec = world.spec, real?: 
     gaps: found.map((g) => ({ ...g, off: g.off.toString() })),
     told,
     ms: performance.now() - t,
+    work: c.work.used,
   }
 }
 /** How far the books of a release drift when nobody does anything. Zero on every sound release; 507 lost a little each block. */
