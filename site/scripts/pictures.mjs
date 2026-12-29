@@ -48,6 +48,14 @@ async function still() {
   await p.setViewportSize({ width: WIDTH, height: HEIGHT })
   await scrollTo('.layers', 60)
   await save('round')
+  const art = await p.locator('.layers svg').first().boundingBox()
+  await save('sheets', { x: art.x, y: Math.max(66, art.y), width: art.width, height: Math.min(HEIGHT - Math.max(66, art.y), art.height) })
+  // The word alone, wide, for the front of the deck.
+  await p.setViewportSize({ width: 1600, height: 900 })
+  await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await p.addStyleTag({ content: '.head, .title, .lede, .hint { visibility: hidden }' })
+  await p.waitForTimeout(2500)
+  await save('word')
 }
 
 /** One frame at a time, on a clock that moves only when a frame is taken, so the recording cannot stutter. */

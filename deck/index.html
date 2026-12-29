@@ -4,108 +4,99 @@
 <title>Breakeven: does the money still add up?</title>
 <meta name="viewport" content="width=device-width">
 <style>
-@font-face { font-family: Head; src: url(HEAD_FONT) format('woff2'); font-weight: 400 700 }
-@font-face { font-family: Body; src: url(BODY_FONT) format('woff2'); font-weight: 200 800 }
+@font-face { font-family: Spline; src: url({{FONT}}) format('woff2'); font-weight: 300 700 }
 @page { size: 1600px 900px; margin: 0 }
-:root { --pad: #dce8dd; --sheet: #f4f8f3; --ink: #14342b; --rule: #9dbba6; --red: #b0182b; --brass: #d9a520 }
+:root { --ink: #14161c; --dim: #59606f; --rule: #d5d9e2; --faint: #aeb5c4; --hot: #1f43ff }
 * { box-sizing: border-box; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact }
-body { background: var(--pad); color: var(--ink); font: 400 27px/1.45 Body, sans-serif; font-variant-numeric: tabular-nums }
-section { position: relative; width: 1600px; height: 900px; padding: 84px 110px 90px; overflow: hidden; break-after: page; display: flex; flex-direction: column }
-h1, h2, .big { font-family: Head, sans-serif; font-weight: 600; letter-spacing: -.015em; text-wrap: balance }
-h1 { font-size: 76px; line-height: 1.04; max-width: 17em } h2 { font-size: 52px; line-height: 1.1; max-width: 24em }
-p { max-width: 50em } h2 + p { margin-top: 18px } .fill { flex: 1; display: grid; align-content: center }
-.beam { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--ink) }
-table { width: 100%; border-collapse: collapse; background: var(--sheet) } th, td { text-align: left; padding: 11px 26px; font-weight: 400; vertical-align: top; line-height: 1.35 } thead th { font-weight: 600 }
-td + td, th + th, th + td { border-left: 1px solid var(--rule) } .n { text-align: right } .out { color: var(--red); font-weight: 600 }
-ol { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 24px } ol li { counter-increment: s; display: grid; grid-template-columns: 46px 280px 1fr; column-gap: 20px } ol li::before { content: counter(s); font: 600 36px/1 Head } ol b { font: 600 31px/1.2 Head }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center }
-.paper { background: var(--sheet); padding: 40px 44px } .paper p + p { margin-top: 20px } .paper .big { font-size: 35px; line-height: 1.2 }
-.bar { display: grid; grid-template-columns: 560px 1fr; align-items: center; gap: 28px; margin: 15px 0 } .bar i { display: flex; justify-content: flex-end; align-items: center; height: 62px; background: var(--ink); color: var(--sheet); font: 600 32px Head; padding-right: 18px } .bar.us i { background: var(--brass); color: var(--ink) }
-small { font-size: 22px; line-height: 1.4; display: block; max-width: 60em }
+body { background: #fff; color: var(--ink); font: 400 27px/1.45 Spline, sans-serif; font-variant-numeric: tabular-nums }
+section { position: relative; width: 1600px; height: 900px; padding: 76px 96px 70px; overflow: hidden; break-after: page; display: flex; flex-direction: column }
+h1, h2 { font-weight: 500; letter-spacing: -.035em; text-wrap: balance }
+h1 { font-size: 84px; line-height: 1.02 } h2 { font-size: 56px; line-height: 1.08; max-width: 22em }
+p { max-width: 48em; text-wrap: pretty } h2 + p { margin-top: 20px } p + p { margin-top: 26px }
+.fill { flex: 1; display: grid; align-content: center } .dim { color: var(--dim) } small { font-size: 21px; line-height: 1.45; color: var(--dim); display: block; max-width: 68em; padding-top: 18px }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center } img { display: block; max-width: 100% }
+.chips { display: grid; grid-template-columns: repeat(11, 1fr); gap: 12px } .chip { border: 2px solid var(--ink); text-align: center; padding: 26px 0 22px; font-size: 22px } .chip b { display: block; font: 500 50px/1.1 Spline; letter-spacing: -.03em } .hot { background: var(--hot); border-color: var(--hot); color: #fff }
+table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink) } td { padding: 17px 0; border-top: 1.5px solid var(--rule); vertical-align: top; line-height: 1.35 } tr:first-child td { border-top: 0 } td:first-child { width: 37%; font-weight: 500; padding-right: 30px }
+ol { list-style: none; padding: 0; counter-reset: s; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink) } li { counter-increment: s; display: grid; grid-template-columns: 58px 1fr; padding: 15px 0; border-top: 1.5px solid var(--rule); line-height: 1.35 } li:first-child { border-top: 0 } li::before { content: counter(s); font-weight: 500; color: var(--hot) } li b { font-weight: 500 }
+.row { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-top: 16px } .row b { font: 500 48px/1 Spline; letter-spacing: -.03em } .track { grid-column: 1/-1; display: grid; grid-template-columns: repeat(80, 1fr); gap: 3px; margin-top: 10px } .track i { height: 14px; border: 1.3px solid var(--faint) } .track .on { background: repeating-linear-gradient(135deg, #14161c 0 1.6px, #fff 1.6px 4.4px); border-color: var(--ink) } .us b { color: var(--hot) } .us .on { background: var(--hot); border-color: var(--hot) }
+.plain { font-weight: 500; font-size: 34px; letter-spacing: -.02em }
 </style>
 
-<section>
-  <h1>When Bittensor changes the code that holds people’s money, does the money still add up?</h1>
-  <p style="margin-top:34px;font-size:32px">Breakeven answers on one page, before the release is signed.</p>
-  <svg viewBox="0 0 1600 330" style="position:absolute;left:0;bottom:0;width:1600px" aria-hidden="true">
-    <path d="M740 330 L800 196 L860 330Z" fill="#14342b"/>
-    <g transform="rotate(3 800 196)"><rect x="-40" y="188" width="1680" height="11" fill="#14342b"/>
-      <g fill="#d9a520" stroke="#14342b" stroke-width="3"><circle cx="300" cy="162" r="26"/><circle cx="1170" cy="162" r="26"/><circle cx="1226" cy="162" r="26"/><circle cx="1198" cy="114" r="26"/><circle cx="1282" cy="162" r="26"/><circle cx="1254" cy="114" r="26"/><circle cx="1226" cy="66" r="26"/></g></g>
-  </svg>
+<section style="padding:0">
+  <img src="{{WORD}}" alt="The word Breakeven in solid blocks. The V stands above the rest by the amount that went missing" style="position:absolute;inset:0;width:1600px;height:900px;object-fit:cover">
+  <h1 style="position:absolute;left:96px;top:72px;font-size:78px">Does the money<br>still add up?</h1>
+  <p style="position:absolute;right:80px;bottom:36px;width:640px;font-size:27px;line-height:1.35">When Bittensor changes the code that holds people’s money, Breakeven answers on one page, before the release is signed.</p>
 </section>
 
 <section>
-  <h2>A release goes live about 22 minutes after it is proposed</h2>
+  <h2>A release goes live about {{MIDDLE}} minutes after it is proposed</h2>
   <p>Bittensor published 13 releases in the first four weeks of December. Each one goes live once two of three keyholders sign.</p>
-  <div class="fill"><svg viewBox="0 0 1380 330" role="img" aria-label="Eleven waits in minutes: 4, 5, 9, 15, 19, 22, 46, 56, 97 minutes, then 8 hours and 4 days">WAITS</svg></div>
-  <small>Time from public proposal to live code, 11 releases from v497 to v603, read from the main chain. The middle one waited 22 minutes and 8 went live within the hour. In that time nobody can work out by hand whose money the new code changes.</small><div class="beam"></div>
+  <div class="fill"><div class="chips">{{CHIPS}}</div></div>
+  <small>Time from public proposal to live code, {{RELEASES}} releases from v497 to v603, read from the main chain. The middle one waited {{MIDDLE}} minutes, and {{WITHIN_HOUR}} went live within the hour. In that time nobody can work out by hand whose money the new code changes.</small>
 </section>
 
 <section>
-  <h2>The signers get one page: whose money changes, and whether the books balance</h2>
-  <div class="fill two">
-    <div><p>The same money actions are played on the old release and the new one, on a private copy that runs Bittensor’s real released code.</p><p style="margin-top:26px">This page is from the 16 December release. It shows the Bittensor team’s own fix working: two subnets’ books were out, and are now exact.</p><p style="margin-top:26px">It took 29 seconds on a laptop.</p></div>
-    <div class="paper"><p class="big">507 to 508: books balance. Some people end up with a different amount.</p><p>Fixed by this release: subnet 2 was <span class="out">out by 148</span> of the smallest units, now exact.</p><p>Fixed by this release: subnet 3 was <span class="out">out by 150</span> of the smallest units, now exact.</p><p>Eve ends with 0.000028778 TAO less. Shortest way to see it: she borrows, waits 8 blocks and pays back.</p></div>
-  </div><div class="beam"></div>
+  <h2>The signers get one page</h2>
+  <div class="fill two" style="grid-template-columns:.72fr 1fr">
+    <div><p class="plain">Whose money changes, by how much, and whether the books balance.</p><p>The same money actions are played on the old release and the new one, on a private copy that runs Bittensor’s real released code.</p><p>This is release 601. A loan that 600 allowed is now refused. The team had announced it. The lists we started with missed it, and a list from one of our miners found it.</p><p>On release 508 the page shows the team’s own fix working: two subnets’ books were out, and are now exact. That took {{SECONDS}} seconds for {{LISTS}} lists on a small laptop.</p></div>
+    <img src="{{REPORT}}" alt="The report on releases 600 and 601">
+  </div>
 </section>
 
 <section>
-  <h2>Miners find the actions worth playing. Nobody knows the answers before entries close, including us</h2>
-  <div class="fill"><ol>
-    <li><b>Lock</b><span>Miners lock short lists of ordinary money actions on the chain. No server, no open port.</span></li>
-    <li><b>Open</b><span>Every 90 minutes a public random number arrives, and the chain opens every entry by itself.</span></li>
-    <li><b>Hide</b><span>The same number hides single mistakes in copies of the real code.</span></li>
-    <li><b>Pay</b><span>The first list to notice a mistake earns its share. A mistake nobody notices is burned.</span></li>
-    <li><b>Keep</b><span>Every list joins the public collection that checks each new release. On release 601 it found the main money change, which the lists we started with had missed.</span></li>
-  </ol></div><div class="beam"></div>
+  <h2>Miners find the actions worth playing. Nobody knows the answers early, including us</h2>
+  <div class="fill two" style="grid-template-columns:1fr .62fr">
+    <ol>
+      <li><span><b>Lock.</b> Miners lock short lists of ordinary money actions on the chain. No server, no open port.</span></li>
+      <li><span><b>Open.</b> Every 90 minutes a public random number arrives, and the chain opens every entry by itself.</span></li>
+      <li><span><b>Hide.</b> The same number hides single mistakes in copies of the real code.</span></li>
+      <li><span><b>Pay.</b> The first list to catch a mistake earns its share. A share nobody earned is burned.</span></li>
+      <li><span><b>Keep.</b> Every sound list joins the public collection that checks each new release.</span></li>
+    </ol>
+    <img src="{{SHEETS}}" alt="One real round drawn as five sheets, from locked entries at the bottom to the paid miners at the top" style="height:610px;justify-self:center">
+  </div>
 </section>
 
 <section>
   <h2>The obvious ways to cheat earn nothing, and each has a named test</h2>
   <div class="fill"><table>
-    <thead><tr><th style="width:39%">Attempt</th><th>What happens</th></tr></thead>
     <tr><td>Copy another miner</td><td>Entries are locked until the close, and a copied entry names its real author</td></tr>
-    <tr><td>Run many identities</td><td>Each mistake pays once, however many notice it</td></tr>
+    <tr><td>Run many identities</td><td>Each mistake pays once, however many catch it</td></tr>
     <tr><td>Learn the mistakes early</td><td>They come from a random number that does not exist until entries close</td></tr>
-    <tr><td>Resend old public lists</td><td>What the collection already notices pays nobody</td></tr>
+    <tr><td>Resend old public lists</td><td>What the collection already catches pays nobody</td></tr>
     <tr><td>Attack or stall the validator</td><td>A list is plain data with a length limit, played by a process that holds no keys</td></tr>
-    <tr><td>Publish a way to break the real chain</td><td>Sent open, it earns nothing. Kept secret and told to the Bittensor team, it earns half a round once it is fixed</td></tr>
-  </table></div><div class="beam"></div>
+    <tr><td>Publish a way to break the real chain</td><td>Sent open, it earns nothing. Sealed and told to the Bittensor team in private, it earns half a round once it is fixed</td></tr>
+  </table></div>
 </section>
 
 <section>
   <h2>Knowing the chain is what earns</h2>
-  <p>Same search budget, same number of entries, 240 hidden mistakes. Entries were locked before the mistakes were drawn.</p>
-  <div class="fill"><div>
-    <div class="bar us"><span>Four specialists, each knowing one corner</span><i style="width:100%">71</i></div>
-    <div class="bar"><span>One tool given everything they know</span><i style="width:94.4%">67</i></div>
-    <div class="bar"><span>One general tool</span><i style="width:69.0%">49</i></div>
-    <div class="bar"><span>The same tool, split into four copies</span><i style="width:67.6%">48</i></div>
-  </div></div>
-  <small>We wrote the specialists. Splitting one tool into copies gains nothing; knowledge does. A subnet is a way to pay many people who each know one corner of the chain.</small><div class="beam"></div>
+  <p>Same search budget, same number of entries, {{HIDDEN}} hidden mistakes. Entries were locked before the mistakes were drawn.</p>
+  <div class="fill"><div>{{CONTEST}}</div></div>
+  <small>We wrote the specialists. Splitting one tool into copies gains nothing. A subnet is a way to pay many people who each know one corner of the chain.</small>
 </section>
 
 <section>
   <h2>It runs today on Bittensor’s test network, subnet 809</h2>
-  <div class="fill two">
-    <table><thead><tr><th>Round</th><th class="n">Lists</th><th class="n">New mistakes</th><th class="n">Caught</th></tr></thead>ROUNDS</table>
-    <div><p>The chain opens the entries, opens the votes and works out the pay. We run no server in the middle.</p><p style="margin-top:26px">Each round is saved with its random number, every list that is safe to show, and who earned what.</p><p style="margin-top:26px">Each extra miner adds about 23 seconds of work on a small laptop, so a round there has room for more than 100.</p><p style="margin-top:26px">The validator and the four miners running today are ours.</p></div>
-  </div><div class="beam"></div>
+  <p>In the last {{ROUNDS_N}} recorded rounds we hid {{ROUNDS_HIDDEN}} mistakes, and miners were paid for {{ROUNDS_PAID}}. Solid squares were caught by a miner first, hatched ones by the public collection.</p>
+  <div class="fill"><img src="{{SQUARES}}" alt="Recorded rounds as squares, one for each hidden mistake" style="width:1130px;justify-self:center"></div>
+  <small>The validator and the four miners running today are ours. The chain opens the entries and the votes and works out the pay. Anybody can work a round out again from the chain alone with <b>npm run check</b>. Each extra miner adds about 23 seconds for a validator on a small laptop, which leaves room for more than 100.</small>
 </section>
 
 <section>
   <h2>Who uses it, and who pays when emissions stop</h2>
-  <div class="fill"><ol>
-    <li><b>Release signers</b><span>The page for every Bittensor release, free. It is what proves the subnet works.</span></li>
-    <li><b>Teams with their own chain</b><span>They buy a private round on a release they have not published. Acurast, Bifrost and Hydration, built with the same kit, already pay for reviews or bug bounties. None is our customer yet.</span></li>
-    <li><b>Miners</b><span>Part of each payment buys the subnet’s coin and burns it, so customers support what miners earn.</span></li>
-    <li><b>Main network</b><span>A place cost 219.7 TAO on 28 December. We would raise it with Bitstarter, once outside miners have earned on the test network.</span></li>
-  </ol></div><div class="beam"></div>
+  <div class="fill"><table>
+    <tr><td>Release signers</td><td>The page for every Bittensor release, free. It is what proves the subnet works.</td></tr>
+    <tr><td>Teams with their own chain</td><td>They buy a private round on a release they have not published. Acurast, Bifrost and Hydration, built with the same kit, have paid for reviews or bug bounties. None is our customer yet.</td></tr>
+    <tr><td>Miners</td><td>Part of each payment buys the subnet’s coin and burns it, so customers support what miners earn.</td></tr>
+    <tr><td>Main network</td><td>A place cost 219.7 TAO on 28 December. We would raise it with Bitstarter, once outside miners have earned on the test network.</td></tr>
+  </table></div>
 </section>
 
 <section>
-  <h1>Pick a mistake, press Play, and see whether the books still balance.</h1>
-  <p style="margin-top:34px;font-size:32px">Bittensor’s real code runs in your browser tab. No wallet, about ten seconds.</p>
-  <div class="fill" style="justify-items:center"><img src="PAGE" alt="The Breakeven page after a hidden mistake: the whole page tips because Dave's coins never came back" style="height:470px;border:1px solid var(--rule)"></div><div class="beam"></div>
+  <h2>Try it on your own list</h2>
+  <p>Bittensor’s real code runs in your browser. Change a person or an amount and press Play. No wallet, about ten seconds.</p>
+  <div class="fill"><img src="{{BOOKS}}" alt="The list on the left and both sets of books on the right, with 29.999999892 of subnet 2's coins missing" style="width:1180px;justify-self:center"></div>
+  <p class="plain">breakeven-subnet.pages.dev</p>
 </section>
 </html>

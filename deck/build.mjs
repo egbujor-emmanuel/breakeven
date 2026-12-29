@@ -1,17 +1,72 @@
-/** Makes deck/breakeven.pdf from index.html. Waits and rounds come from saved evidence, never typed. node deck/build.mjs */
+/** Makes deck/breakeven.pdf from index.html. Every figure on a slide is read from saved evidence here, never typed.
+ * node deck/build.mjs [folder for a picture of each slide]   (BREAKEVEN_SITE names a site folder with its packages installed, if this one has none) */
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-const here = path.dirname(fileURLToPath(import.meta.url)), root = path.join(here, '..'), site = fs.existsSync(path.join(root, 'site/node_modules')) ? path.join(root, 'site') : path.join(process.env.BREAKEVEN_SITE ?? '')
-const { chromium } = createRequire(path.join(site, 'package.json'))('playwright-core'), font = (d) => { const dir = path.join(site, 'node_modules/@fontsource-variable', d, 'files'), f = fs.readdirSync(dir).find((n) => /-latin-wght-normal\.woff2$/.test(n)); return `data:font/woff2;base64,${fs.readFileSync(path.join(dir, f), 'base64')}` }
-const waits = fs.readFileSync(path.join(root, 'evidence/releases/signing-window.txt'), 'utf8').matchAll(/^(v\d+) .* blocks (\d+)/gm), mins = [...waits].filter((m) => m[1] !== 'v500').map((m) => ({ v: m[1], min: (m[2] * 12) / 60 })).sort((a, b) => a.min - b.min), mid = mins[(mins.length - 1) / 2]
-const x = (m) => 20 + (Math.log(m) - Math.log(3)) / (Math.log(7000) - Math.log(3)) * 1330, mark = (m, label) => `<path d="M${x(m)} 214V238" stroke="#14342b" stroke-width="2"/><text x="${x(m)}" y="272" text-anchor="middle" font-size="24" fill="#14342b">${label}</text>`
-const chart = `<path d="M0 214H1380" stroke="#14342b" stroke-width="5"/>${mark(5, '5 minutes')}${mark(60, '1 hour')}${mark(480, '8 hours')}${mark(5474, '4 days')}` + mins.map((w) => `<circle cx="${x(w.min)}" cy="190" r="20" fill="#d9a520" stroke="#14342b" stroke-width="2.5"/>`).join('') + `<path d="M${x(mid.min)} 160V84" stroke="#14342b" stroke-width="2.5"/><text x="${x(mid.min)}" y="62" text-anchor="middle" font-size="42" font-family="Head" font-weight="600" fill="#14342b">${Math.round(mid.min)} minutes</text>`
-const rounds = JSON.parse(fs.readFileSync(path.join(root, 'site/public/rounds.json'), 'utf8')).rounds.slice(0, 6).map((r) => `<tr><td>${r.round}</td><td class="n">${r.lists}</td><td class="n">${r.mistakes.length}</td><td class="n">${r.mistakes.filter((m) => m.fate === "paid").length}</td></tr>`).join('')
-const html = fs.readFileSync(path.join(here, 'index.html'), 'utf8').replace('HEAD_FONT', font('familjen-grotesk')).replace('BODY_FONT', font('atkinson-hyperlegible-next')).replace('WAITS', chart).replace('ROUNDS', rounds).replace('PAGE', `data:image/png;base64,${fs.readFileSync(path.join(here, 'page.png'), 'base64')}`)
-const browser = await chromium.launch({ channel: 'chrome' }), page = await browser.newPage({ viewport: { width: 1600, height: 900 } }); await page.setContent(html); await page.evaluate(() => document.fonts.ready)
-const over = await page.$$eval('section', (all) => all.flatMap((s, i) => (s.scrollHeight > 900 || s.scrollWidth > 1600 ? [i + 1] : []))); if (over.length) console.log('too much on slide', over.join(', '))
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const root = path.join(here, '..')
+const site = fs.existsSync(path.join(root, 'site/node_modules')) ? path.join(root, 'site') : (process.env.BREAKEVEN_SITE ?? '')
+const { chromium } = createRequire(path.join(site, 'package.json'))('playwright-core')
+
+const text = (file) => fs.readFileSync(path.join(root, file), 'utf8')
+const embed = (file, type) => `data:${type};base64,${fs.readFileSync(file, 'base64')}`
+const picture = (name) => embed(path.join(root, `docs/images/${name}.png`), 'image/png')
+const found = (source, pattern) => {
+  const m = pattern.exec(source)
+  if (!m) throw new Error(`not in the evidence: ${pattern}`)
+  return m[1]
+}
+
+const REPLACED = 'v500' // v501 replaced it before it was signed
+const BLOCK_MINUTES = 12 / 60
+const QUICK = 30
+
+const waits = [...text('evidence/releases/signing-window.txt').matchAll(/^(v\d+) proposed .* blocks (\d+)/gm)]
+  .filter((m) => m[1] !== REPLACED)
+  .map((m) => Math.round(m[2] * BLOCK_MINUTES))
+  .sort((a, b) => a - b)
+const long = (m) => (m < 60 ? [m, 'min'] : m < 1440 ? [Math.round(m / 60), 'hours'] : [Math.round(m / 1440), 'days'])
+const chips = waits.map((m) => `<div class="chip${m <= QUICK ? ' hot' : ''}"><b>${long(m)[0]}</b>${long(m)[1]}</div>`).join('')
+
+const contest = text('evidence/contest-2/result.txt')
+const caught = (who) => Number(found(contest, new RegExp(`^${who}\\s+caught (\\d+)`, 'm')))
+const hidden = Number(found(contest, /(\d+) hidden bugs/))
+const row = (name, who, hot) =>
+  `<div class="row${hot ? ' us' : ''}"><span>${name}</span><b>${caught(who)}</b><div class="track">${Array.from({ length: hidden }, (_, i) => `<i${i < caught(who) ? ' class="on"' : ''}></i>`).join('')}</div></div>`
+
+const report = text('evidence/releases/v507-v508.txt')
+const rounds = JSON.parse(text('site/public/rounds.json')).rounds
+const count = (fate) => rounds.reduce((n, r) => n + r.mistakes.filter((m) => m.fate === fate).length, 0)
+
+const VALUES = {
+  FONT: embed(path.join(site, 'node_modules/@fontsource-variable/spline-sans/files/spline-sans-latin-wght-normal.woff2'), 'font/woff2'),
+  CHIPS: chips,
+  MIDDLE: String(waits[(waits.length - 1) / 2]),
+  WITHIN_HOUR: String(waits.filter((m) => m <= 60).length),
+  RELEASES: String(waits.length),
+  HIDDEN: String(hidden),
+  CONTEST: row('Four specialists, each knowing one corner', 'crowd', true) + row('One tool given everything they know', 'informed') + row('One general tool', 'one') + row('The same tool, split into four copies', 'copies'),
+  LISTS: found(report, /Played (\d+) lists/),
+  SECONDS: found(report, /in (\d+) seconds/),
+  ROUNDS_N: String(rounds.length),
+  ROUNDS_HIDDEN: String(rounds.reduce((n, r) => n + r.mistakes.length, 0)),
+  ROUNDS_PAID: String(count('paid')),
+  WORD: picture('word'), REPORT: picture('report'), SHEETS: picture('sheets'), SQUARES: picture('rounds'), BOOKS: picture('books'),
+}
+const html = fs.readFileSync(path.join(here, 'index.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => {
+  if (!(k in VALUES)) throw new Error(`no value for ${k}`)
+  return VALUES[k]
+})
+
+const browser = await chromium.launch({ channel: 'chrome' })
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 } })
+await page.setContent(html)
+await page.evaluate(() => document.fonts.ready)
+const over = await page.$$eval('section', (all) => all.flatMap((s, i) => (s.scrollHeight > 900 || s.scrollWidth > 1600 ? [i + 1] : [])))
+if (over.length) console.log('too much on slide', over.join(', '))
 await page.pdf({ path: path.join(here, 'breakeven.pdf'), width: '1600px', height: '900px', printBackground: true })
 if (process.argv[2]) for (const [i, s] of (await page.$$('section')).entries()) await s.screenshot({ path: path.join(process.argv[2], `slide-${i + 1}.png`) })
-await browser.close(); console.log(`breakeven.pdf, ${fs.statSync(path.join(here, 'breakeven.pdf')).size >> 10} KB`, mins.map((w) => Math.round(w.min)).join(' '))
+await browser.close()
+console.log(`breakeven.pdf, ${fs.statSync(path.join(here, 'breakeven.pdf')).size >> 10} KB, waits ${waits.join(' ')}, rounds ${VALUES.ROUNDS_PAID} of ${VALUES.ROUNDS_HIDDEN}`)
