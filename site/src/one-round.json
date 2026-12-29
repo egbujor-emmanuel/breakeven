@@ -1,0 +1,257 @@
+{
+ "round": 19574,
+ "closed": 1798502964,
+ "number": 35233200,
+ "random": "2fea7978803feba45026a2a4a155f4543110ae1faed4970d286cac646ecbd475",
+ "quota": 8,
+ "entries": [
+  {
+   "miner": 5,
+   "lists": 1,
+   "words": [
+    "Alice stakes 93,860.000000002 TAO on subnet 2 with Charlie",
+    "Ferdie opens a new subnet",
+    "Ferdie switches on subnet 4",
+    "and 18 more steps"
+   ],
+   "locked": "9424e8cebe4e10475bd531471bc156d710951175cab310ba78ec25bbb504e2203b44a662282a34808a476a3ad76a517c02e6c174b840d2bb3e846793750810b765ec61cdbb03efd1cc087134d724e11860f1151c0071db7a581cd0502512a03f200000000000000039ac93e16e45327cd9cd6e937ef239f2ac30db3c10776add574717a73039e0292000000000000000dd5bae363aedb44a8e26c1192d5747fd"
+  },
+  {
+   "miner": 6,
+   "lists": 3,
+   "words": [
+    "Charlie opens a new subnet",
+    "Ferdie joins subnet 3",
+    "Eve joins the root network as Eve",
+    "and 3 more steps"
+   ],
+   "locked": "8a2d6b000f8351cbf51f8d5fe7e02864467dc74790ee47945dba443d2cb806f045a152b17c4d210d0356a932fa59d27d12af8149a660c9895d7f8bce44ee1c9f4e477241c0988f022fce14cf7ab1b4973413e944adcb6e5a083675afed93576420000000000000006f06e9d5fcb589c82252f919e15459a7b4269d664b9b2abc6293338338d9515b200000000000000002c2b6d4cd91ba434729647a38112c8a"
+  },
+  {
+   "miner": 7,
+   "lists": 2,
+   "words": [
+    "Eve joins the root network as Eve",
+    "Dave locks 9 on subnet 2 with Dave",
+    "Dave takes 70 back out of subnet 2 from Dave",
+    "and 42 more steps"
+   ],
+   "locked": "a12948639b231d637c9db8d1eaaa711b2b6f5d767cfb76cbc32dc479628cb886064305bc27603912e873801ce7b6da6c10a4165ad571a39957838f51bc5a565e26d879f1406053316e847649a4d084bb3d484187db0afb305961725e01069f7e2000000000000000dad09c342b567a89012fdce772b9cdfb18acc712afddd20ae1c4bd1826d764d320000000000000002cb502200a756a35c4cf37e91da6b390"
+  },
+  {
+   "miner": 8,
+   "lists": 4,
+   "words": [
+    "Eve borrows 0.3 of subnet 2's coins to sell, putting down 200 TAO",
+    "wait 8 blocks",
+    "Dave gives Ferdie 5.000000001 of stake with Dave, from subnet 2 to subnet 3",
+    "and 9 more steps"
+   ],
+   "locked": "94bfbbc0625666ff73a15c2eed08ad6388f0212696ba37e6862a2eda201d4219a2fcef0e4917b46fd89d85ea23f376fe0f09473e0b9a29421df23c3db19824e578200090d8c128a06a42c6eaa151b5888bdc062f7bcbebf69840e5022348cfd12000000000000000bd74fa9578e865ca1031a4c07298960a8d7af6a13e3723e1ba9b5f349d689c412000000000000000f7e121c51219e79e0603511d92d22731"
+  }
+ ],
+ "mistakes": [
+  {
+   "fate": "missed",
+   "part": "root_claim_hotkey_declared_weight_for",
+   "kind": "multiply became add"
+  },
+  {
+   "fate": "known",
+   "part": "coldkey_swap_actual_weight",
+   "kind": "less-than became at-most"
+  },
+  {
+   "fate": "known",
+   "part": "unstake_all_weight",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "advance",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "add",
+   "kind": "different became equal"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "equal became different"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "equal became different"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "less-than became at-most"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "different became equal"
+  },
+  {
+   "fate": "paid",
+   "miner": 6,
+   "part": "delta_in_for_price",
+   "kind": "less-than became at-most"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "different became equal"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "different became equal"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "different became equal"
+  },
+  {
+   "fate": "missed",
+   "part": "delta_in_for_price",
+   "kind": "equal became different"
+  },
+  {
+   "fate": "missed",
+   "part": "flow_borrow_out",
+   "kind": "subtract became add"
+  },
+  {
+   "fate": "missed",
+   "part": "flow_borrow_out",
+   "kind": "subtract became add"
+  },
+  {
+   "fate": "known",
+   "part": "fund_and_check",
+   "kind": "subtract became add"
+  },
+  {
+   "fate": "known",
+   "part": "swap_tao_for_alpha_with_prepared",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "known",
+   "part": "prepare_swap_core",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "known",
+   "part": "short_cap_counted",
+   "kind": "less-than became at-most"
+  },
+  {
+   "fate": "known",
+   "part": "get_stake_weights_for_network",
+   "kind": "equal became different"
+  },
+  {
+   "fate": "known",
+   "part": "get_stake_weights_for_network",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "get_inherited_for_hotkey_on_subnet_with",
+   "kind": "less-than became at-most"
+  },
+  {
+   "fate": "missed",
+   "part": "get_tao_inherited_for_hotkey_on_subnet",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "get_tao_inherited_for_hotkey_on_subnet",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "get_tao_inherited_for_hotkey_on_subnet",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "block_step_for",
+   "kind": "more-than became at-least"
+  },
+  {
+   "fate": "missed",
+   "part": "block_step_for",
+   "kind": "less-than became at-most"
+  },
+  {
+   "fate": "missed",
+   "part": "distribute_emission",
+   "kind": "less-than became at-most"
+  },
+  {
+   "fate": "known",
+   "part": "distribute_emission",
+   "kind": "multiply became add"
+  },
+  {
+   "fate": "paid",
+   "miner": 7,
+   "part": "distribute_emission",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "known",
+   "part": "distribute_emission",
+   "kind": "less-than became at-most"
+  },
+  {
+   "fate": "missed",
+   "part": "distribute_emission",
+   "kind": "equal became different"
+  },
+  {
+   "fate": "missed",
+   "part": "distribute_emission",
+   "kind": "subtract became add"
+  },
+  {
+   "fate": "known",
+   "part": "epoch_mechanism_with_budgets",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "epoch_mechanism_with_budgets",
+   "kind": "add became subtract"
+  },
+  {
+   "fate": "missed",
+   "part": "distribute_dividends_and_incentives",
+   "kind": "subtract became add"
+  },
+  {
+   "fate": "missed",
+   "part": "distribute_dividends_and_incentives",
+   "kind": "add became subtract"
+  }
+ ]
+}

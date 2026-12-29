@@ -12,10 +12,12 @@ export function Beam({ tilt, turn, children }: { tilt: number; turn: number; chi
     if (still) { gsap.set(el.querySelector('.plank'), { rotation: tilt }); gsap.set(el.querySelectorAll('.coin'), { autoAlpha: tilt ? 0 : 1 }); return }
     const t = gsap.timeline({ defaults: { overwrite: 'auto' } })
     t.to(el.querySelector('.load'), { rotation: narrow ? tilt * 0.6 : tilt, duration: tilt ? 1.5 : 0.7, ease: tilt ? 'elastic.out(1, 0.42)' : 'power3.out' }, 0)
-    const roll = el.offsetWidth * 1.1
+    const wide = el.querySelector<HTMLElement>('.plank')!.offsetWidth
     gsap.utils.toArray<SVGElement>(el.querySelectorAll('.coin')).forEach((c, i) => {
-      if (!tilt) return void t.to(c, { x: 0, rotation: 0, duration: 0.6, ease: 'power2.out' }, 0)
-      const x = Math.sign(tilt) * roll; t.to(c, { x, rotation: (x / (2 * Math.PI * R)) * 360, duration: 1.9, ease: 'power2.in' }, 0.25 + 0.07 * i)
+      if (!tilt) return void t.set(c, { y: 0, x: 0, rotation: 0 }, 0).to(c, { autoAlpha: 1, duration: 0.4 }, 0)
+      // Each coin rolls to the low end of the beam, then falls off it.
+      const place = (COINS[i]! / 100) * wide, x = tilt < 0 ? -place - R : wide - place + R, secs = 0.5 + 1.1 * Math.sqrt(Math.abs(x) / wide), start = 0.25 + 0.07 * i, turnBy = (x / (2 * Math.PI * R)) * 360
+      t.to(c, { x, rotation: turnBy, duration: secs, ease: 'power2.in' }, start).to(c, { y: 190, x: x + Math.sign(x) * 70, rotation: turnBy * 1.2, duration: 0.5, ease: 'power1.in' }, start + secs).to(c, { autoAlpha: 0, duration: 0.18 }, start + secs + 0.32)
     })
   }, { dependencies: [tilt, turn], scope: root })
   return <div className="scale" ref={root}>

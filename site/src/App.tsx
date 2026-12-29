@@ -9,10 +9,10 @@ import { fromLink, toLink, type Place } from './link.ts'
 import { refusal } from './refusals.ts'
 import { PAIRS, type Bug, type PairId } from './protocol.ts'
 import { useEngine } from './useEngine.ts'
+import { Alert } from './Alert.tsx'
+import { changed, partOf } from './mistakes.ts'
 import pool from './bugs.json'
 
-const SWAP: Record<string, string> = { 'add became subtract': 'a plus into a minus', 'subtract became add': 'a minus into a plus', 'multiply became add': 'a times into a plus', 'less-than became at-most': '“less than” into “at most”', 'at-most became less-than': '“at most” into “less than”', 'more-than became at-least': '“more than” into “at least”', 'at-least became more-than': '“at least” into “more than”', 'equal became different': '“is the same” into “is different”', 'different became equal': '“is different” into “is the same”' }
-const changed = (b: Bug): string => `We had turned ${SWAP[b.kind]} in the part of the code called ${b.name.split('::').pop()}.`
 interface Hidden { list: List; bug: Bug }
 const HIDDEN = pool as unknown as readonly Hidden[]
 /** Lists that show something on each pair of real releases. */
@@ -42,35 +42,40 @@ export function App() {
     addEventListener('popstate', show); return () => removeEventListener('popstate', show)
   }, [play, clear])
   useEffect(() => { document.title = told ? `${told.sentence} Breakeven` : 'Breakeven: does the money still add up?' }, [told?.sentence])
-  return <main>
-    <header className="top"><a className="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13.5 29 10v3.6L3 17z" /><path d="M16 15.5 23 28H9z" /></svg>Breakeven</a><nav aria-label="Project"><a href="https://github.com/egbujor-emmanuel/breakeven#readme">Code</a><a href="https://github.com/egbujor-emmanuel/breakeven/blob/main/subnet/README.md">Run a miner</a></nav></header>
+  const books = told?.lines.length ? told.lines : ['TAO in wallets', 'TAO in the pools', 'Subnet 2 coins', 'Subnet 3 coins'].map((label) => ({ label, old: '', new: '', out: [false, false] as const }))
+  return <>
+    <header className="top"><a className="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13.5 29 10v3.6L3 17z" /><path d="M16 15.5 23 28H9z" /></svg>Breakeven</a><nav aria-label="On this page"><a href="#signing">For keyholders</a><a href="#round">For miners</a><a href="#rounds">Rounds</a><a href="https://github.com/egbujor-emmanuel/breakeven#readme">Code</a></nav></header>
+    <main>
     <section className="hero" aria-labelledby="title">
-      <h1 id="title">Does the money still add up?</h1>
-      <p className="lede">Every Bittensor release changes the code that holds people’s money. Play the same actions on two versions of the real code, and see who ends up with what.</p>
-      <div className="controls">
-        <label><span>Compare</span><select value={pair} disabled={busy} onChange={(e) => { const p = e.target.value as PairId; setPair(p); open(p === 'hidden' ? HIDDEN[which]!.list : SHOWS[p]) }}>{PAIRS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
-        <button type="button" className="play" disabled={busy} onClick={go}>{busy ? 'Playing' : 'Play the list'}</button>
-        {pair === 'hidden' && <button type="button" className="plain" disabled={busy} onClick={() => { const n = (which + 1) % HIDDEN.length; setWhich(n); open(HIDDEN[n]!.list) }}>Hide a different mistake</button>}
+      <div className="say">
+        <h1 id="title">Does the money still add up?</h1>
+        <p className="lede">Every Bittensor release changes the code that holds people’s money. Play the same actions on two versions of the real code, and see who ends up with what.</p>
+        <div className="controls">
+          <label><span>Compare</span><select value={pair} disabled={busy} onChange={(e) => { const p = e.target.value as PairId; setPair(p); open(p === 'hidden' ? HIDDEN[which]!.list : SHOWS[p]) }}>{PAIRS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
+          <button type="button" className="play" disabled={busy} onClick={go}>{busy ? 'Playing' : 'Play the list'}</button>
+          {pair === 'hidden' && <button type="button" className="plain" disabled={busy} onClick={() => { const n = (which + 1) % HIDDEN.length; setWhich(n); open(HIDDEN[n]!.list) }}>Hide a different mistake</button>}
+        </div>
       </div>
       <Beam tilt={told?.tilt ?? 0} turn={turn}>
         <div className="sheet">
-          <div className="side">
-            <Editor key={load} list={list} disabled={busy} onChange={(l) => { setList(l); if (status.kind !== 'idle') clear() }} />
-          </div>
+          <Alert key={turn}>{told && <p className={`result ${told.mood}`}>{told.sentence}</p>}</Alert>
+          <p className="band" aria-hidden="true">The list, played on both</p>
+          <div className="side"><Editor key={load} list={list} disabled={busy} onChange={(l) => { setList(l); if (status.kind !== 'idle') clear() }} /></div>
           <div className="books"><table>
             <caption className="visually-hidden">The books on both versions</caption>
-            <thead><tr><td /><th scope="col">{it.oldName}</th><th scope="col">{it.newName}</th></tr></thead>
-            <tbody>{(told?.lines.length ? told.lines : ['TAO in wallets', 'TAO in the pools', 'Subnet 2 coins', 'Subnet 3 coins'].map((label) => ({ label, old: '', new: '', out: [false, false] as const }))).map((l) => <tr key={l.label} ><th scope="row" className={l.out[1] ? 'out' : undefined}>{l.label}</th><td className={l.out[0] ? 'out' : undefined}><Money text={l.old} /></td><td className={l.out[1] ? 'out' : undefined}><Money text={l.new} /></td></tr>)}</tbody>
+            <thead><tr><th scope="col">The books</th><th scope="col">{it.oldName}</th><th scope="col">{it.newName}</th></tr></thead>
+            <tbody>{books.map((l) => <tr key={l.label} className={l.out[0] || l.out[1] ? 'bad' : undefined}><th scope="row">{l.label}</th><td className={l.out[0] ? 'out' : undefined}><Money text={l.old} /></td><td className={l.out[1] ? 'out' : undefined}><Money text={l.new} /></td></tr>)}</tbody>
           </table>{told && told.more > 0 && <p className="more">{told.more} more balance{told.more === 1 ? '' : 's'} changed</p>}</div>
         </div>
       </Beam>
       <div className="answer" role="status" ref={answer}>
         {status.kind === 'idle' && <p className="next">{pair === 'hidden' ? 'One wrong step is hidden in our copy. Press play, or change the list first.' : 'Both are the code Bittensor really released. Press play, or change the list first.'}</p>}
         {status.kind === 'busy' && <p className="next">{status.text}</p>}
-        {status.kind === 'failed' && <p className="result">{status.text}</p>}
-        {told && <><p className={`result ${told.mood}`}>{told.sentence}</p><p className="next">{told.next}{found && bug && ` ${changed(bug)}`}</p><p><CopyButton key={turn} text={location.href} idle="Copy a link to this result" /></p></>}
+        {status.kind === 'failed' && <p className="next">{status.text}</p>}
+        {told && <><p className="next">{told.next}{found && bug && ` ${changed(bug.kind, partOf(bug.name))}`}</p><p><CopyButton key={turn} text={location.href} idle="Copy a link to this result" /></p></>}
       </div>
     </section>
     <Below />
-  </main>
+    </main>
+  </>
 }
