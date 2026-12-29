@@ -28,7 +28,11 @@ const release = (v: string): Promise<Loaded> => once(releases, v, async () => {
 })
 const world = (v: string): Promise<Chain> => once(worlds, v, async () => { const [{ spec }, saved] = await Promise.all([release(v), get(`/worlds/${v}.bin`)]); return unpack(spec, saved) })
 async function sides(id: PairId, bug: Bug | null): Promise<{ w: Chain; a: Spec; b: Spec }> {
-  const pair = PAIRS.find((p) => p.id === id)!, w = await world(pair.old), a = await release(pair.old)
+  const pair = PAIRS.find((p) => p.id === id)!
+  // Each release takes about 100 MB once it runs, so only the pair in use is kept. The files themselves stay in the browser's cache.
+  for (const m of [releases, worlds]) for (const v of m.keys()) if (v !== pair.old && v !== pair.new) m.delete(v)
+  if (id !== 'hidden') hidden = null
+  const w = await world(pair.old), a = await release(pair.old)
   if (!bug) return { w, a: a.spec, b: (await release(pair.new)).spec }
   if (hidden?.id !== bug.id) hidden = { id: bug.id, spec: a.spec.withCode(Runtime.limited(plant(a.code, bug))) }
   return { w, a: a.spec, b: hidden.spec }

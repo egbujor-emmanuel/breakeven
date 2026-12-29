@@ -8,23 +8,30 @@ const TRICKS = [
   ['Send code that attacks a validator', 'A list is names, amounts and waits. Anything else is refused, and lists are played by a process that cannot read a key, write a file or start a program.'],
   ['Send a list that never ends', 'Every list has a work limit, counted in steps, so all validators stop at the same point.'],
 ] as const
+const HOME = 'https://github.com/egbujor-emmanuel/breakeven'
 export function Below() {
   return <>
-    <section className="split" aria-labelledby="signing">
-      <div><h2 id="signing">For the people who sign releases</h2>
-        <p>A Bittensor release goes live once two of three keyholders sign it. Over 11 recent releases the middle wait was 22 minutes, and 8 of them were live within the hour.</p>
-        <p>That is too short to work out by hand whose money the new code changes. Breakeven plays its whole collection of lists on both releases and answers on one page, within minutes.</p>
-        <p>These are saved reports of real releases. The marked digits are the ones that changed.</p></div>
+    <section className="work" aria-labelledby="signing"><h2 id="signing" tabIndex={-1}>For the people who sign releases</h2>
+      <div className="intro"><p>A Bittensor release goes live once two of three keyholders sign it. Over 11 recent releases the middle wait was 22 minutes, and 8 of them were live within the hour. That is too short to work out by hand whose money the new code changes.</p>
+        <p>Breakeven plays its whole collection of lists on both releases and answers on one page, within minutes. These are saved reports of real releases. The underlined digits are the ones that changed.</p></div>
       <Report />
     </section>
     <Earn />
     <Rounds />
-    <section aria-labelledby="tricks"><h2 id="tricks">Ways to cheat, and what happens</h2>
-      <div className="versus"><p className="band" aria-hidden="true"><span>What somebody tries</span><span>What happens</span></p><dl className="tricks">{TRICKS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl></div>
+    <section className="ruled" aria-labelledby="tricks"><h2 id="tricks">Ways to cheat, and what happens</h2>
+      <dl>{TRICKS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </section>
-    <section aria-labelledby="real"><h2 id="real">If a list breaks the real code</h2>
-      <p className="lede">That is the biggest find of all, and it stays private. The miner locks in only a fingerprint of the list and tells the Bittensor team in private. Once a release has fixed it, the miner opens the list and earns half a round.</p>
+    <section className="ruled" aria-labelledby="real"><h2 id="real">If a list breaks the real code</h2>
+      <p className="big">That is the biggest find of all, and it stays private. The miner locks in only a fingerprint of the list and tells the Bittensor team in private. Once a release has fixed it, the miner opens the list and earns half a round.</p>
     </section>
-    <footer className="foot"><p>Breakeven is subnet 809 on Bittensor’s test network.</p><nav aria-label="Project"><a href="https://github.com/egbujor-emmanuel/breakeven#readme">Code</a><a href="https://github.com/egbujor-emmanuel/breakeven/blob/main/subnet/README.md">Run a miner</a><a href="https://github.com/egbujor-emmanuel/breakeven/blob/main/THREAT_MODEL.md">Every attack we tested</a></nav></footer>
+    <footer className="foot">
+      <div className="close"><div className="stand" aria-hidden="true" /><div><p className="end">Run it yourself.</p><p>Everything here can be checked from the code and the chain.</p><p className="acts"><a className="play" href={`${HOME}#readme`}>Read the code</a><a className="under" href={`${HOME}/blob/main/subnet/README.md`}>Run a miner</a></p></div></div>
+      <div className="block">
+        <dl><dt>Network</dt><dd>Subnet 809 on Bittensor’s test network</dd></dl>
+        <dl><dt>Run by</dt><dd>The validator and the four miners are ours</dd></dl>
+        <dl><dt>Safety</dt><dd><a href={`${HOME}/blob/main/THREAT_MODEL.md`}>Every attack we tested</a></dd></dl>
+        <dl><dt>Drawing</dt><dd><a href="https://21st.dev/@kedhareswer/templates/isometric-portfolio-template">Based on a template by Kedhareswer Naidu</a></dd></dl>
+      </div>
+    </footer>
   </>
 }

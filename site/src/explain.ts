@@ -2,9 +2,11 @@
 import { coins } from '../../engine/src/words.ts'
 import type { Pair, Result } from './protocol.ts'
 export interface Line { label: string; old: string; new: string; /** Which side does not add up. Only that one is shown in red. */ out: readonly [old: boolean, new: boolean] }
-export interface Told { mood: 'level' | 'off' | 'stopped' | 'changed'; tilt: number; sentence: string; next: string; lines: Line[]; more: number }
+/** One amount that came out different, for the drawing. */
+export interface Gap { label: string; amount: string; size: number }
+export interface Told { mood: 'level' | 'off' | 'stopped' | 'changed'; tilt: number; sentence: string; next: string; lines: Line[]; more: number; gaps: Gap[] }
 
-const TINY = 100_000n, BOOKS = ['coins', 'stake', 'subnet2', 'subnet3'] as const, MOST = 2
+const TINY = 100_000n, BOOKS = ['coins', 'stake', 'subnet2', 'subnet3'] as const, MOST = 2, BLOCKS = 3
 const abs = (n: bigint): bigint => (n < 0n ? -n : n)
 export const amount = (n: bigint): string => (abs(n) < TINY ? `${abs(n).toLocaleString('en-US')} billionth${abs(n) === 1n ? '' : 's'}` : coins(abs(n)))
 const label = (b: string): string => ({ coins: 'TAO in wallets', stake: 'TAO in the pools' })[b] ?? `Subnet ${b.replace('subnet', '')} coins`
@@ -25,7 +27,11 @@ export function explain(r: Result, pair: Pair, refused: readonly string[] = []):
   const books: Line[] = played ? BOOKS.map((b) => { const x = byBook.get(b), before = x ? x.before : r.outcome === 'both' ? '0' : null, after = BigInt(x?.after ?? 0); return { label: label(b), old: before === null ? 'Cannot play this' : state(BigInt(before)), new: state(after), out: [before !== null && before !== '0', after !== 0n] } }) : []
   const size = (c: { before: string; after: string }) => abs(BigInt(c.after) - BigInt(c.before)), moved = [...r.changes].sort((a, b) => (size(b) > size(a) ? 1 : size(b) < size(a) ? -1 : 0))
   const lines = [...books, ...moved.slice(0, MOST).map((c) => ({ label: `${c.who === 'Pool' ? '' : c.who + "'s "}${what(c.who, c.what)}`, old: coins(BigInt(c.before)), new: coins(BigInt(c.after)), out: [false, false] as const }))].map((l) => ({ ...l, label: big(l.label) }))
-  const say = (mood: Told['mood'], tilt: number, sentence: string, next: string): Told => ({ mood, tilt, sentence, next: [...refused, next].filter(Boolean).join(' '), lines, more: Math.max(0, moved.length - MOST) })
+  // The drawing shows what does not add up. If it all adds up, it shows whose money moved, largest first.
+  const wrong = r.books.map((b) => ({ label: big(label(b.book)), n: BigInt(b.after), say: ['missing', 'too many'] })), other = moved.map((c) => ({ label: big(`${c.who === 'Pool' ? 'pool, ' : c.who + "'s "}${what(c.who, c.what)}`), n: BigInt(c.after) - BigInt(c.before), say: ['less', 'more'] }))
+  const out = wrong.filter((g) => g.n !== 0n).sort((a, b) => (abs(b.n) > abs(a.n) ? 1 : -1))
+  const gaps = played ? (out.length ? out : other).slice(0, BLOCKS).map((g) => ({ label: g.label, amount: `${amount(g.n)} ${g.say[g.n < 0n ? 0 : 1]}`, size: Math.min(1, abs(g.n).toString().length / 13) })) : []
+  const say = (mood: Told['mood'], tilt: number, sentence: string, next: string): Told => ({ mood, tilt, sentence, next: [...refused, next].filter(Boolean).join(' '), lines, more: Math.max(0, moved.length - MOST), gaps })
   const top = moved.find((c) => c.who !== 'Pool') ?? moved[0], d = top ? BigInt(top.after) - BigInt(top.before) : 0n
   const change = top ? `${top.who === 'Pool' ? 'A pool' : top.who} ends with ${about(d)} ${d < 0n ? 'less' : 'more'}` : ''
   if (r.outcome === 'halts new') return say('stopped', -2.6, `${pair.newName} stops the whole chain on this list.`, hidden ? 'You found the mistake.' : 'Nobody should sign this one.')

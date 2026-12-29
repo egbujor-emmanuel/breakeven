@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { spec as load } from '../../engine/test/kit.ts'
 import { makeWorld } from '../../engine/src/world.ts'
 import { compare } from '../../engine/src/release.ts'
-import type { List, Step } from '../../engine/src/list.ts'
+import { checkList, play, type List, type Step } from '../../engine/src/list.ts'
 import { FORMS, newPerson } from '../src/forms.ts'
 import { refusal } from '../src/refusals.ts'
 import { explain } from '../src/explain.ts'
@@ -32,7 +32,8 @@ test('every refusal an edit on the page can cause has its own plain words', () =
   const missing = new Set<string>()
   for (const who of ['Dave', 'Ferdie']) for (const [action, f] of Object.entries(FORMS)) for (const scale of [0, 1e-6, 5, 1e6]) {
     const step = [who, action, ...f.start.map((x) => (typeof x === 'number' && x > 1e6 ? Math.min(Number.MAX_SAFE_INTEGER, Math.round(x * scale)) : typeof x === 'string' && x.endsWith('_hk') ? `@${who}_hk` : x))] as unknown as Step
-    for (const x of run([step, ['wait', 7]]).refused) if (refusal(step, x).includes('the chain says')) missing.add(x.why)
+    const c = world.fork(s); c.block() // One copy is enough here: a comparison would play the same code twice.
+    for (const x of play(c, checkList(s, [step, ['wait', 7]])).filter((t) => t.answer !== 'ok').map((t) => ({ step: t.step, why: t.answer }))) if (refusal(step, x).includes('the chain says')) missing.add(x.why)
   }
   assert.deepEqual([...missing], [])
 })

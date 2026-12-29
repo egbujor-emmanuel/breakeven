@@ -1,2 +1,0 @@
-import { chromium } from 'playwright-core'
-const b = await chromium.launch({ channel: 'chrome', headless: true }); for (const w of [1280, 390]) { const p = await b.newPage({ viewport: { width: w, height: 700 } }); await p.goto(process.env.URL ?? 'http://127.0.0.1:4173/'); const s = p.locator('section:has(#rounds)'); await s.waitFor(); await s.screenshot({ path: `tmp/rounds-${w}.png` }); console.log(w, (await s.innerText()).replace(/\s+/g, ' '), await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)); await p.close() } await b.close()
