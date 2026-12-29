@@ -3,7 +3,7 @@
 name: rounds
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '11,41 * * * *' # twice an hour, because GitHub drops some; a run with nothing new changes nothing
   workflow_dispatch:
 permissions:
   contents: write
