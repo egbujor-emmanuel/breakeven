@@ -60,7 +60,7 @@ npm run check
 | Each extra miner | About 23 seconds more for a validator in a 90-minute round | [evidence/scale](evidence/scale/README.md) |
 | Browser and Node | The same list ends in the same state, to the last bit | [same-answer.txt](evidence/browser/same-answer.txt) |
 | Time a release waits before it goes live | 22 minutes in the middle, over 11 releases. A twelfth, v500, was replaced before it was signed and is not counted | [signing-window.txt](evidence/releases/signing-window.txt) |
-| Tests | 159 pass, 0 fail, on GitHub's computers | [github.txt](evidence/tests/github.txt) |
+| Tests | 174 pass, 0 fail, on GitHub's computers | [github.txt](evidence/tests/github.txt) |
 | Site audit (Lighthouse, phone) | 100 for accessibility, best practices, SEO and agentic browsing | [lighthouse.json](evidence/site/lighthouse.json) |
 
 The validator and the four miners behind these rounds are ours.

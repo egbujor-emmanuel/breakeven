@@ -67,5 +67,5 @@
     "file": "evidence/testnet/rounds/19578.json",
     "check": "rounds"
   },
-  { "claim": "159 tests pass and none fail on GitHub's computers", "file": "evidence/tests/github.txt", "check": "tests" }
+  { "claim": "174 tests pass and none fail on GitHub's computers", "file": "evidence/tests/github.txt", "check": "tests" }
 ]
