@@ -41,6 +41,9 @@ export async function record(id, { url, warm = 1, draft = false, at: spot = [980
     async point(t, { dx = 0.5, dy = 0.5, s = 0.55 } = {}) { const from = { ...cursor }, to = await centre(t, dx, dy), n = Math.max(1, Math.round(s * FPS)); for (let i = 1; i <= n; i++) { const k = smooth(i / n); cursor.x = from.x + (to.x - from.x) * k; cursor.y = from.y + (to.y - from.y) * k; await page.mouse.move(cursor.x, cursor.y); await frame(); } },
     async press() { cursor.press = 0.01; sounds.push({ at: now(), sound: 'click' }); },
     async click(t, o) { await r.point(t, o); await r.press(); await page.mouse.down(); await page.mouse.up(); for (let i = 0; i < 3; i++) await frame(); },
+    async drag(t, to, { s = 0.9, ...o } = {}) { await r.point(t, o); await r.press(); await page.mouse.down(); await r.point(to, { s }); await page.mouse.up(); },
+    /** Scrolls the page to a height, slow at both ends. */
+    async scroll(to, s = 1) { const from = await page.evaluate(() => scrollY), n = Math.round(s * FPS); for (let i = 1; i <= n; i++) { await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), from + (to - from) * smooth(i / n)); await frame(); } },
     /** The browser draws its own menus outside the page, so the choice is made on the click. */
     async choose(t, v, o) { await r.point(t, o); await r.press(); await (typeof t === 'string' ? page.locator(t).first() : t).selectOption(v); for (let i = 0; i < 4; i++) await frame(); },
     async type(s, perSecond = 14) { let due = 0; for (const ch of s) { await page.keyboard.type(ch); sounds.push({ at: now(), sound: 'key' }); due += FPS / perSecond; while (due >= 1) { await frame(); due--; } } },
