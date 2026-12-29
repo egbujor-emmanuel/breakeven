@@ -78,6 +78,10 @@ The Bittensor team already checks its own totals, rehearses upgrades on a copy o
 
 ## How the subnet works
 
+![One real round of subnet 809 in five sheets, from the locked entries at the bottom to the paid miners at the top](docs/images/round.png)
+
+<details><summary>The same thing as a flow chart</summary>
+
 ```mermaid
 flowchart LR
   M[Miner writes short lists of money actions] -->|locked to a future public random number| C[(Bittensor chain)]
@@ -93,6 +97,8 @@ flowchart LR
   J -->|every sound list| K[Public collection]
   K --> S[One page for the people who sign]
 ```
+
+</details>
 
 1. **Miners lock their lists.** Up to 12 lists, 240 blocks long in all. A list is names, amounts and waits, never a program.
 2. **One number opens everything.** Every 90 minutes a public random number opens all entries at once, and picks which single instructions to break in copies of the real code. Nobody, including us, knows the answers while entries are open.
