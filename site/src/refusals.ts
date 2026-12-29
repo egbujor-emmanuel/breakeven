@@ -2,7 +2,7 @@
 import type { Step } from '../../engine/src/list.ts'
 export interface Refused { step: number; why: string }
 const LOW = 'the amount is too small for the chain', NO_KEY = (_: string, held: string) => `${held} runs no key on this network, so pick somebody else after “with”`
-const SHORT = (who: string, held: string) => `${who} does not have that many coins with ${held}`
+const SHORT = (who: string, held: string) => `${who} does not have that many coins ${who === held ? 'there' : `with ${held}`}`
 const WORDS: Record<string, string | ((who: string, held: string) => string)> = {
   InsufficientStake: SHORT, NotEnoughStakeToWithdraw: SHORT, InsufficientStakeForLock: SHORT, NotEnoughBalanceToStake: (who) => `${who} does not have that much TAO`, Underflow: (who) => `${who} does not have that much TAO`,
   AmountTooLow: LOW, InvalidAmount: LOW, BelowMinNotional: 'the loan is smaller than the chain allows', LongInterestCapExceeded: 'the loan is larger than the chain allows', ShortInterestCapExceeded: 'the loan is larger than the chain allows',

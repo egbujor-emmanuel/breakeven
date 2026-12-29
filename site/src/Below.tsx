@@ -2,10 +2,11 @@ import { Report } from './Report.tsx'
 import { Earn } from './Earn.tsx'
 import { Rounds } from './Rounds.tsx'
 const TRICKS = [
+  ['Send an old list again', 'What the public collection already catches pays nobody. Validators also remember the lists it had to drop.'],
   ['Copy another miner', 'Entries stay locked until the round closes, and each one names its author. A copied entry is thrown out.'],
   ['Run a hundred identities', 'A mistake pays once, however many identities catch it.'],
   ['Get the answers early', 'The answers come from a number that is published after entries close.'],
-  ['Send code that attacks a validator', 'A list is names, amounts and waits. Anything else is refused, and lists are played by a process that cannot read a key, write a file or start a program.'],
+  ['Send code that attacks a validator', 'A list is names, amounts and waits. Anything else is refused, and lists are played by a process that cannot read a key, write a file, start a program or reach the network.'],
   ['Send a list that never ends', 'Every list has a work limit, counted in steps, so all validators stop at the same point.'],
 ] as const
 const HOME = 'https://github.com/egbujor-emmanuel/breakeven'

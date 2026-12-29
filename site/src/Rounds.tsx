@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { clamp, ease } from './solid.ts'
 import { FATES, tell, type Fate, type Mistake } from './mistakes.ts'
+import { Miners } from './Miners.tsx'
 import { edgeOf, fillOf, Hatch } from './Tones.tsx'
 interface Round { round: number; closed: number; miners: number; lists: number; voted: boolean; mistakes: Mistake[] }
 type Hold = { jaw: 0 | 1 } | { at: number; lo: number; hi: number }
@@ -23,7 +24,7 @@ function Measure({ net, all }: { net: number; all: readonly Round[] }) {
   // The tool opens by itself once, so the reading is seen to change.
   useEffect(() => {
     if (touched.current) return
-    const a = Math.floor(n * 0.25), b = n - 1; if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setRange([a, b]); return }
+    const a = 0, b = n - 1; if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setRange([a, b]); return }
     setRange([a, a]); let raf = 0, t0 = 0
     const tick = (now: number) => { t0 ||= now; const k = clamp((now - t0) / 1400); if (touched.current) return; setRange([a, a + Math.round((b - a) * ease(k))]); if (k < 1) raf = requestAnimationFrame(tick) }
     const io = new IntersectionObserver(([e]) => { if (e!.isIntersecting) { io.disconnect(); raf = requestAnimationFrame(tick) } }, { threshold: 0.5 }); io.observe(box.current!)
@@ -43,7 +44,7 @@ function Measure({ net, all }: { net: number; all: readonly Round[] }) {
     onPointerDown={(e) => { e.stopPropagation(); grab(e, { jaw: k }) }} onKeyDown={(e: KeyboardEvent) => { const by = STEP[e.key]; if (!by) return; e.preventDefault(); if (k) set(lo, Math.max(lo, hi + by)); else set(Math.min(hi, lo + by), hi) }} />
   const arrows = (e: KeyboardEvent) => { const by = STEP[e.key]; if (!by) return; e.preventDefault(); setAt(clamp((at ?? -1) + by, 0, flat.length - 1)) }
   return <section className="measure" aria-labelledby="rounds">
-    <h2 id="rounds" tabIndex={-1}>{paid} mistake{paid === 1 ? '' : 's'} caught by miners in {held.length} round{held.length === 1 ? '' : 's'}</h2>
+    <h2 id="rounds" tabIndex={-1}>{paid} mistake{paid === 1 ? '' : 's'} caught first by miners in {held.length} round{held.length === 1 ? '' : 's'}</h2>
     <p className="wide-text">Each square is one mistake we hid in a copy of the real code, on subnet {net} of Bittensor’s test network. The four miners and the validator are ours. GitHub’s computers work the rounds out again from what is on the chain, compare the result with our vote, and <a href="https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl">keep a public record</a>. <a href="https://github.com/egbujor-emmanuel/breakeven/blob/main/subnet/README.md#run-a-miner-or-a-validator">You can do the same</a>.</p>
     <div className="caliper">
       <div className="grid" ref={box} onPointerDown={(e) => { const { x } = place(e); read(e); if (!e.button && x >= lo && x <= hi + 1) grab(e, { at: x, lo, hi }) }} onPointerMove={drag} onPointerUp={() => { hold.current = null }} onPointerCancel={() => { hold.current = null }} onPointerLeave={() => { if (!hold.current) setAt(null) }}>
@@ -57,5 +58,6 @@ function Measure({ net, all }: { net: number; all: readonly Round[] }) {
     <div className="key" role="group" tabIndex={0} aria-label="The arrow keys read out each mistake" onKeyDown={arrows}>{picked ? <p aria-live="polite">Round {picked.r.round}. {tell(picked.m)}</p> : <ul>{FATES.map(([f, t]) => <li key={f}><svg viewBox="0 0 16 16" aria-hidden="true"><rect x={0.5} y={0.5} width={15} height={15} fill={fillOf(f, 'round-hatch')} stroke={edgeOf(f)} /></svg>{t}</li>)}</ul>}</div>
     <div className="visually-hidden"><table><caption>Rounds, oldest first</caption><thead><tr><th scope="col">Round</th><th scope="col">Closed</th><th scope="col">Lists played</th><th scope="col">Caught by miners</th><th scope="col">Already caught by the collection</th><th scope="col">Caught by nobody</th></tr></thead>
       <tbody>{rounds.map((r) => <tr key={r.round}><th scope="row">{r.round}</th><td>{day.format(r.closed * 1000)} {hour.format(r.closed * 1000)}</td><td>{r.lists}</td><td>{r.voted ? count([r], 'paid') : 'Vote not accepted'}</td><td>{count([r], 'known')}</td><td>{count([r], 'missed')}</td></tr>)}</tbody></table></div>
+    <Miners />
   </section>
 }

@@ -23,6 +23,6 @@ export function Head({ onPaper }: { onPaper: () => void }) {
     <a className="home" href="/" aria-label="Breakeven, back to the top" onClick={(e) => jump(e, '')}><i className="slot" /><span className="name">Breakeven</span></a>
     <nav aria-label="On this page">{PARTS.map(([id, t]) => <a key={id} href={`#${id}`} aria-current={here === id ? 'location' : undefined} onClick={(e) => jump(e, id)}>{t}</a>)}
       <a className="wide" href="https://github.com/egbujor-emmanuel/breakeven#readme">Code</a>
-      <button type="button" aria-label={blue ? 'Switch to white paper' : 'Switch to blueprint'} onClick={flip}><i className="swatch" /><span className="wide">{blue ? 'White paper' : 'Blueprint'}</span></button></nav>
+      <button type="button" aria-label={blue ? 'Switch to white paper' : 'Switch to blue paper'} title={blue ? 'White paper' : 'Blue paper'} onClick={flip}><i className="swatch" /><span className="wide">{blue ? 'White paper' : 'Blue paper'}</span></button></nav>
   </header>
 }
