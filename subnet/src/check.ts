@@ -148,6 +148,7 @@ if (import.meta.main) {
     past = file && fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '',
     wrong = brokenAt(past)
   if (wrong !== null) throw new Error(`the log was changed: round ${wrong} does not follow from the line before it`)
+  console.log('reading the test network')
   const net = await live(o.url!)
   let text = past,
     disagreed = false
@@ -157,6 +158,7 @@ if (import.meta.main) {
       last = await lastVoted(net, netuid)
     let next = o.round ? Number(o.round) : done === undefined ? last : done + 1
     if (!o.round && done === undefined) for (let back = 0; back < 2 && !(await votedFor(net, netuid, next)); back++) next--
+    if (next <= last) console.log(`round ${next}: playing it here, from the entries on the chain. This takes a few minutes, longer the first time`)
     if (!o.round && next > last) console.log(`nothing new: our validator last voted on round ${last}`)
     for (let i = 0; i < Number(o.most) && next <= (o.round ? openRound() - 1 : last); i++, next++) {
       const line = await check(net, netuid, next, o['from-start'])
