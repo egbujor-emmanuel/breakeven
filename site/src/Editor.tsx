@@ -9,7 +9,7 @@ const withArg = (s: Step, i: number, v: Arg): Step => s.map((x, j) => (j === i ?
 function Amount({ value, onChange, name }: { value: string; onChange: (n: number | string) => void; name: string }) {
   const [text, setText] = useState(value), [no, setNo] = useState(''), bad = toUnits(text) === null, why = useId()
   return <><input className="amount" inputMode="decimal" aria-label={name} aria-invalid={bad} aria-describedby={no ? why : undefined} value={text} style={{ width: `calc(${Math.max(3, text.length + 1)}ch + 18px)` }}
-    onChange={(e) => { setNo(''); setText(e.target.value); const n = toUnits(e.target.value); if (n !== null) onChange(n) }} onBlur={() => { if (!bad) return; setNo(`${text.trim() ? `“${text.trim().slice(0, 24)}” is not an amount the chain can take` : 'An amount is needed'}, so this is ${value} again. Use a number from 0 to 999,999,999, such as 12.5.`); setText(value) }} />
+    onChange={(e) => { setNo(''); setText(e.target.value); const n = toUnits(e.target.value); if (n !== null) onChange(n) }} onBlur={() => { if (!bad) return; setNo(`${text.trim() ? `“${text.trim().slice(0, 24)}” is not an amount this page can play` : 'An amount is needed'}, so this is ${value} again. Use a number from 0 to 999,999,999, such as 12.5.`); setText(value) }} />
     {no && <small className="no" id={why} role="status">{no}</small>}</>
 }
 function Pick({ value, options, onChange, name }: { value: string; options: readonly (readonly [string, string])[]; onChange: (v: string) => void; name: string }) {

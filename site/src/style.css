@@ -39,7 +39,7 @@ svg { display: block }
 select, input { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--dim); border-radius: 0; height: 34px; padding: 0 7px; max-width: 100% } .controls select, .bar select { height: 44px; padding-left: 12px }
 select { appearance: none; padding-right: 28px; cursor: pointer; text-overflow: ellipsis; background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 14px center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 8px center / 6px 6px no-repeat, var(--paper) } select:disabled { cursor: progress }
 select:hover:enabled, input:hover:enabled { border-color: var(--hot) }
-.amount { text-align: right; min-width: 46px } .no { flex-basis: 100%; color: var(--hot); font-size: 15px; line-height: 1.35 } input[type=number] { width: 5.5ch } input[aria-invalid=true] { border: 2px solid var(--hot) }
+.amount { text-align: right; min-width: 46px } .no { order: 1; flex-basis: 100%; color: var(--hot); font-size: 15px; line-height: 1.35 } input[type=number] { width: 5.5ch } input[aria-invalid=true] { border: 2px solid var(--hot) }
 
 /* The sheet: a list, then the same books twice. Blue is always the newer code. */
 .plate, .paper { border: 1px solid var(--ink); background: var(--paper); margin-top: 22px }
