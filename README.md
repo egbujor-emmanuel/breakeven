@@ -9,7 +9,7 @@
 
 [![Pressing "Play the list" on the site. Bittensor's real code runs twice, and about 30 of subnet 2's coins go missing in the copy with a mistake in it](docs/images/play.gif)](https://breakeven-subnet.pages.dev)
 
-Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong comparison in the new code, his 30 coins never return, and nobody notices until somebody tries exactly that. Breakeven pays people to try it first.
+Bittensor's code changes about every two days, and one small mistake in it can make people's coins disappear. Breakeven runs the old and the new version side by side on a private copy, does the same everyday things on both, and shows who ends up with more or less. Miners are paid for finding the actions worth trying.
 
 | Start here | What it is |
 |---|---|

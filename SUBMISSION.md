@@ -4,7 +4,7 @@
 When Bittensor changes the code that holds people's money, does the money still add up? Breakeven answers on one page, before the release is signed.
 
 ## Overview
-Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong comparison in the new code, his 30 coins never return, and nobody notices until somebody tries exactly that.
+Breakeven checks whether a new version of Bittensor changes anybody's money by mistake.
 
 Bittensor published 13 releases in the first four weeks of December 2026. Each goes live once two of three keyholders sign, and over 11 recent releases the middle wait was 22 minutes (a twelfth, v500, was replaced before it was signed). Nobody can work out by hand, in that time, whose money the new code changes.
 
