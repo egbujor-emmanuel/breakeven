@@ -14,14 +14,14 @@ Bittensor's code changes about every two days, and one small mistake in it can m
 | Start here | What it is |
 |---|---|
 | **[Open the site](https://breakeven-subnet.pages.dev)** | Play a list on Bittensor's real code in your browser. No wallet |
-| **[Watch the film](https://github.com/egbujor-emmanuel/breakeven/releases/tag/film)** | 2 minutes 49 seconds: the problem, the answer, and how a keyholder and a miner use it |
+| **[Watch the film](https://youtu.be/oTLLeZqmTGo)** | 2 minutes 49 seconds: the problem, the answer, and how a keyholder and a miner use it |
 | **[Five-minute tour](JUDGES.md)** | What to press and what it shows, minute by minute |
 | **[Run a miner](subnet/README.md)** | One command, no server, no open port |
 | **[Public check](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl)** | GitHub's computers work our rounds out again from what is on the chain, starting from the lists the subnet began with, and write down whether our vote was right |
 | **[Pitch deck](deck/breakeven.pdf)** | Nine slides |
 | **[Round records](evidence/testnet/rounds)** | Rounds of subnet 809, each ready to be worked out again |
 
-[![Demo film, 2 minutes 49 seconds](docs/images/film.png)](https://github.com/egbujor-emmanuel/breakeven/releases/download/film/breakeven.mp4)
+[![Demo film, 2 minutes 49 seconds](docs/images/film.png)](https://youtu.be/oTLLeZqmTGo)
 
 ## Check it yourself
 
