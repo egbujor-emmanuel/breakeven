@@ -13,5 +13,5 @@ export const readTime = (k: number): number => closeTime(k) + GRACE
 /** Seconds. Validators read the last round in the first minutes of the next one, so miners leave those free. An entry sent in them counts as sent at their end: rushing wins nothing. */
 export const QUIET = 600
 /** Three rules came while subnet 809 was running: rushing wins nothing, dropped lists are remembered (collection.ts), and a release counts in the round it goes live (scoring.ts). Its older rounds are worked out by the rules they were scored under. */
-const SINCE = 19590
+const SINCE = 19584
 export const newRules = (netuid: number, round: number): boolean => netuid !== 809 || round >= SINCE
