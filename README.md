@@ -55,6 +55,8 @@ npm run check
 | What | Result | Where it comes from |
 |---|---|---|
 | Hidden mistakes in rounds 19571 to 19581 | 400 hidden. Miners were paid for 25, and the public collection already caught 128 more | [Every record](evidence/testnet/rounds). Nobody sent lists in 19581, so it hid nothing |
+| What miners added to the lists we began with | Of 153 mistakes caught, our first 20 lists catch 100. The other 53 were caught only because miners kept sending lists | [evidence/added](evidence/added/result.txt), `node lab/added.ts` |
+| Places where a mistake can be hidden | 9,859 in release 603. All lists together have reached 2,708, up from 2,023 | Same file |
 | Specialists against one general tool, same search budget | 71 against 49, of 240 hidden mistakes | [evidence/contest-2](evidence/contest-2) |
 | Playing 189 lists on two releases | 248 seconds on a small laptop that was also running the subnet | [v602-v603.txt](evidence/releases/v602-v603.txt) |
 | Each extra miner | About 23 seconds more for a validator in a 90-minute round | [evidence/scale](evidence/scale/README.md) |
@@ -107,14 +109,14 @@ flowchart LR
 1. **Miners lock their lists.** Up to 12 lists, 240 blocks long in all. A list is names, amounts and waits, never a program.
 2. **One number opens everything.** Every 90 minutes a public random number opens all entries at once, and picks which single instructions to break in copies of the real code. Nobody, including us, knows the answers while entries are open.
 3. **Validators play every list** on the real code and on the broken copies.
-4. **The first list to catch a mistake is paid.** Up to 40 mistakes are hidden, and the first 8 that somebody catches pay one eighth each. A mistake the public collection already catches pays nobody. A share nobody earned is burned.
+4. **The first list to catch a mistake is paid.** First means first on the chain. Up to 40 mistakes are hidden, and the first 8 that somebody catches pay one eighth each. A mistake the public collection already catches pays nobody. A share nobody earned is burned.
 5. **Every sound list joins the collection**, up to 200 lists. `npm run compare` plays the whole collection on every new release, and names the miner behind each find.
-6. **A release waiting to be signed pays more.** The first lists to show more trouble in it than the collection does share up to half the round.
+6. **A new release pays more.** In the round a release goes live, the first lists to show more trouble in it than the collection does share up to half the pay.
 7. **A list that breaks today's code is never sent open.** The miner locks in its fingerprint instead. Nothing is paid until an official release fixes the mistake, so the way to earn is to tell the Bittensor team in private. The first release that fixes it pays the miner half a round, once.
 
-![Eight rounds of 40 hidden mistakes, 19573 to 19580. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
+![Ten rounds of 40 hidden mistakes, 19571 to 19580. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
 
-*Rounds 19573 to 19580. Solid squares were caught by a miner first, hatched ones by the public collection. Times are UTC.*
+*Rounds 19571 to 19580. Solid squares were caught by a miner first, hatched ones by the public collection. Times are UTC.*
 
 ## Every part of Bittensor it uses
 
@@ -126,7 +128,7 @@ flowchart LR
 | drand numbers stored on the chain | Close each round and choose the hidden mistakes | [clock.ts](subnet/src/clock.ts), [gather.ts](subnet/src/gather.ts) |
 | Commit-reveal weights | Validators cannot copy each other's scores | [validator.ts](subnet/src/validator.ts), [epoch.ts](subnet/src/epoch.ts) |
 | Burn through the owner's key | The subnet never pays for work nobody did | [weights.ts](subnet/src/weights.ts) |
-| Pending upgrades | Tells miners a release is waiting to be signed | [watch.ts](subnet/src/watch.ts) |
+| The code the main network ran, block by block | Every validator plays a round on the code that ran when it closed, and sees when a new release went live | [watch.ts](subnet/src/watch.ts) |
 
 ## Does knowing the chain pay?
 
@@ -139,7 +141,9 @@ We hid 240 mistakes in Bittensor's real code and gave each side the same search 
 | One general tool that knows nothing about Bittensor | 49 |
 | The same general tool, split into four copies | 48 |
 
-The specialists caught 22 that the general tool missed, and missed none that it caught. Copying a tool gains nothing. Knowing something others don't is what earns. Method and full numbers: [evidence/contest-2](evidence/contest-2).
+The specialists caught 22 that the general tool missed, and missed none that it caught. Copying a tool gains nothing. Knowing something others don't is what earns.
+
+**Why not just run one good tool ourselves?** The tool that caught 67 had to be told everything the four specialists know. Somebody has to know it first, and every release brings code that nobody has explored yet. A subnet is how that knowledge gets bought, one corner at a time, from whoever has it. Method and full numbers: [evidence/contest-2](evidence/contest-2).
 
 ## Safe to run
 

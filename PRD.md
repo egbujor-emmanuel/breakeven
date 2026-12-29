@@ -41,7 +41,7 @@ If no list catches a hidden bug, its share goes to the owner key, which the chai
 
 Half the hidden bugs go only to places the public collection has never touched. Without this, a growing collection would leave nothing to earn; with it, a miner who opens new ground is paid for exactly that.
 
-When a release is waiting to be signed, up to half the round goes to it. The first miner whose list shows the release is worse than the public collection already shows (money moves, books off, chain stops) earns one sixth of the round for each level. The hidden bugs share what is left.
+In the round a release goes live on the main network, up to half the pay goes to it. The chain says which code ran when the round opened and when it closed, so every validator agrees. The first miner whose list shows the release is worse than the public collection already shows (money moves, books off, chain stops) earns one sixth of the round for each level. The hidden bugs share what is left.
 
 ## 5. When a list breaks the real code
 

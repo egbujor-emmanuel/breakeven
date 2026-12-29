@@ -50,6 +50,17 @@ const CHECKS: Record<string, (text: string) => void> = {
     const line = `in rounds ${FIRST_ROUND} to ${all.at(-1).round} | ${hidden} hidden. Miners were paid for ${paid}, and the public collection already caught ${known} more |`
     assert.ok(readme.includes(line), `the README should say: ${line}`)
   },
+  added: (t) => {
+    const [caught, start, more] = /^total: (\d+) caught, (\d+) of them .*, (\d+) only/m.exec(t)!.slice(1).map(Number),
+      reached = [...t.matchAll(/^hiding places reached by .*: (\d+) of (\d+)/gm)].map((m) => [Number(m[1]), Number(m[2])]),
+      readme = read('README.md'),
+      page = JSON.parse(read('site/public/miners.json')),
+      n = (x: number) => x.toLocaleString('en-US')
+    assert.equal(caught! - start!, more)
+    assert.ok(readme.includes(`Of ${caught} mistakes caught, our first 20 lists catch ${start}. The other ${more} were caught only`))
+    assert.ok(readme.includes(`${n(reached[1]![1]!)} in release 603. All lists together have reached ${n(reached[1]![0]!)}, up from ${n(reached[0]![0]!)}`))
+    assert.deepEqual([page.caught, page.start, page.reached, page.places], [caught, start, reached[1]![0], reached[1]![1]])
+  },
   tests: (t) => {
     const sum = (word: string) => [...t.matchAll(new RegExp(`^\\w+ ${word} (\\d+)`, 'gm'))].reduce((n, m) => n + Number(m[1]), 0)
     assert.deepEqual([sum('tests'), sum('pass'), sum('fail'), sum('skipped')], [174, 174, 0, 0])

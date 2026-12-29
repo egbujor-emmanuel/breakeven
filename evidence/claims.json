@@ -63,6 +63,11 @@
     ]
   },
   {
+    "claim": "Of 153 mistakes caught, the 20 lists we began with catch 100; 2,708 of 9,859 places reached, up from 2,023",
+    "file": "evidence/added/result.txt",
+    "check": "added"
+  },
+  {
     "claim": "What the README says about the rounds since 19571 is the sum of every record since then",
     "file": "README.md",
     "check": "rounds"

@@ -22,7 +22,7 @@ NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the 
 | Incentive mechanism | 30 | Entries are locked until a random number arrives, and the same number hides the mistakes, so nobody knows the answers early, including us. Each mistake pays once. Unearned shares are burned. Half the mistakes go where the collection has never been, so there is always something new to earn. A miner who finds a real break is paid half a round by the first official release that fixes it, and nothing before that, so the way to earn is to tell the Bittensor team in private. Every attack has a named test in [THREAT_MODEL.md](THREAT_MODEL.md) |
 | Technical execution | 25 | Live on subnet 809. The chain itself opens entries and votes. Any validator can work the whole collection out from the chain and gets the same one. The engine runs Bittensor's released code in Node and in a browser. A full round is rehearsed on the real v603 code in the tests |
 | Market relevance | 15 | Every Bittensor release needs this answer before it is signed. The report on 507 to 508 shows the team's own December fix working. On 600 to 601, lists sent by miners on our subnet found that release's main money change, a loan that used to be allowed and is now refused; the lists we started with had missed it ([report](evidence/releases/v600-v601.txt)). The team had announced that change, and the miners are ours |
-| Suitability for Bittensor | 10 | Knowing the chain is what earns: with the same budget, four specialists we wrote caught 71 of 240 hidden mistakes and a general tool 49 ([evidence/contest-2](evidence/contest-2)). A subnet is a way to pay many people who each know one corner |
+| Suitability for Bittensor | 10 | Knowing the chain is what earns: with the same budget, four specialists we wrote caught 71 of 240 hidden mistakes and a general tool 49 ([evidence/contest-2](evidence/contest-2)). The one tool that came close, 67, had to be told everything the specialists know. On the live subnet, 53 of the 153 mistakes caught so far were caught only because miners kept sending lists; the 20 we began with miss them ([evidence/added](evidence/added/result.txt)). A subnet is a way to pay many people who each know one corner |
 | Scalability and economic sustainability | 10 | Every entry has the same size limit, so each extra miner costs a validator about 23 seconds a round on a small laptop, which leaves room for more than 100 miners there ([measured](evidence/scale/README.md)). Customers pay for private rounds; see below |
 | Go-to-market | 10 | See below |
 
@@ -34,7 +34,9 @@ NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the 
 
 **What they buy.** A private round. The team hands over the release it has not published. Miners' lists are played on it, and the team gets the page and the shortest list of actions behind every difference. A review looks at code once; a private round can run on every release.
 
-**Where the money goes.** Part of each payment buys the subnet's own coin and burns it, so paying customers support what miners earn. The rest pays for running the service.
+**What it costs.** The first private round for a team is free, in exchange for a public page about it. After that our opening price is 1,500 US dollars a release. It is a price to test, not one anybody has paid yet.
+
+**Where the money goes.** Half of each payment buys the subnet's own coin and burns it, so paying customers support what miners earn. The other half pays for running the service.
 
 | When | What |
 |---|---|

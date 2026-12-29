@@ -78,7 +78,7 @@ ol { list-style: none; padding: 0; counter-reset: s; border-top: 2px solid var(-
 
 <section>
   <h2>It runs today on Bittensor’s test network, subnet 809</h2>
-  <p>In the last {{ROUNDS_N}} recorded rounds we hid {{ROUNDS_HIDDEN}} mistakes, and miners were paid for {{ROUNDS_PAID}}. Solid squares were caught by a miner first, hatched ones by the public collection.</p>
+  <p>In the last {{ROUNDS_N}} recorded rounds we hid {{ROUNDS_HIDDEN}} mistakes, and miners were paid for {{ROUNDS_PAID}}. Solid squares were caught by a miner first, hatched ones by the public collection. Of all 153 caught since round 19571, 53 were caught only because miners kept sending lists.</p>
   <div class="fill"><img src="{{SQUARES}}" alt="Recorded rounds as squares, one for each hidden mistake" style="width:1130px;justify-self:center"></div>
   <small>The validator and the four miners running today are ours. The chain opens the entries and the votes and works out the pay. Anybody can read a round from the chain and work it out again with <b>npm run check</b>. Each extra miner adds about 23 seconds for a validator on a small laptop, which leaves room for more than 100.</small>
 </section>
@@ -87,8 +87,8 @@ ol { list-style: none; padding: 0; counter-reset: s; border-top: 2px solid var(-
   <h2>Who uses it, and who pays when emissions stop</h2>
   <div class="fill"><table>
     <tr><td>Release signers</td><td>The page for every Bittensor release, free. It is what proves the subnet works.</td></tr>
-    <tr><td>Teams with their own chain</td><td>They buy a private round on a release they have not published. Acurast, Bifrost and Hydration, built with the same kit, have paid for reviews or bug bounties. None is our customer yet.</td></tr>
-    <tr><td>Miners</td><td>Part of each payment buys the subnet’s coin and burns it, so customers support what miners earn.</td></tr>
+    <tr><td>Teams with their own chain</td><td>They buy a private round on a release they have not published. Our opening price is $1,500 a release. Acurast, Bifrost and Hydration, built with the same kit, have paid for reviews or bug bounties. None is our customer yet.</td></tr>
+    <tr><td>Miners</td><td>Half of each payment buys the subnet’s coin and burns it, so customers support what miners earn.</td></tr>
     <tr><td>Main network</td><td>A place cost 219.7 TAO on 28 December. We would raise it with Bitstarter, once outside miners have earned on the test network.</td></tr>
   </table></div>
 </section>
