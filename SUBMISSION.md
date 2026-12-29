@@ -47,6 +47,7 @@ NetUID **809**, on `wss://test.finney.opentensor.ai:443`. The validator and the 
 | What | Where |
 |---|---|
 | Site | https://breakeven-subnet.pages.dev |
+| Demo film | https://github.com/egbujor-emmanuel/breakeven/releases/tag/film |
 | Code | https://github.com/egbujor-emmanuel/breakeven |
 | Code and setup | [README.md](README.md), [subnet/README.md](subnet/README.md) |
 | Five-minute tour | [JUDGES.md](JUDGES.md) |
