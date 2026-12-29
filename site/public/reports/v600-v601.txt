@@ -1,8 +1,8 @@
 v600 -> v601
 Books balance. Some people end up with a different amount.
 
-Played 179 lists of money actions on both releases, from the same starting point, in 470 seconds.
-The new release accepted 967 of the 1678 actions; a refused action is part of the test too.
+Played 184 lists of money actions on both releases, from the same starting point, in 356 seconds.
+The new release accepted 1223 of the 2110 actions; a refused action is part of the test too.
 
 Do the books balance on the new release?
   Yes, on every list.
@@ -26,7 +26,7 @@ Actions that now get a different answer:
   Dave borrows 12 TAO to buy subnet 2's coins, putting down 30 of them: was "ok", now "lending.InsufficientStake" (found by miner 5HEBHz, round 19571)
 
 New actions: subtensorModule.subnetOwnerRemark, adminUtils.sudoSetWeightFee, adminUtils.sudoSetLengthFee, adminUtils.sudoSetMinimumFeeMultiplier, adminUtils.sudoSetDefaultSwapFeeRate, adminUtils.sudoSetColdkeySwapCost, adminUtils.sudoSetHotkeySwapCost, swap.setDefaultFeeRate, swap.clearFeeRate, lending.closeBuyLongV2, lending.setMaxPositionsPerHolder
-13 more lists use an action the old release does not have. Played on the new release only, books checked.
+18 more lists use an action the old release does not have. Played on the new release only, books checked.
 
 v600  version 600  sha256 3163bc80de28fe10d8b5280845b689f9535a377c8901382790d890cd10025dc7
 v601  version 601  sha256 0cdecd3e7e29cfd41ef3a865df49f0f3e82e0b29a2f23eb25f8e56f27555d5fd

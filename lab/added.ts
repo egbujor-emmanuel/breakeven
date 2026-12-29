@@ -1,10 +1,12 @@
 /** What miners added: of the mistakes their lists caught, how many would the lists the subnet began with have caught on their own?
- *  Every place is broken again in a copy of the real code, and only the starting lists are played on it. node lab/added.ts */
+ *  Every place is broken again in a copy of the real code, and only the starting lists are played on it.
+ *  node lab/added.ts            adds the rounds that evidence/added/result.txt does not have yet
+ *  node lab/added.ts --all      works every round out again */
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { List } from '../engine/src/list.ts'
 import { Player, type Truth } from '../subnet/src/player.ts'
-const FIRST = 19571, // the first round under the rules in use today
+const FIRST = 19574, // the first round under all the rules in use today
   at = (p: string) => new URL('../' + p, import.meta.url),
   read = (p: string) => JSON.parse(fs.readFileSync(at(p), 'utf8')),
   rounds = fs
@@ -26,13 +28,15 @@ const caughtBefore = (place: number): boolean =>
     truth[i] = a.truth
     return a.caught
   })
+const saved = process.argv.includes('--all') ? '' : fs.readFileSync(at('evidence/added/result.txt'), 'utf8')
 let all = 0,
   before = 0
 const once = new Map<number, boolean>()
 for (const r of rounds) {
   const places: number[] = [...r.paid.map((p: { place: number }) => p.place), ...r.already]
-  let n = 0
-  for (const p of places) {
+  const had = new RegExp(`^round ${r.round}: miners' lists caught ${places.length}, the ${start.length} starting lists alone catch (\\d+) `, 'm').exec(saved)
+  let n = had ? Number(had[1]) : 0
+  for (const p of had ? [] : places) {
     if (!once.has(p)) once.set(p, caughtBefore(p))
     if (once.get(p)) n++
   }

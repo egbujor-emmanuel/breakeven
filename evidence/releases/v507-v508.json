@@ -1950,1153 +1950,6 @@
    "name": "miners 1",
    "list": [
     [
-     "Bob",
-     "subtensorModule.unstakeAll",
-     "@Bob_hk"
-    ],
-    [
-     "Bob",
-     "subtensorModule.resetColdkeySwapKeepLocked",
-     "@Dave_hk"
-    ],
-    [
-     "Alice",
-     "subtensorModule.addStakeBurn",
-     "@Alice_hk",
-     2,
-     "3924000000000",
-     "557200000006"
-    ],
-    [
-     "Alice",
-     "subtensorModule.addStake",
-     "@Charlie_hk",
-     2,
-     "93860000000002"
-    ],
-    [
-     "wait",
-     6
-    ],
-    [
-     "Eve",
-     "subtensorModule.transferStakeAndHotkey",
-     "@Dave",
-     "@Dave_hk",
-     "@Ferdie",
-     2,
-     3,
-     "769200000000"
-    ],
-    [
-     "Charlie",
-     "subtensorModule.removeStakeFullLimit",
-     "@Charlie_hk",
-     2,
-     "6615"
-    ],
-    [
-     "wait",
-     6
-    ],
-    [
-     "wait",
-     7
-    ]
-   ],
-   "by": "miner 5Dqsba, round 19567",
-   "outcome": "both",
-   "why": null,
-   "accepted": [
-    4,
-    6
-   ],
-   "refused": [
-    {
-     "step": 1,
-     "why": "BadOrigin"
-    },
-    {
-     "step": 5,
-     "why": "subtensorModule.HotKeyAccountNotExists"
-    }
-   ],
-   "changes": [
-    {
-     "who": "Alice",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "836839914949",
-     "after": "836839914975"
-    },
-    {
-     "who": "Alice",
-     "what": "stake on subnet 3 with Alice_hk",
-     "before": "287632287973",
-     "after": "287632287985"
-    },
-    {
-     "who": "Alice",
-     "what": "stake on subnet 2 with Charlie_hk",
-     "before": "202668964742",
-     "after": "202668964750"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "346729535423",
-     "after": "346729535433"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 3 with Bob_hk",
-     "before": "4336363959",
-     "after": "4336363963"
-    },
-    {
-     "who": "Charlie",
-     "what": "coins",
-     "before": "1105183652760118",
-     "after": "1105183652760216"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 2 with Charlie_hk",
-     "before": "269023682",
-     "after": "269023683"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 3 with Charlie_hk",
-     "before": "486005576816",
-     "after": "486005576838"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 2 with Dave_hk",
-     "before": "327812812714",
-     "after": "327812812729"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 3 with Dave_hk",
-     "before": "568343946479",
-     "after": "568343946500"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 2 with Eve_hk",
-     "before": "215029309148",
-     "after": "215029309162"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 3 with Eve_hk",
-     "before": "559025341091",
-     "after": "559025341113"
-    },
-    {
-     "who": "Pool",
-     "what": "TAO in the pool of subnet 2",
-     "before": "11044607749446",
-     "after": "11044607749348"
-    },
-    {
-     "who": "Pool",
-     "what": "coins in the pool of subnet 2",
-     "before": "566280908894",
-     "after": "566280908899"
-    }
-   ],
-   "answers": [],
-   "books": [
-    {
-     "book": "subnet2",
-     "before": "-173",
-     "after": "0"
-    },
-    {
-     "book": "subnet3",
-     "before": "-175",
-     "after": "0"
-    }
-   ]
-  },
-  {
-   "name": "miners 2",
-   "list": [
-    [
-     "Alice",
-     "subtensorModule.moveStakeLimit",
-     "@Eve_hk",
-     "@Alice_hk",
-     3,
-     3,
-     "246",
-     "94140000",
-     false
-    ],
-    [
-     "Alice",
-     "subtensorModule.unstakeAllAlpha",
-     "@Eve"
-    ],
-    [
-     "Charlie",
-     "subtensorModule.lockStake",
-     "@Ferdie_hk",
-     2,
-     "5634000000000"
-    ],
-    [
-     "Dave",
-     "subtensorModule.swapStakeLimit",
-     "@Dave_hk",
-     3,
-     3,
-     "3112006",
-     "54330000006",
-     false
-    ],
-    [
-     "Dave",
-     "subtensorModule.transferStake",
-     "@Ferdie",
-     "@Dave_hk",
-     2,
-     3,
-     5000000001
-    ],
-    [
-     "Dave_hk",
-     "subtensorModule.setWeights",
-     2,
-     [
-      1,
-      2,
-      3
-     ],
-     [
-      65535,
-      30000,
-      7
-     ],
-     0
-    ],
-    [
-     "Eve_hk",
-     "subtensorModule.setWeights",
-     2,
-     [
-      1,
-      2
-     ],
-     [
-      1,
-      65535
-     ],
-     0
-    ],
-    [
-     "wait",
-     16
-    ],
-    [
-     "Ferdie",
-     "subtensorModule.removeStake",
-     "@Dave_hk",
-     3,
-     1000000000
-    ],
-    [
-     "wait",
-     7
-    ],
-    [
-     "Ferdie",
-     "subtensorModule.unstakeAllAlpha",
-     "@Dave_hk"
-    ],
-    [
-     "wait",
-     7
-    ],
-    [
-     "wait",
-     7
-    ],
-    [
-     "Alice",
-     "subtensorModule.unstakeAll",
-     "@Alice_hk"
-    ],
-    [
-     "wait",
-     7
-    ]
-   ],
-   "by": "miner 5Dqsba, round 19567",
-   "outcome": "both",
-   "why": null,
-   "accepted": [
-    6,
-    10
-   ],
-   "refused": [
-    {
-     "step": 0,
-     "why": "subtensorModule.NotEnoughStakeToWithdraw"
-    },
-    {
-     "step": 1,
-     "why": "subtensorModule.HotKeyAccountNotExists"
-    },
-    {
-     "step": 2,
-     "why": "subtensorModule.HotKeyAccountNotExists"
-    },
-    {
-     "step": 3,
-     "why": "subtensorModule.SameNetuid"
-    }
-   ],
-   "changes": [
-    {
-     "who": "Alice",
-     "what": "coins",
-     "before": "1012626493760728",
-     "after": "1012626493761019"
-    },
-    {
-     "who": "Alice",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "1294135331",
-     "after": "1294135332"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "349228187061",
-     "after": "349228187080"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 3 with Bob_hk",
-     "before": "1239813737204",
-     "after": "1239813737260"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 2 with Charlie_hk",
-     "before": "521623702031",
-     "after": "521623702069"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 3 with Charlie_hk",
-     "before": "487083858259",
-     "after": "487083858286"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 2 with Dave_hk",
-     "before": "325610388476",
-     "after": "325610388506"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 3 with Dave_hk",
-     "before": "569658589560",
-     "after": "569658589589"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 2 with Eve_hk",
-     "before": "216924225244",
-     "after": "216924225268"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 3 with Eve_hk",
-     "before": "560265628612",
-     "after": "560265628644"
-    },
-    {
-     "who": "Ferdie",
-     "what": "stake on subnet 0 with Dave_hk",
-     "before": "331243987744",
-     "after": "331243987758"
-    },
-    {
-     "who": "Pool",
-     "what": "TAO in the pool of subnet 2",
-     "before": "5432218255861",
-     "after": "5432218255653"
-    },
-    {
-     "who": "Pool",
-     "what": "coins in the pool of subnet 2",
-     "before": "1152428702314",
-     "after": "1152428702358"
-    },
-    {
-     "who": "Pool",
-     "what": "TAO in the pool of subnet 3",
-     "before": "11318908931980",
-     "after": "11318908931883"
-    },
-    {
-     "who": "Pool",
-     "what": "coins in the pool of subnet 3",
-     "before": "2212634550408",
-     "after": "2212634550427"
-    }
-   ],
-   "answers": [],
-   "books": [
-    {
-     "book": "subnet2",
-     "before": "-256",
-     "after": "0"
-    },
-    {
-     "book": "subnet3",
-     "before": "-265",
-     "after": "0"
-    }
-   ]
-  },
-  {
-   "name": "miners 3",
-   "list": [
-    [
-     "Dave",
-     "subtensorModule.lockStake",
-     "@Dave_hk",
-     2,
-     9000000000
-    ],
-    [
-     "wait",
-     2
-    ],
-    [
-     "Dave",
-     "subtensorModule.swapHotkey",
-     "@Dave_hk",
-     "@Dave_h2",
-     2
-    ],
-    [
-     "wait",
-     14
-    ],
-    [
-     "Dave",
-     "subtensorModule.removeStake",
-     "@Dave_hk",
-     2,
-     70000000000
-    ],
-    [
-     "Dave",
-     "subtensorModule.moveLock",
-     "@Eve_hk",
-     2
-    ],
-    [
-     "wait",
-     12
-    ]
-   ],
-   "by": "miner 5Dqsba, round 19567",
-   "outcome": "both",
-   "why": null,
-   "accepted": [
-    3,
-    4
-   ],
-   "refused": [
-    {
-     "step": 4,
-     "why": "subtensorModule.AmountTooLow"
-    }
-   ],
-   "changes": [
-    {
-     "who": "Alice",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "839043635994",
-     "after": "839043636028"
-    },
-    {
-     "who": "Alice",
-     "what": "stake on subnet 3 with Alice_hk",
-     "before": "286932551257",
-     "after": "286932551270"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "347083879313",
-     "after": "347083879324"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 3 with Bob_hk",
-     "before": "1230829090348",
-     "after": "1230829090382"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 2 with Charlie_hk",
-     "before": "517712212699",
-     "after": "517712212724"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 3 with Charlie_hk",
-     "before": "484823247986",
-     "after": "484823248005"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 3 with Dave_hk",
-     "before": "566961309191",
-     "after": "566961309211"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 2 with Dave_h2",
-     "before": "328221792194",
-     "after": "328221792209"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 2 with Eve_hk",
-     "before": "215297579854",
-     "after": "215297579867"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 3 with Eve_hk",
-     "before": "557665373617",
-     "after": "557665373640"
-    }
-   ],
-   "answers": [],
-   "books": [
-    {
-     "book": "subnet2",
-     "before": "-198",
-     "after": "0"
-    },
-    {
-     "book": "subnet3",
-     "before": "-211",
-     "after": "0"
-    }
-   ]
-  },
-  {
-   "name": "miners 4",
-   "list": [
-    [
-     "Eve",
-     "lending.openShort",
-     2,
-     300000000,
-     200000000000,
-     0
-    ],
-    [
-     "Eve",
-     "lending.closeShort",
-     2,
-     900000000000
-    ],
-    [
-     "wait",
-     7
-    ]
-   ],
-   "by": "miner 5Dqsba, round 19567",
-   "outcome": "both",
-   "why": null,
-   "accepted": [
-    2,
-    2
-   ],
-   "refused": [],
-   "changes": [
-    {
-     "who": "Alice",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "827175124649",
-     "after": "827175124654"
-    },
-    {
-     "who": "Alice",
-     "what": "stake on subnet 3 with Alice_hk",
-     "before": "285165365483",
-     "after": "285165365486"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "344694674726",
-     "after": "344694674728"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 3 with Bob_hk",
-     "before": "1218945317202",
-     "after": "1218945317208"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 2 with Charlie_hk",
-     "before": "513364704760",
-     "after": "513364704764"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 3 with Charlie_hk",
-     "before": "481837275350",
-     "after": "481837275354"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 2 with Dave_hk",
-     "before": "325465537247",
-     "after": "325465537251"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 3 with Dave_hk",
-     "before": "563469457339",
-     "after": "563469457342"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 2 with Eve_hk",
-     "before": "213489610268",
-     "after": "213489610270"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 3 with Eve_hk",
-     "before": "554230774402",
-     "after": "554230774407"
-    }
-   ],
-   "answers": [],
-   "books": [
-    {
-     "book": "subnet2",
-     "before": "-120",
-     "after": "0"
-    },
-    {
-     "book": "subnet3",
-     "before": "-125",
-     "after": "0"
-    }
-   ]
-  },
-  {
-   "name": "miners 5",
-   "list": [
-    [
-     "Ferdie",
-     "subtensorModule.registerNetwork",
-     "@Ferdie_hk"
-    ],
-    [
-     "Ferdie",
-     "subtensorModule.startCall",
-     4
-    ],
-    [
-     "Ferdie",
-     "subtensorModule.registerNetwork",
-     "@Ferdie_hk"
-    ],
-    [
-     "Ferdie",
-     "subtensorModule.startCall",
-     4
-    ],
-    [
-     "Eve",
-     "subtensorModule.addStake",
-     "@Eve_hk",
-     4,
-     5000000000
-    ],
-    [
-     "wait",
-     8
-    ],
-    [
-     "Eve",
-     "subtensorModule.burnedRegister",
-     4,
-     "@Eve_hk"
-    ],
-    [
-     "Dave",
-     "balances.transferKeepAlive",
-     "@Dave_hk",
-     "704901"
-    ],
-    [
-     "wait",
-     8
-    ],
-    [
-     "Eve",
-     "subtensorModule.burnedRegister",
-     4,
-     "@Eve_hk"
-    ],
-    [
-     "wait",
-     10
-    ]
-   ],
-   "by": "miner 5Dqsba, round 19567",
-   "outcome": "both",
-   "why": null,
-   "accepted": [
-    6,
-    8
-   ],
-   "refused": [
-    {
-     "step": 3,
-     "why": "subtensorModule.FirstEmissionBlockNumberAlreadySet"
-    },
-    {
-     "step": 9,
-     "why": "subtensorModule.HotKeyAlreadyRegisteredInSubNet"
-    }
-   ],
-   "changes": [
-    {
-     "who": "Alice",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "839043635993",
-     "after": "839043636027"
-    },
-    {
-     "who": "Alice",
-     "what": "stake on subnet 3 with Alice_hk",
-     "before": "286932551258",
-     "after": "286932551270"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "347083879312",
-     "after": "347083879324"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 3 with Bob_hk",
-     "before": "1230829090346",
-     "after": "1230829090379"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 2 with Charlie_hk",
-     "before": "517712212700",
-     "after": "517712212723"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 3 with Charlie_hk",
-     "before": "484823247986",
-     "after": "484823248005"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 2 with Dave_hk",
-     "before": "328221792193",
-     "after": "328221792209"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 3 with Dave_hk",
-     "before": "566961309191",
-     "after": "566961309211"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 2 with Eve_hk",
-     "before": "215297579852",
-     "after": "215297579867"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 3 with Eve_hk",
-     "before": "557665373616",
-     "after": "557665373637"
-    }
-   ],
-   "answers": [],
-   "books": [
-    {
-     "book": "subnet2",
-     "before": "-196",
-     "after": "0"
-    },
-    {
-     "book": "subnet3",
-     "before": "-201",
-     "after": "0"
-    }
-   ]
-  },
-  {
-   "name": "miners 6",
-   "list": [
-    [
-     "Bob",
-     "subtensorModule.transferStakeAndHotkey",
-     "@Ferdie_hk",
-     "@Eve_hk",
-     "@Dave_hk",
-     3,
-     3,
-     "343703"
-    ],
-    [
-     "Eve",
-     "subtensorModule.removeStakeFullLimit",
-     "@Eve_hk",
-     2,
-     null
-    ],
-    [
-     "wait",
-     7
-    ],
-    [
-     "Eve",
-     "subtensorModule.addStake",
-     "@Eve_hk",
-     2,
-     1000000007
-    ],
-    [
-     "Ferdie",
-     "subtensorModule.swapStakeLimit",
-     "@Ferdie_hk",
-     4,
-     3,
-     "6777",
-     "392500000",
-     true
-    ],
-    [
-     "Bob",
-     "subtensorModule.swapStake",
-     "@Bob_hk",
-     3,
-     2,
-     "3823"
-    ],
-    [
-     "Eve",
-     "subtensorModule.setColdkeyAutoStakeHotkey",
-     3,
-     "@Eve_hk"
-    ],
-    [
-     "wait",
-     2
-    ],
-    [
-     "Charlie",
-     "subtensorModule.moveStake",
-     "@Charlie_hk",
-     "@Bob_hk",
-     2,
-     3,
-     "200300001"
-    ],
-    [
-     "Bob",
-     "subtensorModule.unstakeAllAlpha",
-     "@Bob_hk"
-    ],
-    [
-     "wait",
-     3
-    ],
-    [
-     "Dave",
-     "subtensorModule.addStakeAndLock",
-     "@Dave_hk",
-     3,
-     "7710",
-     "1028",
-     false
-    ],
-    [
-     "wait",
-     2
-    ],
-    [
-     "wait",
-     7
-    ]
-   ],
-   "by": "miner 5Dqsba, round 19567",
-   "outcome": "neither",
-   "why": "there is no action called subtensorModule.addStakeAndLock",
-   "changes": [],
-   "answers": [],
-   "books": [],
-   "accepted": [
-    0,
-    0
-   ],
-   "refused": []
-  },
-  {
-   "name": "miners 7",
-   "list": [
-    [
-     "Alice",
-     "subtensorModule.setColdkeyAutoStakeHotkey",
-     3,
-     "@Alice_hk"
-    ],
-    [
-     "Bob",
-     "subtensorModule.setPerpetualLock",
-     3,
-     false
-    ],
-    [
-     "wait",
-     4
-    ],
-    [
-     "Bob",
-     "subtensorModule.removeStakeLimit",
-     "@Bob_hk",
-     2,
-     "13350003",
-     "440101",
-     true
-    ],
-    [
-     "Charlie",
-     "subtensorModule.lockStake",
-     "@Eve",
-     3,
-     "78930000000002"
-    ],
-    [
-     "wait",
-     1
-    ],
-    [
-     "Bob",
-     "subtensorModule.moveStake",
-     "@Bob_hk",
-     "@Eve_hk",
-     2,
-     0,
-     "58592"
-    ],
-    [
-     "Bob",
-     "subtensorModule.transferStake",
-     "@Bob_hk",
-     "@Alice_hk",
-     1,
-     3,
-     "3739000000006"
-    ],
-    [
-     "Ferdie",
-     "subtensorModule.swapStake",
-     "@Ferdie_hk",
-     2,
-     3,
-     "3477000000"
-    ],
-    [
-     "Charlie",
-     "subtensorModule.removeStakeLimit",
-     "@Charlie_hk",
-     2,
-     "40750000002",
-     "5520000004",
-     false
-    ],
-    [
-     "wait",
-     1
-    ],
-    [
-     "wait",
-     7
-    ]
-   ],
-   "by": "miner 5Dqsba, round 19567",
-   "outcome": "both",
-   "why": null,
-   "accepted": [
-    2,
-    8
-   ],
-   "refused": [
-    {
-     "step": 0,
-     "why": "subtensorModule.HotKeyNotRegisteredInSubNet"
-    },
-    {
-     "step": 3,
-     "why": "subtensorModule.NotEnoughStakeToWithdraw"
-    },
-    {
-     "step": 4,
-     "why": "subtensorModule.HotKeyAccountNotExists"
-    },
-    {
-     "step": 6,
-     "why": "subtensorModule.NotEnoughStakeToWithdraw"
-    },
-    {
-     "step": 7,
-     "why": "subtensorModule.NotEnoughStakeToWithdraw"
-    },
-    {
-     "step": 8,
-     "why": "subtensorModule.HotKeyAccountNotExists"
-    }
-   ],
-   "changes": [
-    {
-     "who": "Alice",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "833176220446",
-     "after": "833176220466"
-    },
-    {
-     "who": "Alice",
-     "what": "stake on subnet 3 with Alice_hk",
-     "before": "286049241587",
-     "after": "286049241595"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 2 with Alice_hk",
-     "before": "345912489448",
-     "after": "345912489455"
-    },
-    {
-     "who": "Bob",
-     "what": "stake on subnet 3 with Bob_hk",
-     "before": "1224885080005",
-     "after": "1224885080026"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 2 with Charlie_hk",
-     "before": "474654046360",
-     "after": "474654046374"
-    },
-    {
-     "who": "Charlie",
-     "what": "stake on subnet 3 with Charlie_hk",
-     "before": "483330740214",
-     "after": "483330740225"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 2 with Dave_hk",
-     "before": "326869927341",
-     "after": "326869927353"
-    },
-    {
-     "who": "Dave",
-     "what": "stake on subnet 3 with Dave_hk",
-     "before": "565215942884",
-     "after": "565215942896"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 2 with Eve_hk",
-     "before": "214410822067",
-     "after": "214410822076"
-    },
-    {
-     "who": "Eve",
-     "what": "stake on subnet 3 with Eve_hk",
-     "before": "555948624453",
-     "after": "555948624467"
-    }
-   ],
-   "answers": [],
-   "books": [
-    {
-     "book": "subnet2",
-     "before": "-158",
-     "after": "0"
-    },
-    {
-     "book": "subnet3",
-     "before": "-162",
-     "after": "0"
-    }
-   ]
-  },
-  {
-   "name": "miners 8",
-   "list": [
-    [
-     "Ferdie",
-     "subtensorModule.stakeIntoBasket",
-     "@Alice_hk",
-     20000000000
-    ],
-    [
-     "wait",
-     8
-    ],
-    [
-     "Ferdie",
-     "subtensorModule.redeemBasket",
-     "@Alice_hk",
-     null,
-     0
-    ],
-    [
-     "wait",
-     8
-    ]
-   ],
-   "by": "miner 5Dqsba, round 19567",
-   "outcome": "neither",
-   "why": "there is no action called subtensorModule.redeemBasket",
-   "changes": [],
-   "answers": [],
-   "books": [],
-   "accepted": [
-    0,
-    0
-   ],
-   "refused": []
-  },
-  {
-   "name": "miners 9",
-   "list": [
-    [
      "Eve",
      "lending.setLongYieldPerRootProportion",
      0
@@ -3234,7 +2087,7 @@
    "refused": []
   },
   {
-   "name": "miners 10",
+   "name": "miners 2",
    "list": [
     [
      "Charlie",
@@ -3369,7 +2222,7 @@
    ]
   },
   {
-   "name": "miners 11",
+   "name": "miners 3",
    "list": [
     [
      "Eve",
@@ -3499,7 +2352,7 @@
    ]
   },
   {
-   "name": "miners 12",
+   "name": "miners 4",
    "list": [
     [
      "Dave",
@@ -3584,7 +2437,7 @@
    "refused": []
   },
   {
-   "name": "miners 13",
+   "name": "miners 5",
    "list": [
     [
      "Bob",
@@ -3660,7 +2513,7 @@
    "refused": []
   },
   {
-   "name": "miners 14",
+   "name": "miners 6",
    "list": [
     [
      "Ferdie",
@@ -3795,7 +2648,7 @@
    ]
   },
   {
-   "name": "miners 15",
+   "name": "miners 7",
    "list": [
     [
      "Ferdie",
@@ -3838,7 +2691,7 @@
    "refused": []
   },
   {
-   "name": "miners 16",
+   "name": "miners 8",
    "list": [
     [
      "Ferdie",
@@ -3953,7 +2806,7 @@
    ]
   },
   {
-   "name": "miners 17",
+   "name": "miners 9",
    "list": [
     [
      "Dave",
@@ -3982,7 +2835,7 @@
    "refused": []
   },
   {
-   "name": "miners 18",
+   "name": "miners 10",
    "list": [
     [
      "Bob",
@@ -4128,7 +2981,7 @@
    ]
   },
   {
-   "name": "miners 19",
+   "name": "miners 11",
    "list": [
     [
      "Eve",
@@ -4344,7 +3197,7 @@
    ]
   },
   {
-   "name": "miners 20",
+   "name": "miners 12",
    "list": [
     [
      "Eve",
@@ -4395,7 +3248,7 @@
    "refused": []
   },
   {
-   "name": "miners 21",
+   "name": "miners 13",
    "list": [
     [
      "Ferdie",
@@ -4430,7 +3283,7 @@
    "refused": []
   },
   {
-   "name": "miners 22",
+   "name": "miners 14",
    "list": [
     [
      "Charlie",
@@ -4532,7 +3385,7 @@
    "refused": []
   },
   {
-   "name": "miners 23",
+   "name": "miners 15",
    "list": [
     [
      "Dave",
@@ -4626,7 +3479,7 @@
    "refused": []
   },
   {
-   "name": "miners 24",
+   "name": "miners 16",
    "list": [
     [
      "Charlie",
@@ -4752,7 +3605,7 @@
    ]
   },
   {
-   "name": "miners 25",
+   "name": "miners 17",
    "list": [
     [
      "Bob",
@@ -4892,7 +3745,7 @@
    ]
   },
   {
-   "name": "miners 26",
+   "name": "miners 18",
    "list": [
     [
      "Dave",
@@ -5044,7 +3897,7 @@
    ]
   },
   {
-   "name": "miners 27",
+   "name": "miners 19",
    "list": [
     [
      "Eve",
@@ -5155,7 +4008,7 @@
    ]
   },
   {
-   "name": "miners 28",
+   "name": "miners 20",
    "list": [
     [
      "Eve",
@@ -5208,7 +4061,7 @@
    "refused": []
   },
   {
-   "name": "miners 29",
+   "name": "miners 21",
    "list": [
     [
      "Dave",
@@ -5335,7 +4188,7 @@
    ]
   },
   {
-   "name": "miners 30",
+   "name": "miners 22",
    "list": [
     [
      "Charlie",
@@ -5479,7 +4332,7 @@
    ]
   },
   {
-   "name": "miners 31",
+   "name": "miners 23",
    "list": [
     [
      "Ferdie",
@@ -5651,7 +4504,7 @@
    ]
   },
   {
-   "name": "miners 32",
+   "name": "miners 24",
    "list": [
     [
      "Eve",
@@ -5805,7 +4658,7 @@
    ]
   },
   {
-   "name": "miners 33",
+   "name": "miners 25",
    "list": [
     [
      "Ferdie",
@@ -5934,7 +4787,7 @@
    ]
   },
   {
-   "name": "miners 34",
+   "name": "miners 26",
    "list": [
     [
      "Ferdie",
@@ -6058,7 +4911,7 @@
    ]
   },
   {
-   "name": "miners 35",
+   "name": "miners 27",
    "list": [
     [
      "Eve",
@@ -6196,7 +5049,7 @@
    ]
   },
   {
-   "name": "miners 36",
+   "name": "miners 28",
    "list": [
     [
      "Eve",
@@ -6367,7 +5220,7 @@
    ]
   },
   {
-   "name": "miners 37",
+   "name": "miners 29",
    "list": [
     [
      "Dave",
@@ -6422,7 +5275,7 @@
    "refused": []
   },
   {
-   "name": "miners 38",
+   "name": "miners 30",
    "list": [
     [
      "Dave",
@@ -6638,7 +5491,7 @@
    ]
   },
   {
-   "name": "miners 39",
+   "name": "miners 31",
    "list": [
     [
      "Ferdie",
@@ -6681,7 +5534,7 @@
    "refused": []
   },
   {
-   "name": "miners 40",
+   "name": "miners 32",
    "list": [
     [
      "Dave",
@@ -6786,7 +5639,7 @@
    ]
   },
   {
-   "name": "miners 41",
+   "name": "miners 33",
    "list": [
     [
      "wait",
@@ -6983,7 +5836,7 @@
    "refused": []
   },
   {
-   "name": "miners 42",
+   "name": "miners 34",
    "list": [
     [
      "wait",
@@ -7182,7 +6035,7 @@
    "refused": []
   },
   {
-   "name": "miners 43",
+   "name": "miners 35",
    "list": [
     [
      "Bob",
@@ -7372,7 +6225,7 @@
    ]
   },
   {
-   "name": "miners 44",
+   "name": "miners 36",
    "list": [
     [
      "Ferdie",
@@ -7559,7 +6412,7 @@
    ]
   },
   {
-   "name": "miners 45",
+   "name": "miners 37",
    "list": [
     [
      "Dave",
@@ -7779,7 +6632,7 @@
    ]
   },
   {
-   "name": "miners 46",
+   "name": "miners 38",
    "list": [
     [
      "Dave",
@@ -7870,7 +6723,7 @@
    "refused": []
   },
   {
-   "name": "miners 47",
+   "name": "miners 39",
    "list": [
     [
      "Dave",
@@ -8058,7 +6911,7 @@
    ]
   },
   {
-   "name": "miners 48",
+   "name": "miners 40",
    "list": [
     [
      "Charlie",
@@ -8233,7 +7086,7 @@
    ]
   },
   {
-   "name": "miners 49",
+   "name": "miners 41",
    "list": [
     [
      "Dave_hk",
@@ -8434,7 +7287,7 @@
    ]
   },
   {
-   "name": "miners 50",
+   "name": "miners 42",
    "list": [
     [
      "Eve",
@@ -8721,7 +7574,7 @@
    ]
   },
   {
-   "name": "miners 51",
+   "name": "miners 43",
    "list": [
     [
      "Eve",
@@ -8889,7 +7742,7 @@
    ]
   },
   {
-   "name": "miners 52",
+   "name": "miners 44",
    "list": [
     [
      "Eve",
@@ -9132,7 +7985,7 @@
    ]
   },
   {
-   "name": "miners 53",
+   "name": "miners 45",
    "list": [
     [
      "wait",
@@ -9355,7 +8208,7 @@
    "refused": []
   },
   {
-   "name": "miners 54",
+   "name": "miners 46",
    "list": [
     [
      "Dave",
@@ -9448,7 +8301,7 @@
    ]
   },
   {
-   "name": "miners 55",
+   "name": "miners 47",
    "list": [
     [
      "Ferdie",
@@ -9627,7 +8480,7 @@
    ]
   },
   {
-   "name": "miners 56",
+   "name": "miners 48",
    "list": [
     [
      "Ferdie",
@@ -9770,7 +8623,7 @@
    ]
   },
   {
-   "name": "miners 57",
+   "name": "miners 49",
    "list": [
     [
      "Dave",
@@ -9851,7 +8704,7 @@
    "refused": []
   },
   {
-   "name": "miners 58",
+   "name": "miners 50",
    "list": [
     [
      "Alice",
@@ -9979,7 +8832,7 @@
    ]
   },
   {
-   "name": "miners 59",
+   "name": "miners 51",
    "list": [
     [
      "Bob",
@@ -10185,7 +9038,7 @@
    ]
   },
   {
-   "name": "miners 60",
+   "name": "miners 52",
    "list": [
     [
      "Ferdie",
@@ -10251,7 +9104,7 @@
    "refused": []
   },
   {
-   "name": "miners 61",
+   "name": "miners 53",
    "list": [
     [
      "Charlie",
@@ -10373,7 +9226,7 @@
    ]
   },
   {
-   "name": "miners 62",
+   "name": "miners 54",
    "list": [
     [
      "Eve",
@@ -10513,7 +9366,7 @@
    ]
   },
   {
-   "name": "miners 63",
+   "name": "miners 55",
    "list": [
     [
      "Bob",
@@ -10632,7 +9485,7 @@
    ]
   },
   {
-   "name": "miners 64",
+   "name": "miners 56",
    "list": [
     [
      "Dave",
@@ -10744,7 +9597,7 @@
    ]
   },
   {
-   "name": "miners 65",
+   "name": "miners 57",
    "list": [
     [
      "Eve",
@@ -11024,7 +9877,7 @@
    ]
   },
   {
-   "name": "miners 66",
+   "name": "miners 58",
    "list": [
     [
      "Dave",
@@ -11157,7 +10010,7 @@
    ]
   },
   {
-   "name": "miners 67",
+   "name": "miners 59",
    "list": [
     [
      "Bob",
@@ -11343,7 +10196,7 @@
    ]
   },
   {
-   "name": "miners 68",
+   "name": "miners 60",
    "list": [
     [
      "Dave",
@@ -11532,7 +10385,7 @@
    ]
   },
   {
-   "name": "miners 69",
+   "name": "miners 61",
    "list": [
     [
      "Dave",
@@ -11591,7 +10444,7 @@
    "refused": []
   },
   {
-   "name": "miners 70",
+   "name": "miners 62",
    "list": [
     [
      "Dave",
@@ -11633,7 +10486,7 @@
    "refused": []
   },
   {
-   "name": "miners 71",
+   "name": "miners 63",
    "list": [
     [
      "Dave",
@@ -11891,7 +10744,7 @@
    "refused": []
   },
   {
-   "name": "miners 72",
+   "name": "miners 64",
    "list": [
     [
      "Bob",
@@ -12081,7 +10934,7 @@
    ]
   },
   {
-   "name": "miners 73",
+   "name": "miners 65",
    "list": [
     [
      "Bob",
@@ -12228,7 +11081,7 @@
    ]
   },
   {
-   "name": "miners 74",
+   "name": "miners 66",
    "list": [
     [
      "Charlie",
@@ -12384,7 +11237,7 @@
    ]
   },
   {
-   "name": "miners 75",
+   "name": "miners 67",
    "list": [
     [
      "Eve",
@@ -12498,7 +11351,7 @@
    ]
   },
   {
-   "name": "miners 76",
+   "name": "miners 68",
    "list": [
     [
      "Bob",
@@ -12642,7 +11495,7 @@
    ]
   },
   {
-   "name": "miners 77",
+   "name": "miners 69",
    "list": [
     [
      "Dave",
@@ -13022,7 +11875,7 @@
    ]
   },
   {
-   "name": "miners 78",
+   "name": "miners 70",
    "list": [
     [
      "Charlie",
@@ -13095,7 +11948,7 @@
    ]
   },
   {
-   "name": "miners 79",
+   "name": "miners 71",
    "list": [
     [
      "Dave",
@@ -13196,7 +12049,7 @@
    "refused": []
   },
   {
-   "name": "miners 80",
+   "name": "miners 72",
    "list": [
     [
      "Alice",
@@ -13310,7 +12163,7 @@
    ]
   },
   {
-   "name": "miners 81",
+   "name": "miners 73",
    "list": [
     [
      "Dave",
@@ -13560,7 +12413,7 @@
    ]
   },
   {
-   "name": "miners 82",
+   "name": "miners 74",
    "list": [
     [
      "Eve",
@@ -13701,7 +12554,7 @@
    "refused": []
   },
   {
-   "name": "miners 83",
+   "name": "miners 75",
    "list": [
     [
      "Eve",
@@ -13866,7 +12719,7 @@
    ]
   },
   {
-   "name": "miners 84",
+   "name": "miners 76",
    "list": [
     [
      "Dave",
@@ -14079,7 +12932,7 @@
    ]
   },
   {
-   "name": "miners 85",
+   "name": "miners 77",
    "list": [
     [
      "Ferdie",
@@ -14150,7 +13003,7 @@
    "refused": []
   },
   {
-   "name": "miners 86",
+   "name": "miners 78",
    "list": [
     [
      "wait",
@@ -14404,7 +13257,7 @@
    "refused": []
   },
   {
-   "name": "miners 87",
+   "name": "miners 79",
    "list": [
     [
      "Dave",
@@ -14609,7 +13462,7 @@
    "refused": []
   },
   {
-   "name": "miners 88",
+   "name": "miners 80",
    "list": [
     [
      "Bob",
@@ -14806,7 +13659,7 @@
    ]
   },
   {
-   "name": "miners 89",
+   "name": "miners 81",
    "list": [
     [
      "wait",
@@ -15010,7 +13863,7 @@
    "refused": []
   },
   {
-   "name": "miners 90",
+   "name": "miners 82",
    "list": [
     [
      "Eve",
@@ -15245,7 +14098,7 @@
    ]
   },
   {
-   "name": "miners 91",
+   "name": "miners 83",
    "list": [
     [
      "Alice",
@@ -15414,7 +14267,7 @@
    ]
   },
   {
-   "name": "miners 92",
+   "name": "miners 84",
    "list": [
     [
      "Bob",
@@ -15531,7 +14384,7 @@
    ]
   },
   {
-   "name": "miners 93",
+   "name": "miners 85",
    "list": [
     [
      "Charlie",
@@ -15649,7 +14502,7 @@
    ]
   },
   {
-   "name": "miners 94",
+   "name": "miners 86",
    "list": [
     [
      "Charlie",
@@ -15811,7 +14664,7 @@
    ]
   },
   {
-   "name": "miners 95",
+   "name": "miners 87",
    "list": [
     [
      "Eve",
@@ -15862,7 +14715,7 @@
    "refused": []
   },
   {
-   "name": "miners 96",
+   "name": "miners 88",
    "list": [
     [
      "Dave",
@@ -15983,7 +14836,7 @@
    ]
   },
   {
-   "name": "miners 97",
+   "name": "miners 89",
    "list": [
     [
      "Dave",
@@ -16242,7 +15095,7 @@
    ]
   },
   {
-   "name": "miners 98",
+   "name": "miners 90",
    "list": [
     [
      "Dave",
@@ -16466,7 +15319,7 @@
    ]
   },
   {
-   "name": "miners 99",
+   "name": "miners 91",
    "list": [
     [
      "Ferdie",
@@ -16513,7 +15366,7 @@
    ]
   },
   {
-   "name": "miners 100",
+   "name": "miners 92",
    "list": [
     [
      "Ferdie",
@@ -16639,7 +15492,7 @@
    ]
   },
   {
-   "name": "miners 101",
+   "name": "miners 93",
    "list": [
     [
      "Ferdie",
@@ -16684,7 +15537,7 @@
    "refused": []
   },
   {
-   "name": "miners 102",
+   "name": "miners 94",
    "list": [
     [
      "Bob",
@@ -16862,7 +15715,7 @@
    "refused": []
   },
   {
-   "name": "miners 103",
+   "name": "miners 95",
    "list": [
     [
      "wait",
@@ -17112,7 +15965,7 @@
    "refused": []
   },
   {
-   "name": "miners 104",
+   "name": "miners 96",
    "list": [
     [
      "Charlie",
@@ -17164,7 +16017,7 @@
    "refused": []
   },
   {
-   "name": "miners 105",
+   "name": "miners 97",
    "list": [
     [
      "Charlie",
@@ -17217,7 +16070,7 @@
    "refused": []
   },
   {
-   "name": "miners 106",
+   "name": "miners 98",
    "list": [
     [
      "Charlie",
@@ -17408,7 +16261,7 @@
    ]
   },
   {
-   "name": "miners 107",
+   "name": "miners 99",
    "list": [
     [
      "Eve",
@@ -17534,7 +16387,7 @@
    ]
   },
   {
-   "name": "miners 108",
+   "name": "miners 100",
    "list": [
     [
      "Dave",
@@ -17701,7 +16554,7 @@
    ]
   },
   {
-   "name": "miners 109",
+   "name": "miners 101",
    "list": [
     [
      "Dave",
@@ -17833,7 +16686,7 @@
    ]
   },
   {
-   "name": "miners 110",
+   "name": "miners 102",
    "list": [
     [
      "wait",
@@ -18029,7 +16882,7 @@
    ]
   },
   {
-   "name": "miners 111",
+   "name": "miners 103",
    "list": [
     [
      "Ferdie",
@@ -18191,7 +17044,7 @@
    ]
   },
   {
-   "name": "miners 112",
+   "name": "miners 104",
    "list": [
     [
      "Bob",
@@ -18299,7 +17152,7 @@
    ]
   },
   {
-   "name": "miners 113",
+   "name": "miners 105",
    "list": [
     [
      "Eve",
@@ -18443,7 +17296,7 @@
    ]
   },
   {
-   "name": "miners 114",
+   "name": "miners 106",
    "list": [
     [
      "Ferdie",
@@ -18599,7 +17452,7 @@
    ]
   },
   {
-   "name": "miners 115",
+   "name": "miners 107",
    "list": [
     [
      "Dave",
@@ -18717,7 +17570,7 @@
    ]
   },
   {
-   "name": "miners 116",
+   "name": "miners 108",
    "list": [
     [
      "Dave",
@@ -18861,7 +17714,7 @@
    "refused": []
   },
   {
-   "name": "miners 117",
+   "name": "miners 109",
    "list": [
     [
      "Ferdie",
@@ -19015,7 +17868,7 @@
    ]
   },
   {
-   "name": "miners 118",
+   "name": "miners 110",
    "list": [
     [
      "Alice",
@@ -19146,7 +17999,7 @@
    ]
   },
   {
-   "name": "miners 119",
+   "name": "miners 111",
    "list": [
     [
      "Eve",
@@ -19251,7 +18104,7 @@
    ]
   },
   {
-   "name": "miners 120",
+   "name": "miners 112",
    "list": [
     [
      "Dave",
@@ -19381,7 +18234,7 @@
    ]
   },
   {
-   "name": "miners 121",
+   "name": "miners 113",
    "list": [
     [
      "Alice",
@@ -19535,7 +18388,7 @@
    ]
   },
   {
-   "name": "miners 122",
+   "name": "miners 114",
    "list": [
     [
      "Eve",
@@ -19617,7 +18470,7 @@
    ]
   },
   {
-   "name": "miners 123",
+   "name": "miners 115",
    "list": [
     [
      "Dave",
@@ -19730,7 +18583,7 @@
    ]
   },
   {
-   "name": "miners 124",
+   "name": "miners 116",
    "list": [
     [
      "Ferdie",
@@ -19777,7 +18630,7 @@
    "refused": []
   },
   {
-   "name": "miners 125",
+   "name": "miners 117",
    "list": [
     [
      "Bob",
@@ -19910,7 +18763,7 @@
    ]
   },
   {
-   "name": "miners 126",
+   "name": "miners 118",
    "list": [
     [
      "Eve",
@@ -19985,7 +18838,7 @@
    ]
   },
   {
-   "name": "miners 127",
+   "name": "miners 119",
    "list": [
     [
      "Dave",
@@ -20114,7 +18967,7 @@
    ]
   },
   {
-   "name": "miners 128",
+   "name": "miners 120",
    "list": [
     [
      "Eve",
@@ -20234,7 +19087,7 @@
    ]
   },
   {
-   "name": "miners 129",
+   "name": "miners 121",
    "list": [
     [
      "Eve",
@@ -20289,7 +19142,7 @@
    "refused": []
   },
   {
-   "name": "miners 130",
+   "name": "miners 122",
    "list": [
     [
      "Dave",
@@ -20432,7 +19285,7 @@
    ]
   },
   {
-   "name": "miners 131",
+   "name": "miners 123",
    "list": [
     [
      "Dave",
@@ -20597,7 +19450,7 @@
    ]
   },
   {
-   "name": "miners 132",
+   "name": "miners 124",
    "list": [
     [
      "Ferdie",
@@ -20811,7 +19664,7 @@
    ]
   },
   {
-   "name": "miners 133",
+   "name": "miners 125",
    "list": [
     [
      "Dave",
@@ -20883,7 +19736,7 @@
    "refused": []
   },
   {
-   "name": "miners 134",
+   "name": "miners 126",
    "list": [
     [
      "Dave",
@@ -21017,7 +19870,7 @@
    "refused": []
   },
   {
-   "name": "miners 135",
+   "name": "miners 127",
    "list": [
     [
      "Bob",
@@ -21221,7 +20074,7 @@
    ]
   },
   {
-   "name": "miners 136",
+   "name": "miners 128",
    "list": [
     [
      "Dave",
@@ -21330,7 +20183,7 @@
    ]
   },
   {
-   "name": "miners 137",
+   "name": "miners 129",
    "list": [
     [
      "Bob",
@@ -21417,7 +20270,7 @@
    "refused": []
   },
   {
-   "name": "miners 138",
+   "name": "miners 130",
    "list": [
     [
      "Dave_hk",
@@ -21598,7 +20451,7 @@
    ]
   },
   {
-   "name": "miners 139",
+   "name": "miners 131",
    "list": [
     [
      "Dave",
@@ -21704,7 +20557,7 @@
    "refused": []
   },
   {
-   "name": "miners 140",
+   "name": "miners 132",
    "list": [
     [
      "Eve",
@@ -21909,7 +20762,7 @@
    ]
   },
   {
-   "name": "miners 141",
+   "name": "miners 133",
    "list": [
     [
      "Ferdie",
@@ -21952,7 +20805,7 @@
    "refused": []
   },
   {
-   "name": "miners 142",
+   "name": "miners 134",
    "list": [
     [
      "Ferdie",
@@ -22048,7 +20901,7 @@
    "refused": []
   },
   {
-   "name": "miners 143",
+   "name": "miners 135",
    "list": [
     [
      "Eve",
@@ -22125,7 +20978,7 @@
    ]
   },
   {
-   "name": "miners 144",
+   "name": "miners 136",
    "list": [
     [
      "Alice",
@@ -22214,7 +21067,7 @@
    "refused": []
   },
   {
-   "name": "miners 145",
+   "name": "miners 137",
    "list": [
     [
      "Alice",
@@ -22339,7 +21192,7 @@
    ]
   },
   {
-   "name": "miners 146",
+   "name": "miners 138",
    "list": [
     [
      "Charlie",
@@ -22445,7 +21298,7 @@
    ]
   },
   {
-   "name": "miners 147",
+   "name": "miners 139",
    "list": [
     [
      "Bob",
@@ -22663,7 +21516,7 @@
    ]
   },
   {
-   "name": "miners 148",
+   "name": "miners 140",
    "list": [
     [
      "Bob",
@@ -22893,7 +21746,7 @@
    ]
   },
   {
-   "name": "miners 149",
+   "name": "miners 141",
    "list": [
     [
      "Dave",
@@ -23233,7 +22086,7 @@
    ]
   },
   {
-   "name": "miners 150",
+   "name": "miners 142",
    "list": [
     [
      "Eve",
@@ -23288,7 +22141,7 @@
    "refused": []
   },
   {
-   "name": "miners 151",
+   "name": "miners 143",
    "list": [
     [
      "Dave",
@@ -23401,7 +22254,7 @@
    ]
   },
   {
-   "name": "miners 152",
+   "name": "miners 144",
    "list": [
     [
      "Eve",
@@ -23491,7 +22344,7 @@
    "refused": []
   },
   {
-   "name": "miners 153",
+   "name": "miners 145",
    "list": [
     [
      "Eve",
@@ -23634,7 +22487,7 @@
    "refused": []
   },
   {
-   "name": "miners 154",
+   "name": "miners 146",
    "list": [
     [
      "Eve",
@@ -23692,7 +22545,7 @@
    "refused": []
   },
   {
-   "name": "miners 155",
+   "name": "miners 147",
    "list": [
     [
      "Ferdie",
@@ -23862,7 +22715,7 @@
    ]
   },
   {
-   "name": "miners 156",
+   "name": "miners 148",
    "list": [
     [
      "Eve",
@@ -23955,7 +22808,7 @@
    "refused": []
   },
   {
-   "name": "miners 157",
+   "name": "miners 149",
    "list": [
     [
      "Dave",
@@ -24084,7 +22937,7 @@
    ]
   },
   {
-   "name": "miners 158",
+   "name": "miners 150",
    "list": [
     [
      "Ferdie",
@@ -24179,7 +23032,7 @@
    "refused": []
   },
   {
-   "name": "miners 159",
+   "name": "miners 151",
    "list": [
     [
      "Eve",
@@ -24217,7 +23070,7 @@
    "refused": []
   },
   {
-   "name": "miners 160",
+   "name": "miners 152",
    "list": [
     [
      "Eve",
@@ -24368,7 +23221,7 @@
    ]
   },
   {
-   "name": "miners 161",
+   "name": "miners 153",
    "list": [
     [
      "Ferdie",
@@ -24450,7 +23303,7 @@
    "refused": []
   },
   {
-   "name": "miners 162",
+   "name": "miners 154",
    "list": [
     [
      "Eve",
@@ -24588,7 +23441,7 @@
    ]
   },
   {
-   "name": "miners 163",
+   "name": "miners 155",
    "list": [
     [
      "wait",
@@ -24822,7 +23675,7 @@
    "refused": []
   },
   {
-   "name": "miners 164",
+   "name": "miners 156",
    "list": [
     [
      "Ferdie",
@@ -24984,7 +23837,7 @@
    ]
   },
   {
-   "name": "miners 165",
+   "name": "miners 157",
    "list": [
     [
      "Ferdie",
@@ -25033,7 +23886,7 @@
    "refused": []
   },
   {
-   "name": "miners 166",
+   "name": "miners 158",
    "list": [
     [
      "Charlie",
@@ -25210,7 +24063,7 @@
    ]
   },
   {
-   "name": "miners 167",
+   "name": "miners 159",
    "list": [
     [
      "Bob",
@@ -25375,7 +24228,7 @@
    ]
   },
   {
-   "name": "miners 168",
+   "name": "miners 160",
    "list": [
     [
      "Bob",
@@ -25529,7 +24382,7 @@
    ]
   },
   {
-   "name": "miners 169",
+   "name": "miners 161",
    "list": [
     [
      "Dave",
@@ -25896,6 +24749,9155 @@
     0
    ],
    "refused": []
+  },
+  {
+   "name": "miners 162",
+   "list": [
+    [
+     "Eve",
+     "lending.openShort",
+     2,
+     300000000,
+     200000000000,
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStake",
+     "@Ferdie",
+     "@Dave_hk",
+     2,
+     3,
+     5000000001
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "Eve",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "Dave",
+     "lending.openLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "lending.openShort",
+     2,
+     300000000,
+     200000000000,
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19574",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    7,
+    7
+   ],
+   "refused": [],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "845139014315",
+     "after": "845139014362"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "287782112181",
+     "after": "287782112201"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "348323202928",
+     "after": "348323202943"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "1236635105962",
+     "after": "1236635106009"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "519969946075",
+     "after": "519969946108"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 3 with Charlie_hk",
+     "before": "486258731292",
+     "after": "486258731317"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_hk",
+     "before": "294277770931",
+     "after": "294277770954"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "568705309890",
+     "after": "568705309918"
+    },
+    {
+     "who": "Eve",
+     "what": "coins",
+     "before": "996397489321712",
+     "after": "996397489250548"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_hk",
+     "before": "216236488611",
+     "after": "216236488630"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "559316530687",
+     "after": "559316530716"
+    },
+    {
+     "who": "Ferdie",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "47777974210",
+     "after": "47777974211"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-236",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-250",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 163",
+   "list": [
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.swapHotkeyV2",
+     "@Eve_hk",
+     "@Eve_h2",
+     null,
+     false
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     4,
+     5000000000
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     10
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19574",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    4,
+    5
+   ],
+   "refused": [
+    {
+     "step": 4,
+     "why": "subtensorModule.HotKeyAccountNotExists"
+    }
+   ],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "839043635994",
+     "after": "839043636028"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "286932551257",
+     "after": "286932551270"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "347083879313",
+     "after": "347083879324"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "1230829090348",
+     "after": "1230829090382"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "517712212699",
+     "after": "517712212724"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 3 with Charlie_hk",
+     "before": "484823247986",
+     "after": "484823248005"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_hk",
+     "before": "328221792194",
+     "after": "328221792209"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "566961309191",
+     "after": "566961309211"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_h2",
+     "before": "215297579854",
+     "after": "215297579867"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_h2",
+     "before": "557665373617",
+     "after": "557665373640"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-193",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-207",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 164",
+   "list": [
+    [
+     "Eve",
+     "lending.openShort",
+     2,
+     300000000,
+     200000000000,
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "Dave",
+     "lending.openLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "lending.openShort",
+     2,
+     300000000,
+     200000000000,
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19574",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    5,
+    5
+   ],
+   "refused": [],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "845117210280",
+     "after": "845117210326"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "287815297134",
+     "after": "287815297152"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "348316329795",
+     "after": "348316329810"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "1236777330490",
+     "after": "1236777330539"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "519957417727",
+     "after": "519957417760"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 3 with Charlie_hk",
+     "before": "486314803134",
+     "after": "486314803160"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_hk",
+     "before": "299324185933",
+     "after": "299324185959"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "568705561479",
+     "after": "568705561507"
+    },
+    {
+     "who": "Eve",
+     "what": "coins",
+     "before": "996396824590429",
+     "after": "996396824517533"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_hk",
+     "before": "216231278529",
+     "after": "216231278547"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "559381027027",
+     "after": "559381027059"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-239",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-255",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 165",
+   "list": [
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     2,
+     "3924000000000",
+     "557200000006"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Eve",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Dave",
+     "@Dave_hk",
+     "@Ferdie",
+     2,
+     3,
+     "769200000000"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.removeStakeFullLimit",
+     "@Charlie_hk",
+     2,
+     "6615"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Eve",
+     "lending.openShort",
+     3,
+     2500000000,
+     200000000000,
+     0
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     3,
+     900000000000
+    ],
+    [
+     "wait",
+     20
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapHotkey",
+     "@Alice_hk",
+     "@Eve",
+     2
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19574",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    6,
+    9
+   ],
+   "refused": [
+    {
+     "step": 1,
+     "why": "BadOrigin"
+    },
+    {
+     "step": 5,
+     "why": "subtensorModule.HotKeyAccountNotExists"
+    },
+    {
+     "step": 8,
+     "why": "lending.BelowMinNotional"
+    }
+   ],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "289908613893",
+     "after": "289908613921"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "205337562086",
+     "after": "205337562109"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "8705716352",
+     "after": "8705716360"
+    },
+    {
+     "who": "Charlie",
+     "what": "coins",
+     "before": "1105183652760118",
+     "after": "1105183652760216"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "864970423",
+     "after": "864970426"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 3 with Charlie_hk",
+     "before": "489851831711",
+     "after": "489851831748"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_hk",
+     "before": "333086144673",
+     "after": "333086144711"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "572841828376",
+     "after": "572841828419"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_hk",
+     "before": "218488359199",
+     "after": "218488359230"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "564201268784",
+     "after": "564201268826"
+    },
+    {
+     "who": "Ferdie",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "321870341276",
+     "after": "321870341290"
+    },
+    {
+     "who": "Pool",
+     "what": "TAO in the pool of subnet 2",
+     "before": "11052105417822",
+     "after": "11052105417724"
+    },
+    {
+     "who": "Pool",
+     "what": "coins in the pool of subnet 2",
+     "before": "566665330543",
+     "after": "566665330548"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-267",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-278",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 166",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.unstakeAll",
+     "@Dave_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     10
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapStakeLimit",
+     "@Charlie_hk",
+     2,
+     3,
+     20000000000,
+     1,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.unstakeAll",
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Eve",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Dave",
+     "@Dave_hk",
+     "@Ferdie",
+     2,
+     3,
+     "769200000000"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.removeStakeFullLimit",
+     "@Charlie_hk",
+     2,
+     "6615"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.lockStake",
+     "@Eve_hk",
+     3,
+     "9087"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     "80891",
+     null,
+     false
+    ],
+    [
+     "Eve",
+     "subtensorModule.unstakeAllAlpha",
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5F1mkJ, round 19574",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 167",
+   "list": [
+    [
+     "Charlie",
+     "subtensorModule.registerNetwork",
+     "@Charlie_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeLimit",
+     "@Charlie_hk",
+     4,
+     "88030000000003",
+     "10970000000001",
+     true
+    ],
+    [
+     "Alice",
+     "subtensorModule.scheduleSwapColdkey",
+     "@Alice_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19574",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    3,
+    5
+   ],
+   "refused": [
+    {
+     "step": 3,
+     "why": "subtensorModule.SubtokenDisabled"
+    },
+    {
+     "step": 4,
+     "why": "subtensorModule.Deprecated"
+    }
+   ],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "827175124649",
+     "after": "827175124653"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "285165365218",
+     "after": "285165365221"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "344694674726",
+     "after": "344694674728"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "1218945316070",
+     "after": "1218945316077"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "513364704760",
+     "after": "513364704763"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 3 with Charlie_hk",
+     "before": "481837274902",
+     "after": "481837274907"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_hk",
+     "before": "325465537247",
+     "after": "325465537251"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "563469456815",
+     "after": "563469456819"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_hk",
+     "before": "213489610270",
+     "after": "213489610272"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "554230773889",
+     "after": "554230773892"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-118",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-125",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 168",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.unstakeAll",
+     "@Dave_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Eve_hk",
+     "@Alice_hk",
+     "@Alice",
+     3,
+     2,
+     "891200000003"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     4,
+     5000000000
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     1000000000
+    ],
+    [
+     "Alice",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     2,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     5
+    ],
+    [
+     "Eve",
+     "subtensorModule.lockStake",
+     "@Eve_hk",
+     3,
+     "9087"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     "80891",
+     null,
+     false
+    ],
+    [
+     "Eve",
+     "subtensorModule.unstakeAllAlpha",
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19574",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 169",
+   "list": [
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapHotkey",
+     "@Alice_hk",
+     "@Charlie",
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "lending.openShortWithRootStake",
+     3,
+     "3252000005",
+     "8321",
+     "7046",
+     "@Dave_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setWeights",
+     2,
+     [
+      3
+     ],
+     [
+      1
+     ],
+     "5424000000001"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     3,
+     "16",
+     "2818",
+     "3411004",
+     "@Ferdie_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.setChildren",
+     "@Alice_hk",
+     2,
+     [
+      [
+       "2305843009213693951",
+       "@Bob_hk"
+      ]
+     ]
+    ],
+    [
+     "Bob",
+     "subtensorModule.rootDissolveNetwork",
+     2
+    ],
+    [
+     "wait",
+     5
+    ],
+    [
+     "Eve",
+     "subtensorModule.setChildren",
+     "@Eve_hk",
+     3,
+     [
+      [
+       "1152921504606846975",
+       "@Charlie_hk"
+      ],
+      [
+       "2305843009213693951",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Eve",
+     "subtensorModule.swapHotkeyV2",
+     "@Eve_hk",
+     "@Eve_h2",
+     null,
+     false
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStake",
+     "@Eve_h2",
+     2,
+     3000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.increaseTake",
+     "@Ferdie_hk",
+     16
+    ],
+    [
+     "Alice",
+     "subtensorModule.setChildkeyTake",
+     "@Alice_hk",
+     2,
+     93
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     3,
+     [
+      [
+       "9223372036854775807",
+       "@Alice_hk"
+      ],
+      [
+       "2305843009213693951",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.setMechanismWeightsFor",
+     3,
+     11,
+     "@Alice_hk",
+     [
+      0
+     ],
+     [
+      1
+     ],
+     "309104"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapBasket",
+     "@Ferdie_hk",
+     3,
+     3,
+     "6590",
+     "27625"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19574",
+   "outcome": "new action",
+   "why": "there is no action called lending.openShortWithRootStake",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    11,
+    25
+   ],
+   "refused": [
+    {
+     "step": 0,
+     "why": "subtensorModule.ColdkeySwapAnnouncementNotFound"
+    },
+    {
+     "step": 1,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 2,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 3,
+     "why": "subtensorModule.HotKeyAlreadyRegisteredInSubNet"
+    },
+    {
+     "step": 11,
+     "why": "not accepted: {\"invalid\":{\"payment\":null}}"
+    },
+    {
+     "step": 12,
+     "why": "subtensorModule.ColdkeySwapAnnouncementNotFound"
+    },
+    {
+     "step": 16,
+     "why": "lending.CoverageNotMet"
+    },
+    {
+     "step": 18,
+     "why": "not accepted: {\"invalid\":{\"payment\":null}}"
+    },
+    {
+     "step": 19,
+     "why": "subtensorModule.NonAssociatedColdKey"
+    },
+    {
+     "step": 20,
+     "why": "BadOrigin"
+    },
+    {
+     "step": 27,
+     "why": "not accepted: {\"invalid\":{\"payment\":null}}"
+    },
+    {
+     "step": 28,
+     "why": "subtensorModule.NonAssociatedColdKey"
+    },
+    {
+     "step": 30,
+     "why": "not accepted: {\"invalid\":{\"payment\":null}}"
+    },
+    {
+     "step": 31,
+     "why": "not accepted: {\"invalid\":{\"payment\":null}}"
+    }
+   ]
+  },
+  {
+   "name": "miners 170",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.redeemBasket",
+     "@Eve_hk",
+     "7963",
+     "2514"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "lending.openShortWithRootStake",
+     3,
+     "3252000005",
+     "8321",
+     "7046",
+     "@Dave_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Charlie_hk",
+     "1528000000005"
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     3,
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Bob",
+     "subtensorModule.claimRootWithHotkey",
+     "@Bob_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Charlie_hk",
+     "6888"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "subtensorModule.setChildren",
+     "@Alice_hk",
+     2,
+     [
+      [
+       "2305843009213693951",
+       "@Dave_hk"
+      ],
+      [
+       "1152921504606846975",
+       "@Ferdie_hk"
+      ]
+     ]
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setAutoParentDelegationEnabled",
+     "@Eve_hk",
+     false
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setWeights",
+     2,
+     [
+      3
+     ],
+     [
+      1
+     ],
+     "5424000000001"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "Eve",
+     "subtensorModule.swapBasket",
+     "@Dave_hk",
+     2,
+     3,
+     "516300000004",
+     "38380000000000"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setAutoParentDelegationEnabled",
+     "@Eve_hk",
+     true
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.setChildren",
+     "@Ferdie_hk",
+     2,
+     [
+      [
+       "2305843009213693951",
+       "@Charlie_hk"
+      ]
+     ]
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     1,
+     "@Charlie_hk",
+     "9438000000005"
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapBasket",
+     "@Alice_hk",
+     3,
+     2,
+     "8104",
+     "91980004"
+    ],
+    [
+     "Dave",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     2,
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5HEBHz, round 19574",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.redeemBasket",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 171",
+   "list": [
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Bob",
+     "subtensorModule.terminateLease",
+     2,
+     "@Bob_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.resetColdkeySwap",
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Dave",
+     "subtensorModule.rootRegister",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapHotkeyV2",
+     "@Alice_hk",
+     "@Ferdie",
+     null,
+     true
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapHotkey",
+     "@Alice_hk",
+     "@Charlie",
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "lending.openShortWithRootStake",
+     3,
+     "3252000005",
+     "8321",
+     "7046",
+     "@Dave_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setWeights",
+     2,
+     [
+      3
+     ],
+     [
+      1
+     ],
+     "5424000000001"
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.swapBasket",
+     "@Dave_hk",
+     2,
+     3,
+     "516300000004",
+     "38380000000000"
+    ],
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "Eve",
+     "lending.openShort",
+     2,
+     300000000,
+     200000000000,
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "Dave",
+     "lending.closeBuyLongV2",
+     2,
+     900000000000
+    ],
+    [
+     "Eve",
+     "subtensorModule.setAutoParentDelegationEnabled",
+     "@Eve_hk",
+     true
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.setChildren",
+     "@Ferdie_hk",
+     2,
+     [
+      [
+       "2305843009213693951",
+       "@Charlie_hk"
+      ]
+     ]
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     1,
+     "@Charlie_hk",
+     "9438000000005"
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapBasket",
+     "@Alice_hk",
+     3,
+     2,
+     "8104",
+     "91980004"
+    ],
+    [
+     "Dave",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     2,
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5HEBHz, round 19574",
+   "outcome": "neither",
+   "why": "there is no action called lending.closeBuyLongV2",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 172",
+   "list": [
+    [
+     "Ferdie",
+     "subtensorModule.addStakeBurn",
+     "@Eve_hk",
+     2,
+     3000000000,
+     null
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     4000000000,
+     null,
+     true
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnAlpha",
+     "@Eve_hk",
+     999999999,
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.recycleAlpha",
+     "@Eve_hk",
+     1,
+     3
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Alice",
+     "subtensorModule.removeStakeFullLimit",
+     "@Alice_hk",
+     2,
+     "4676000003"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5F1mkJ, round 19575",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 173",
+   "list": [
+    [
+     "Charlie",
+     "subtensorModule.moveStakeLimit",
+     "@Charlie_hk",
+     "@Eve_hk",
+     4,
+     2,
+     "42670000003",
+     "65820000000",
+     false
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     1,
+     "864003",
+     null
+    ],
+    [
+     "wait",
+     4
+    ],
+    [
+     "Eve",
+     "balances.transferKeepAlive",
+     "@Eve_hk",
+     "76150000000001"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeBurn",
+     "@Charlie_hk",
+     3,
+     "37810001",
+     null
+    ],
+    [
+     "wait",
+     4
+    ],
+    [
+     "Alice",
+     "subtensorModule.setPerpetualLock",
+     2,
+     true
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.unstakeAll",
+     "@Ferdie_hk"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStakeLimit",
+     "@Dave_hk",
+     3,
+     "5249000000001",
+     "3090",
+     false
+    ],
+    [
+     "Bob",
+     "subtensorModule.setPerpetualLock",
+     3,
+     true
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5F1mkJ, round 19575",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    4,
+    8
+   ],
+   "refused": [
+    {
+     "step": 0,
+     "why": "swap.PriceLimitExceeded"
+    },
+    {
+     "step": 1,
+     "why": "subtensorModule.AmountTooLow"
+    },
+    {
+     "step": 8,
+     "why": "subtensorModule.HotKeyAccountNotExists"
+    },
+    {
+     "step": 10,
+     "why": "subtensorModule.NotEnoughStakeToWithdraw"
+    }
+   ],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "842015163295",
+     "after": "842015163335"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "286932551257",
+     "after": "286932551270"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "347680035834",
+     "after": "347680035847"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "1230829090348",
+     "after": "1230829090382"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "518798030621",
+     "after": "518798030651"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 3 with Charlie_hk",
+     "before": "484823247986",
+     "after": "484823248005"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_hk",
+     "before": "328910184499",
+     "after": "328910184518"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "566961309191",
+     "after": "566961309211"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_hk",
+     "before": "215749131825",
+     "after": "215749131841"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "557665373617",
+     "after": "557665373640"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-209",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-215",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 174",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     1
+    ],
+    [
+     "Eve",
+     "balances.transferKeepAlive",
+     "@Eve_hk",
+     "777405"
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     "6193000000003"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Ferdie_hk",
+     "@Charlie_hk",
+     "@Dave_hk",
+     3,
+     3,
+     "78"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Ferdie_hk",
+     3,
+     "824500000003"
+    ],
+    [
+     "wait",
+     4
+    ],
+    [
+     "Dave",
+     "subtensorModule.recycleAlpha",
+     "@Alice_hk",
+     "812600000006",
+     2
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStakeLimit",
+     "@Ferdie_hk",
+     2,
+     "71960000003",
+     "63380000000006",
+     false
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Bob",
+     "subtensorModule.lockStake",
+     "@Bob_hk",
+     3,
+     "5478"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     3,
+     "73400004",
+     "60784",
+     "27163",
+     "@Ferdie_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.moveStakeLimit",
+     "@Charlie_hk",
+     "@Eve_hk",
+     4,
+     2,
+     "42670000003",
+     "65820000000",
+     false
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     1,
+     "864003",
+     null
+    ],
+    [
+     "wait",
+     4
+    ],
+    [
+     "Eve",
+     "balances.transferKeepAlive",
+     "@Eve_hk",
+     "76150000000001"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeBurn",
+     "@Charlie_hk",
+     3,
+     "37810001",
+     null
+    ],
+    [
+     "wait",
+     4
+    ],
+    [
+     "Alice",
+     "subtensorModule.setPerpetualLock",
+     2,
+     true
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.unstakeAll",
+     "@Ferdie_hk"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStakeLimit",
+     "@Dave_hk",
+     3,
+     "5249000000001",
+     "3090",
+     false
+    ],
+    [
+     "Bob",
+     "subtensorModule.setPerpetualLock",
+     3,
+     true
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5F1mkJ, round 19575",
+   "outcome": "new action",
+   "why": "there is no action called lending.openShortWithRootStake",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    9,
+    18
+   ],
+   "refused": [
+    {
+     "step": 4,
+     "why": "subtensorModule.NotEnoughStakeToWithdraw"
+    },
+    {
+     "step": 5,
+     "why": "subtensorModule.HotKeyAccountNotExists"
+    },
+    {
+     "step": 8,
+     "why": "subtensorModule.HotKeyAccountNotExists"
+    },
+    {
+     "step": 10,
+     "why": "BadOrigin"
+    },
+    {
+     "step": 15,
+     "why": "lending.BelowMinNotional"
+    },
+    {
+     "step": 17,
+     "why": "swap.PriceLimitExceeded"
+    },
+    {
+     "step": 18,
+     "why": "subtensorModule.AmountTooLow"
+    },
+    {
+     "step": 25,
+     "why": "subtensorModule.HotKeyAccountNotExists"
+    },
+    {
+     "step": 27,
+     "why": "subtensorModule.NotEnoughStakeToWithdraw"
+    }
+   ]
+  },
+  {
+   "name": "miners 175",
+   "list": [
+    [
+     "Bob",
+     "lending.setLongYieldPerRootProportion",
+     1
+    ],
+    [
+     "Ferdie",
+     "lending.setShortYieldPerRootProportion",
+     67
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStakeLimit",
+     "@Eve_hk",
+     3,
+     "88740000000004",
+     "6129000006",
+     false
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19575",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    0,
+    3
+   ],
+   "refused": [
+    {
+     "step": 0,
+     "why": "BadOrigin"
+    },
+    {
+     "step": 1,
+     "why": "BadOrigin"
+    },
+    {
+     "step": 2,
+     "why": "swap.PriceLimitExceeded"
+    }
+   ],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "827175124649",
+     "after": "827175124654"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "285165365483",
+     "after": "285165365486"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "344694674726",
+     "after": "344694674728"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "1218945317202",
+     "after": "1218945317208"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "513364704760",
+     "after": "513364704764"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 3 with Charlie_hk",
+     "before": "481837275350",
+     "after": "481837275354"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_hk",
+     "before": "325465537247",
+     "after": "325465537251"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "563469457339",
+     "after": "563469457342"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_hk",
+     "before": "213489610268",
+     "after": "213489610270"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "554230774402",
+     "after": "554230774407"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-120",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-125",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 176",
+   "list": [
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     "35090006"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Alice",
+     "subtensorModule.registerNetwork",
+     "@Alice_h2"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.addCollateral",
+     2,
+     "@Eve_hk",
+     3000000000,
+     1
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     1000000000
+    ],
+    [
+     "Alice",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     2,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     14
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapHotkey",
+     "@Alice_hk",
+     "@Charlie",
+     null
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19575",
+   "outcome": "new action",
+   "why": "there is no action called lending.openShortWithRootStake",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    15,
+    37
+   ],
+   "refused": [
+    {
+     "step": 0,
+     "why": "subtensorModule.ColdkeySwapAnnouncementNotFound"
+    },
+    {
+     "step": 1,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 5,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 6,
+     "why": "subtensorModule.HotKeyAlreadyRegisteredInSubNet"
+    },
+    {
+     "step": 7,
+     "why": "subtensorModule.NewColdKeyIsHotkey"
+    },
+    {
+     "step": 10,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 12,
+     "why": "subtensorModule.ColdkeySwapAnnouncementNotFound"
+    },
+    {
+     "step": 13,
+     "why": "subtensorModule.ColdkeySwapAnnouncementNotFound"
+    },
+    {
+     "step": 14,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 15,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 16,
+     "why": "subtensorModule.HotKeyAlreadyRegisteredInSubNet"
+    },
+    {
+     "step": 17,
+     "why": "not accepted: {\"invalid\":{\"exhaustsResources\":null}}"
+    },
+    {
+     "step": 18,
+     "why": "subtensorModule.TooManyRegistrationsThisBlock"
+    },
+    {
+     "step": 24,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 25,
+     "why": "subtensorModule.ColdkeySwapAnnouncementNotFound"
+    },
+    {
+     "step": 26,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 27,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 28,
+     "why": "subtensorModule.HotKeyAlreadyRegisteredInSubNet"
+    },
+    {
+     "step": 29,
+     "why": "subtensorModule.NewColdKeyIsHotkey"
+    },
+    {
+     "step": 30,
+     "why": "subtensorModule.HotKeyAlreadyRegisteredInSubNet"
+    },
+    {
+     "step": 35,
+     "why": "subtensorModule.LockHotkeyMismatch"
+    },
+    {
+     "step": 40,
+     "why": "crowdloan.InvalidCrowdloanId"
+    }
+   ]
+  },
+  {
+   "name": "miners 177",
+   "list": [
+    [
+     "Bob",
+     "subtensorModule.swapStakeLimit",
+     "@Bob_hk",
+     2,
+     4,
+     "305601",
+     "80201",
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildkeyTake",
+     "@Dave_hk",
+     2,
+     5000
+    ],
+    [
+     "Dave",
+     "subtensorModule.swapHotkey",
+     "@Dave_hk",
+     "@Dave_h2",
+     2
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "Eve",
+     "subtensorModule.setChildren",
+     "@Eve_hk",
+     2,
+     [
+      [
+       "2305843009213693951",
+       "@Alice_hk"
+      ]
+     ]
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5HEBHz, round 19575",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    4,
+    5
+   ],
+   "refused": [
+    {
+     "step": 0,
+     "why": "subtensorModule.SubnetNotExists"
+    }
+   ],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "836073863061",
+     "after": "836073863086"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "286490967055",
+     "after": "286490967065"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "346487266376",
+     "after": "346487266385"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "1227856555320",
+     "after": "1227856555348"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "516501310213",
+     "after": "516501310233"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 3 with Charlie_hk",
+     "before": "484077113447",
+     "after": "484077113462"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "566088765604",
+     "after": "566088765619"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_h2",
+     "before": "327657794083",
+     "after": "327657794097"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_hk",
+     "before": "214845852177",
+     "after": "214845852188"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "556807136312",
+     "after": "556807136331"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-179",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-189",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 178",
+   "list": [
+    [
+     "Charlie",
+     "subtensorModule.swapStakeLimit",
+     "@Charlie_hk",
+     2,
+     3,
+     20000000000,
+     1,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.unstakeAll",
+     "@Charlie_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     2,
+     "3924000000000",
+     "557200000006"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Eve",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Dave",
+     "@Dave_hk",
+     "@Ferdie",
+     2,
+     3,
+     "769200000000"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.removeStakeFullLimit",
+     "@Charlie_hk",
+     2,
+     "6615"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Eve",
+     "lending.openShort",
+     3,
+     2500000000,
+     200000000000,
+     0
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     3,
+     900000000000
+    ],
+    [
+     "wait",
+     20
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5HEBHz, round 19575",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    7,
+    10
+   ],
+   "refused": [
+    {
+     "step": 3,
+     "why": "BadOrigin"
+    },
+    {
+     "step": 7,
+     "why": "subtensorModule.HotKeyAccountNotExists"
+    },
+    {
+     "step": 10,
+     "why": "lending.BelowMinNotional"
+    }
+   ],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "845186536744",
+     "after": "845186536792"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "290443229103",
+     "after": "290443229133"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "485560182643",
+     "after": "485560182668"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "348338258718",
+     "after": "348338258733"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "7620120228",
+     "after": "7620120236"
+    },
+    {
+     "who": "Charlie",
+     "what": "coins",
+     "before": "1013746131639084",
+     "after": "1013746131640850"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "1121467463",
+     "after": "1121467467"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_hk",
+     "before": "329670560438",
+     "after": "329670560465"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "573898195590",
+     "after": "573898195633"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_hk",
+     "before": "216247901568",
+     "after": "216247901588"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "565480656730",
+     "after": "565480656774"
+    },
+    {
+     "who": "Ferdie",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "421499711247",
+     "after": "421499711264"
+    },
+    {
+     "who": "Pool",
+     "what": "TAO in the pool of subnet 2",
+     "before": "105090309009939",
+     "after": "105090309008173"
+    },
+    {
+     "who": "Pool",
+     "what": "coins in the pool of subnet 2",
+     "before": "59491017021",
+     "after": "59491017022"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-240",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-244",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 179",
+   "list": [
+    [
+     "Bob",
+     "subtensorModule.swapStakeLimit",
+     "@Bob_hk",
+     2,
+     4,
+     "305601",
+     "80201",
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildkeyTake",
+     "@Dave_hk",
+     2,
+     5000
+    ],
+    [
+     "Dave",
+     "subtensorModule.swapHotkey",
+     "@Dave_hk",
+     "@Dave_h2",
+     2
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "Eve",
+     "subtensorModule.setChildren",
+     "@Eve_hk",
+     2,
+     [
+      [
+       "2305843009213693951",
+       "@Alice_hk"
+      ]
+     ]
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "Ferdie",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "lending.setShortYieldPerRootProportion",
+     66
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildkeyTake",
+     "@Dave_hk",
+     2,
+     5000
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStake",
+     "@Ferdie",
+     "@Dave_hk",
+     2,
+     3,
+     5000000001
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.unstakeAllAlpha",
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5HEBHz, round 19575",
+   "outcome": "new action",
+   "why": "there is no action called lending.openShortWithRootStake",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    11,
+    19
+   ],
+   "refused": [
+    {
+     "step": 0,
+     "why": "subtensorModule.SubnetNotExists"
+    },
+    {
+     "step": 8,
+     "why": "not accepted: {\"invalid\":{\"custom\":19}}"
+    },
+    {
+     "step": 11,
+     "why": "subtensorModule.HotKeyNotRegisteredInSubNet"
+    },
+    {
+     "step": 15,
+     "why": "BadOrigin"
+    },
+    {
+     "step": 21,
+     "why": "subtensorModule.TxChildkeyTakeRateLimitExceeded"
+    },
+    {
+     "step": 23,
+     "why": "subtensorModule.NotEnoughStakeToWithdraw"
+    },
+    {
+     "step": 24,
+     "why": "subtensorModule.AmountTooLow"
+    },
+    {
+     "step": 26,
+     "why": "subtensorModule.AmountTooLow"
+    }
+   ]
+  },
+  {
+   "name": "miners 180",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.announceColdkeySwapV2",
+     "@Ferdie_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeLimit",
+     "@Dave_hk",
+     3,
+     "388600000000",
+     "19750000006",
+     false
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     3,
+     "747200"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     "25001",
+     null,
+     false
+    ],
+    [
+     "Eve",
+     "subtensorModule.unstakeAll",
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Bob",
+     "subtensorModule.lockStake",
+     "@Bob_hk",
+     3,
+     "8266006"
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Eve_hk",
+     "@Charlie",
+     "@Dave_hk",
+     2,
+     3,
+     "1452001"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapHotkeyV2",
+     "@Bob_hk",
+     "@Dave",
+     3,
+     true
+    ],
+    [
+     "Dave",
+     "subtensorModule.disassociateHotkey",
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Dave",
+     "crowdloan.updateEnd",
+     2,
+     1
+    ],
+    [
+     "Charlie",
+     "crowdloan.withdraw",
+     92
+    ],
+    [
+     "Alice",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Alice_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.scheduleSwapColdkey",
+     "@Ferdie"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19575",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 181",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.announceColdkeySwapV2",
+     "@Ferdie_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeLimit",
+     "@Dave_hk",
+     3,
+     "388600000000",
+     "19750000006",
+     false
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     3,
+     "747200"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     "25001",
+     null,
+     false
+    ],
+    [
+     "Eve",
+     "subtensorModule.unstakeAll",
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Bob",
+     "subtensorModule.lockStake",
+     "@Bob_hk",
+     3,
+     "8266006"
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Eve_hk",
+     "@Charlie",
+     "@Dave_hk",
+     2,
+     3,
+     "1452001"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapHotkeyV2",
+     "@Bob_hk",
+     "@Dave",
+     3,
+     true
+    ],
+    [
+     "Dave",
+     "subtensorModule.disassociateHotkey",
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave",
+     "lending.openLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk"
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "wait",
+     14
+    ],
+    [
+     "Ferdie",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "lending.setShortYieldPerRootProportion",
+     66
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Bob",
+     "subtensorModule.removeStakeFullLimit",
+     "@Bob_hk",
+     3,
+     null
+    ],
+    [
+     "Dave",
+     "crowdloan.updateEnd",
+     2,
+     1
+    ],
+    [
+     "Charlie",
+     "crowdloan.withdraw",
+     92
+    ],
+    [
+     "Alice",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Alice_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.scheduleSwapColdkey",
+     "@Ferdie"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapHotkey",
+     "@Bob_hk",
+     "@Ferdie_hk",
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "subtensorModule.register",
+     2,
+     "74990000000",
+     "5629",
+     "58380000003",
+     "@Bob_hk",
+     "@Bob"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19575",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 182",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.announceColdkeySwapV2",
+     "@Ferdie_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeLimit",
+     "@Dave_hk",
+     3,
+     "388600000000",
+     "19750000006",
+     false
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     3,
+     "747200"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     "25001",
+     null,
+     false
+    ],
+    [
+     "Eve",
+     "subtensorModule.unstakeAll",
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Bob",
+     "subtensorModule.lockStake",
+     "@Bob_hk",
+     3,
+     "8266006"
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Eve_hk",
+     "@Charlie",
+     "@Dave_hk",
+     2,
+     3,
+     "1452001"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapHotkeyV2",
+     "@Bob_hk",
+     "@Dave",
+     3,
+     true
+    ],
+    [
+     "Dave",
+     "subtensorModule.disassociateHotkey",
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Dave",
+     "crowdloan.updateEnd",
+     2,
+     1
+    ],
+    [
+     "Charlie",
+     "crowdloan.withdraw",
+     92
+    ],
+    [
+     "Alice",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Alice_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.scheduleSwapColdkey",
+     "@Ferdie"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapHotkey",
+     "@Bob_hk",
+     "@Ferdie_hk",
+     null
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19575",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 183",
+   "list": [
+    [
+     "Ferdie",
+     "subtensorModule.addStakeBurn",
+     "@Eve_hk",
+     2,
+     3000000000,
+     null
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     4000000000,
+     null,
+     true
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnAlpha",
+     "@Eve_hk",
+     999999999,
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.recycleAlpha",
+     "@Eve_hk",
+     1,
+     3
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     "12374"
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.unstakeAll",
+     "@Alice_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Ferdie_hk",
+     3,
+     "41210004"
+    ],
+    [
+     "wait",
+     5
+    ],
+    [
+     "Dave",
+     "subtensorModule.setRejectLockedAlpha",
+     false
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapStakeLimit",
+     "@Charlie_hk",
+     3,
+     2,
+     "17610001",
+     "66953",
+     true
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.mintGammaWithStake",
+     "@Dave_hk",
+     "@Ferdie_hk",
+     3,
+     "6542",
+     "4517000000002",
+     "61950000000002"
+    ],
+    [
+     "Alice",
+     "subtensorModule.removeStakeFullLimit",
+     "@Alice_hk",
+     2,
+     "4676000003"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19576",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 184",
+   "list": [
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave",
+     "lending.openLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk"
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "wait",
+     14
+    ],
+    [
+     "Ferdie",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "lending.setShortYieldPerRootProportion",
+     66
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Bob",
+     "subtensorModule.removeStakeFullLimit",
+     "@Bob_hk",
+     3,
+     null
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildkeyTake",
+     "@Dave_hk",
+     2,
+     5000
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "Dave",
+     "lending.closeBuyLongV2",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Alice",
+     "subtensorModule.unstakeAllAlpha",
+     "@Bob_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5HEBHz, round 19576",
+   "outcome": "neither",
+   "why": "there is no action called lending.closeBuyLongV2",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 185",
+   "list": [
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.rootDissolveNetwork",
+     2
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Bob",
+     "crowdloan.setMaxContribution",
+     0,
+     null
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapColdkeyAnnounced",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerNetwork",
+     "@Eve_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.registerNetwork",
+     "@Bob_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapHotkey",
+     "@Ferdie_hk",
+     "@Alice_hk",
+     2
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.swapColdkeyAnnounced",
+     "@Ferdie_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Eve",
+     "subtensorModule.releaseOwnColdkeySwapDestinationReservation"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19576",
+   "outcome": "both",
+   "why": null,
+   "accepted": [
+    4,
+    11
+   ],
+   "refused": [
+    {
+     "step": 1,
+     "why": "BadOrigin"
+    },
+    {
+     "step": 3,
+     "why": "crowdloan.InvalidCrowdloanId"
+    },
+    {
+     "step": 4,
+     "why": "subtensorModule.ColdkeySwapAnnouncementNotFound"
+    },
+    {
+     "step": 7,
+     "why": "subtensorModule.ColdkeySwapAnnouncementNotFound"
+    },
+    {
+     "step": 8,
+     "why": "subtensorModule.NonAssociatedColdKey"
+    },
+    {
+     "step": 10,
+     "why": "subtensorModule.ColdkeySwapAnnouncementNotFound"
+    },
+    {
+     "step": 12,
+     "why": "subtensorModule.ColdkeySwapDestinationReservationNotFound"
+    }
+   ],
+   "changes": [
+    {
+     "who": "Alice",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "833105849906",
+     "after": "833105849926"
+    },
+    {
+     "who": "Alice",
+     "what": "stake on subnet 3 with Alice_hk",
+     "before": "285607374503",
+     "after": "285607374509"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 2 with Alice_hk",
+     "before": "345890195596",
+     "after": "345890195603"
+    },
+    {
+     "who": "Bob",
+     "what": "stake on subnet 3 with Bob_hk",
+     "before": "1221914666538",
+     "after": "1221914666552"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 2 with Charlie_hk",
+     "before": "515539308229",
+     "after": "515539308243"
+    },
+    {
+     "who": "Charlie",
+     "what": "stake on subnet 3 with Charlie_hk",
+     "before": "482584127695",
+     "after": "482584127703"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 2 with Dave_hk",
+     "before": "326844203290",
+     "after": "326844203299"
+    },
+    {
+     "who": "Dave",
+     "what": "stake on subnet 3 with Dave_hk",
+     "before": "564342840341",
+     "after": "564342840348"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 2 with Eve_hk",
+     "before": "214393948337",
+     "after": "214393948344"
+    },
+    {
+     "who": "Eve",
+     "what": "stake on subnet 3 with Eve_hk",
+     "before": "555089837357",
+     "after": "555089837366"
+    }
+   ],
+   "answers": [],
+   "books": [
+    {
+     "book": "subnet2",
+     "before": "-148",
+     "after": "0"
+    },
+    {
+     "book": "subnet3",
+     "before": "-150",
+     "after": "0"
+    }
+   ]
+  },
+  {
+   "name": "miners 186",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Dave",
+     "subtensorModule.setPerpetualLock",
+     2,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Dave",
+     "crowdloan.dissolve",
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapHotkey",
+     "@Alice_hk",
+     "@Ferdie_hk",
+     2
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapHotkey",
+     "@Alice_hk",
+     "@Dave_hk",
+     3
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.redeemBasket",
+     "@Eve_hk",
+     "7963",
+     "2514"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "lending.openShortWithRootStake",
+     3,
+     "3252000005",
+     "8321",
+     "7046",
+     "@Dave_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Charlie_hk",
+     "1528000000005"
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     3,
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Bob",
+     "subtensorModule.claimRootWithHotkey",
+     "@Bob_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Charlie_hk",
+     "6888"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "subtensorModule.setChildren",
+     "@Alice_hk",
+     2,
+     [
+      [
+       "2305843009213693951",
+       "@Dave_hk"
+      ],
+      [
+       "1152921504606846975",
+       "@Ferdie_hk"
+      ]
+     ]
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setAutoParentDelegationEnabled",
+     "@Eve_hk",
+     false
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setWeights",
+     2,
+     [
+      3
+     ],
+     [
+      1
+     ],
+     "5424000000001"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "Eve",
+     "subtensorModule.swapBasket",
+     "@Dave_hk",
+     2,
+     3,
+     "516300000004",
+     "38380000000000"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setAutoParentDelegationEnabled",
+     "@Eve_hk",
+     true
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.setChildren",
+     "@Ferdie_hk",
+     2,
+     [
+      [
+       "2305843009213693951",
+       "@Charlie_hk"
+      ]
+     ]
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     1,
+     "@Charlie_hk",
+     "9438000000005"
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapBasket",
+     "@Alice_hk",
+     3,
+     2,
+     "8104",
+     "91980004"
+    ],
+    [
+     "Dave",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     2,
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5F1mkJ, round 19577",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.redeemBasket",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 187",
+   "list": [
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     3,
+     "@Charlie_hk",
+     "128200005"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "wait",
+     14
+    ],
+    [
+     "Ferdie",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "lending.setShortYieldPerRootProportion",
+     66
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildkeyTake",
+     "@Dave_hk",
+     2,
+     5000
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStake",
+     "@Ferdie",
+     "@Dave_hk",
+     2,
+     3,
+     5000000001
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "subtensorModule.rootRegister",
+     "@Dave_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.unstakeAllAlpha",
+     "@Dave_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildren",
+     "@Dave_hk",
+     3,
+     [
+      [
+       "2305843009213693951",
+       "@Charlie_hk"
+      ]
+     ]
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.setWeights",
+     3,
+     [
+      0
+     ],
+     [
+      1
+     ],
+     "7336"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeAndLock",
+     "@Charlie_hk",
+     3,
+     "4199002",
+     "552600005",
+     true
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19577",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 188",
+   "list": [
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave",
+     "lending.openLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk"
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "wait",
+     14
+    ],
+    [
+     "Ferdie",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "lending.setShortYieldPerRootProportion",
+     66
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Bob_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapHotkeyV2",
+     "@Charlie_hk",
+     "@Bob",
+     null,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Bob",
+     "subtensorModule.removeStakeFullLimit",
+     "@Bob_hk",
+     3,
+     null
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildkeyTake",
+     "@Dave_hk",
+     2,
+     5000
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStake",
+     "@Ferdie",
+     "@Dave_hk",
+     2,
+     3,
+     5000000001
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.unstakeAllAlpha",
+     "@Dave_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildren",
+     "@Dave_hk",
+     3,
+     [
+      [
+       "2305843009213693951",
+       "@Charlie_hk"
+      ]
+     ]
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.setWeights",
+     3,
+     [
+      0
+     ],
+     [
+      1
+     ],
+     "7336"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeAndLock",
+     "@Charlie_hk",
+     3,
+     "4199002",
+     "552600005",
+     true
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5HEBHz, round 19577",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 189",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.unstakeAll",
+     "@Dave_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     10
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapStakeLimit",
+     "@Charlie_hk",
+     2,
+     3,
+     20000000000,
+     1,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.unstakeAll",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.unstakeAll",
+     "@Dave_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     10
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapStakeLimit",
+     "@Charlie_hk",
+     2,
+     3,
+     20000000000,
+     1,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.unstakeAll",
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Eve",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Dave",
+     "@Dave_hk",
+     "@Ferdie",
+     2,
+     3,
+     "769200000000"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.removeStakeFullLimit",
+     "@Charlie_hk",
+     2,
+     "6615"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.lockStake",
+     "@Eve_hk",
+     3,
+     "9087"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     "80891",
+     null,
+     false
+    ],
+    [
+     "Eve",
+     "subtensorModule.unstakeAllAlpha",
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Eve",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Dave",
+     "@Dave_hk",
+     "@Ferdie",
+     2,
+     3,
+     "769200000000"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.removeStakeFullLimit",
+     "@Charlie_hk",
+     2,
+     "6615"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.lockStake",
+     "@Eve_hk",
+     3,
+     "9087"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     "80891",
+     null,
+     false
+    ],
+    [
+     "Eve",
+     "subtensorModule.unstakeAllAlpha",
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19577",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 190",
+   "list": [
+    [
+     "Bob",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Ferdie_hk",
+     "@Eve_hk",
+     "@Dave_hk",
+     3,
+     3,
+     "343703"
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapStakeLimit",
+     "@Ferdie_hk",
+     4,
+     3,
+     "6777",
+     "392500000",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     2,
+     "3823"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Charlie",
+     "subtensorModule.moveStake",
+     "@Charlie_hk",
+     "@Bob_hk",
+     2,
+     3,
+     "200300001"
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "Dave",
+     "lending.closeBuyLongV2",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Eve",
+     "subtensorModule.addCollateral",
+     2,
+     "@Eve_hk",
+     3000000000,
+     1
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     1000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAllAlpha",
+     "@Bob_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeAndLock",
+     "@Dave_hk",
+     3,
+     "7710",
+     "1028",
+     false
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19578",
+   "outcome": "neither",
+   "why": "there is no action called lending.closeBuyLongV2",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 191",
+   "list": [
+    [
+     "Bob",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Ferdie_hk",
+     "@Eve_hk",
+     "@Dave_hk",
+     3,
+     3,
+     "343703"
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapStakeLimit",
+     "@Ferdie_hk",
+     4,
+     3,
+     "6777",
+     "392500000",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     2,
+     "3823"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Charlie",
+     "subtensorModule.moveStake",
+     "@Charlie_hk",
+     "@Bob_hk",
+     2,
+     3,
+     "200300001"
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeLimit",
+     "@Charlie_hk",
+     3,
+     "96660000000000",
+     "242900000002",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     2,
+     "3924000000000",
+     "557200000006"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     10
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapStakeLimit",
+     "@Charlie_hk",
+     2,
+     3,
+     20000000000,
+     1,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.unstakeAll",
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "Dave",
+     "lending.closeBuyLongV2",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Eve",
+     "subtensorModule.addCollateral",
+     2,
+     "@Eve_hk",
+     3000000000,
+     1
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     1000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAllAlpha",
+     "@Bob_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeAndLock",
+     "@Dave_hk",
+     3,
+     "7710",
+     "1028",
+     false
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19579",
+   "outcome": "neither",
+   "why": "there is no action called lending.closeBuyLongV2",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 192",
+   "list": [
+    [
+     "Bob",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Ferdie_hk",
+     "@Eve_hk",
+     "@Dave_hk",
+     3,
+     3,
+     "343703"
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapStakeLimit",
+     "@Ferdie_hk",
+     4,
+     3,
+     "6777",
+     "392500000",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     2,
+     "3823"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Charlie",
+     "subtensorModule.moveStake",
+     "@Charlie_hk",
+     "@Bob_hk",
+     2,
+     3,
+     "200300001"
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "Dave",
+     "lending.closeBuyLongV2",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Eve",
+     "subtensorModule.addCollateral",
+     2,
+     "@Eve_hk",
+     3000000000,
+     1
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     1000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAllAlpha",
+     "@Bob_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeAndLock",
+     "@Dave_hk",
+     3,
+     "7710",
+     "1028",
+     false
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19579",
+   "outcome": "neither",
+   "why": "there is no action called lending.closeBuyLongV2",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 193",
+   "list": [
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     3,
+     "@Charlie_hk",
+     "128200005"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "wait",
+     14
+    ],
+    [
+     "Ferdie",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "lending.setShortYieldPerRootProportion",
+     66
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildkeyTake",
+     "@Dave_hk",
+     2,
+     5000
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStake",
+     "@Ferdie",
+     "@Dave_hk",
+     2,
+     3,
+     5000000001
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeAndLock",
+     "@Bob_hk",
+     2,
+     "8850000000001",
+     null,
+     false
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     2,
+     "3924000000000",
+     "557200000006"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeBurn",
+     "@Bob_hk",
+     2,
+     "43690000006",
+     null
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Eve",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Dave",
+     "@Dave_hk",
+     "@Ferdie",
+     2,
+     3,
+     "769200000000"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.removeStakeFullLimit",
+     "@Charlie_hk",
+     2,
+     "6615"
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "subtensorModule.rootRegister",
+     "@Dave_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.unstakeAllAlpha",
+     "@Dave_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildren",
+     "@Dave_hk",
+     3,
+     [
+      [
+       "2305843009213693951",
+       "@Charlie_hk"
+      ]
+     ]
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.setWeights",
+     3,
+     [
+      0
+     ],
+     [
+      1
+     ],
+     "7336"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeAndLock",
+     "@Charlie_hk",
+     3,
+     "4199002",
+     "552600005",
+     true
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5HEBHz, round 19579",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 194",
+   "list": [
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Eve",
+     "subtensorModule.addCollateral",
+     2,
+     "@Eve_hk",
+     3000000000,
+     1
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "Ferdie",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "lending.setShortYieldPerRootProportion",
+     66
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildkeyTake",
+     "@Dave_hk",
+     2,
+     5000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "Dave",
+     "lending.closeBuyLongV2",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Eve",
+     "subtensorModule.addCollateral",
+     2,
+     "@Eve_hk",
+     3000000000,
+     1
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     1000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapHotkey",
+     "@Alice_hk",
+     "@Charlie",
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "lending.openShortWithRootStake",
+     3,
+     "3252000005",
+     "8321",
+     "7046",
+     "@Dave_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setWeights",
+     2,
+     [
+      3
+     ],
+     [
+      1
+     ],
+     "5424000000001"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.swapBasket",
+     "@Dave_hk",
+     2,
+     3,
+     "516300000004",
+     "38380000000000"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setAutoParentDelegationEnabled",
+     "@Eve_hk",
+     true
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.setChildren",
+     "@Ferdie_hk",
+     2,
+     [
+      [
+       "2305843009213693951",
+       "@Charlie_hk"
+      ]
+     ]
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     1,
+     "@Charlie_hk",
+     "9438000000005"
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapBasket",
+     "@Alice_hk",
+     3,
+     2,
+     "8104",
+     "91980004"
+    ],
+    [
+     "Dave",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     2,
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19579",
+   "outcome": "neither",
+   "why": "there is no action called lending.closeBuyLongV2",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 195",
+   "list": [
+    [
+     "Bob",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Ferdie_hk",
+     "@Eve_hk",
+     "@Dave_hk",
+     3,
+     3,
+     "343703"
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapStakeLimit",
+     "@Ferdie_hk",
+     4,
+     3,
+     "6777",
+     "392500000",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     2,
+     "3823"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Charlie",
+     "subtensorModule.moveStake",
+     "@Charlie_hk",
+     "@Bob_hk",
+     2,
+     3,
+     "200300001"
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeLimit",
+     "@Charlie_hk",
+     3,
+     "96660000000000",
+     "242900000002",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     2,
+     "3924000000000",
+     "557200000006"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     10
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapStakeLimit",
+     "@Charlie_hk",
+     2,
+     3,
+     20000000000,
+     1,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.unstakeAll",
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "Bob",
+     "balances.transferAll",
+     "@Bob_hk",
+     false
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.stakeIntoBasket",
+     "@Alice_hk",
+     20000000000
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Alice",
+     "subtensorModule.claimRootWithHotkey",
+     "@Alice_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.swapHotkey",
+     "@Dave_hk",
+     "@Dave_h2",
+     2
+    ],
+    [
+     "Alice",
+     "subtensorModule.swapBasket",
+     "@Alice_hk",
+     0,
+     2,
+     20000000000,
+     0
+    ],
+    [
+     "Alice",
+     "subtensorModule.removeStake",
+     "@Alice_hk",
+     0,
+     40000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStake",
+     "@Ferdie",
+     "@Dave_hk",
+     2,
+     3,
+     5000000001
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Eve",
+     "subtensorModule.addCollateral",
+     2,
+     "@Eve_hk",
+     3000000000,
+     1
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     1000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAllAlpha",
+     "@Bob_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeAndLock",
+     "@Dave_hk",
+     3,
+     "7710",
+     "1028",
+     false
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5F1mkJ, round 19580",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 196",
+   "list": [
+    [
+     "Ferdie",
+     "balances.transferKeepAlive",
+     "@Ferdie_hk",
+     "7898"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeAndLock",
+     "@Bob_hk",
+     3,
+     "5584",
+     "632200000004",
+     false
+    ],
+    [
+     "Alice",
+     "subtensorModule.unstakeAll",
+     "@Alice_hk"
+    ],
+    [
+     "Dave",
+     "balances.transferAll",
+     "@Dave_hk",
+     false
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.unstakeAll",
+     "@Alice_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Alice_hk",
+     "@Bob_hk",
+     "@Eve_hk",
+     3,
+     3,
+     "9369"
+    ],
+    [
+     "wait",
+     4
+    ],
+    [
+     "Alice",
+     "subtensorModule.moveStake",
+     "@Ferdie_hk",
+     "@Dave_hk",
+     3,
+     3,
+     "388900000001"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5F1mkJ, round 19582",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 197",
+   "list": [
+    [
+     "Ferdie",
+     "balances.transferKeepAlive",
+     "@Ferdie_hk",
+     "7898"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeAndLock",
+     "@Bob_hk",
+     3,
+     "5584",
+     "632200000004",
+     false
+    ],
+    [
+     "Alice",
+     "subtensorModule.unstakeAll",
+     "@Alice_hk"
+    ],
+    [
+     "Dave",
+     "balances.transferAll",
+     "@Dave_hk",
+     false
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.unstakeAll",
+     "@Alice_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Alice_hk",
+     "@Bob_hk",
+     "@Eve_hk",
+     3,
+     3,
+     "9369"
+    ],
+    [
+     "wait",
+     4
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setMinCollateral",
+     3,
+     "@Charlie_hk",
+     "128200005"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "wait",
+     14
+    ],
+    [
+     "Ferdie",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "lending.setShortYieldPerRootProportion",
+     66
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Dave",
+     "subtensorModule.setChildkeyTake",
+     "@Dave_hk",
+     2,
+     5000
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStake",
+     "@Ferdie",
+     "@Dave_hk",
+     2,
+     3,
+     5000000001
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeAndLock",
+     "@Bob_hk",
+     2,
+     "8850000000001",
+     null,
+     false
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     2,
+     "3924000000000",
+     "557200000006"
+    ],
+    [
+     "Bob",
+     "subtensorModule.addStakeBurn",
+     "@Bob_hk",
+     2,
+     "43690000006",
+     null
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "wait",
+     6
+    ],
+    [
+     "Eve",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Dave",
+     "@Dave_hk",
+     "@Ferdie",
+     2,
+     3,
+     "769200000000"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.removeStakeFullLimit",
+     "@Charlie_hk",
+     2,
+     "6615"
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "subtensorModule.rootRegister",
+     "@Dave_hk"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "subtensorModule.moveStake",
+     "@Ferdie_hk",
+     "@Dave_hk",
+     3,
+     3,
+     "388900000001"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5F1mkJ, round 19582",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 198",
+   "list": [
+    [
+     "Bob",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Ferdie_hk",
+     "@Eve_hk",
+     "@Dave_hk",
+     3,
+     3,
+     "343703"
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapStakeLimit",
+     "@Ferdie_hk",
+     4,
+     3,
+     "6777",
+     "392500000",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     2,
+     "3823"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Charlie",
+     "subtensorModule.moveStake",
+     "@Charlie_hk",
+     "@Bob_hk",
+     2,
+     3,
+     "200300001"
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeAndLock",
+     "@Dave_hk",
+     2,
+     "5038000000006",
+     "2051000000002",
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeLimit",
+     "@Charlie_hk",
+     3,
+     "96660000000000",
+     "242900000002",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     2,
+     "3924000000000",
+     "557200000006"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     10
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapStakeLimit",
+     "@Charlie_hk",
+     2,
+     3,
+     20000000000,
+     1,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.unstakeAll",
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Eve",
+     "subtensorModule.addCollateral",
+     2,
+     "@Eve_hk",
+     3000000000,
+     1
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     1000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAllAlpha",
+     "@Bob_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeAndLock",
+     "@Dave_hk",
+     3,
+     "7710",
+     "1028",
+     false
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5Gscvu, round 19582",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 199",
+   "list": [
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.announceColdkeySwapV2",
+     "@Ferdie_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeLimit",
+     "@Dave_hk",
+     3,
+     "388600000000",
+     "19750000006",
+     false
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     3,
+     "747200"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStakeAndLock",
+     "@Eve_hk",
+     2,
+     "25001",
+     null,
+     false
+    ],
+    [
+     "Eve",
+     "subtensorModule.unstakeAll",
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Bob",
+     "subtensorModule.lockStake",
+     "@Bob_hk",
+     3,
+     "8266006"
+    ],
+    [
+     "Dave",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Eve_hk",
+     "@Charlie",
+     "@Dave_hk",
+     2,
+     3,
+     "1452001"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "crowdloan.contribute",
+     90,
+     "556700004"
+    ],
+    [
+     "Bob",
+     "subtensorModule.clearColdkeySwapAnnouncement"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapBasket",
+     "@Ferdie_hk",
+     2,
+     3,
+     "6429",
+     "1366000006"
+    ],
+    [
+     "Dave",
+     "subtensorModule.disassociateHotkey",
+     "@Dave_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Dave",
+     "lending.openLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk"
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildkeyTake",
+     "@Charlie_hk",
+     2,
+     12
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     1,
+     "@Charlie_hk"
+    ],
+    [
+     "Ferdie",
+     "lending.openShortWithRootStake",
+     2,
+     300000000,
+     200000000000,
+     0,
+     "@Alice_hk"
+    ],
+    [
+     "wait",
+     14
+    ],
+    [
+     "Ferdie",
+     "lending.closeShort",
+     2,
+     900000000000
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Alice",
+     "lending.setShortYieldPerRootProportion",
+     66
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Eve",
+     "subtensorModule.stakeIntoBasket",
+     "@Eve_hk",
+     "214400001"
+    ],
+    [
+     "Charlie",
+     "subtensorModule.rootRegister",
+     "@Charlie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.claimRoot",
+     [
+      0
+     ]
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Charlie",
+     "subtensorModule.setChildren",
+     "@Charlie_hk",
+     2,
+     [
+      [
+       "9223372036854775807",
+       "@Dave_hk"
+      ]
+     ]
+    ],
+    [
+     "Bob",
+     "subtensorModule.removeStakeFullLimit",
+     "@Bob_hk",
+     3,
+     null
+    ],
+    [
+     "Dave",
+     "crowdloan.updateEnd",
+     2,
+     1
+    ],
+    [
+     "Charlie",
+     "crowdloan.withdraw",
+     92
+    ],
+    [
+     "Alice",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Alice_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.scheduleSwapColdkey",
+     "@Ferdie"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapHotkey",
+     "@Bob_hk",
+     "@Ferdie_hk",
+     null
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "subtensorModule.register",
+     2,
+     "74990000000",
+     "5629",
+     "58380000003",
+     "@Bob_hk",
+     "@Bob"
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5HEBHz, round 19582",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
+  },
+  {
+   "name": "miners 200",
+   "list": [
+    [
+     "Bob",
+     "subtensorModule.transferStakeAndHotkey",
+     "@Ferdie_hk",
+     "@Eve_hk",
+     "@Dave_hk",
+     3,
+     3,
+     "343703"
+    ],
+    [
+     "Eve",
+     "subtensorModule.removeStakeFullLimit",
+     "@Eve_hk",
+     2,
+     null
+    ],
+    [
+     "Eve",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     1000000007
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapStakeLimit",
+     "@Ferdie_hk",
+     4,
+     3,
+     "6777",
+     "392500000",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.swapStake",
+     "@Bob_hk",
+     3,
+     2,
+     "3823"
+    ],
+    [
+     "Eve",
+     "subtensorModule.setColdkeyAutoStakeHotkey",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Charlie",
+     "subtensorModule.moveStake",
+     "@Charlie_hk",
+     "@Bob_hk",
+     2,
+     3,
+     "200300001"
+    ],
+    [
+     "Dave",
+     "subtensorModule.disputeColdkeySwap"
+    ],
+    [
+     "Eve",
+     "subtensorModule.registerLeasedNetwork",
+     26,
+     1
+    ],
+    [
+     "Bob",
+     "crowdloan.contribute",
+     43,
+     "7485"
+    ],
+    [
+     "Dave",
+     "subtensorModule.burnedRegister",
+     3,
+     "@Eve_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.swapColdkey",
+     "@Ferdie_hk"
+    ],
+    [
+     "Eve",
+     "subtensorModule.rootRegister",
+     "@Eve_hk"
+    ],
+    [
+     "Dave",
+     "subtensorModule.lockStake",
+     "@Dave_hk",
+     2,
+     9000000000
+    ],
+    [
+     "Dave_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      65535,
+      30000,
+      7
+     ],
+     0
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     3,
+     1000000000
+    ],
+    [
+     "Charlie",
+     "subtensorModule.addStakeLimit",
+     "@Charlie_hk",
+     3,
+     "96660000000000",
+     "242900000002",
+     true
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAll",
+     "@Bob_hk"
+    ],
+    [
+     "Bob",
+     "subtensorModule.resetColdkeySwapKeepLocked",
+     "@Dave_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     2,
+     "3924000000000",
+     "557200000006"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStake",
+     "@Charlie_hk",
+     2,
+     "93860000000002"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.registerNetwork",
+     "@Ferdie_hk"
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.startCall",
+     4
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Eve",
+     "subtensorModule.burnedRegister",
+     4,
+     "@Eve_hk"
+    ],
+    [
+     "wait",
+     10
+    ],
+    [
+     "Charlie",
+     "subtensorModule.swapStakeLimit",
+     "@Charlie_hk",
+     2,
+     3,
+     20000000000,
+     1,
+     true
+    ],
+    [
+     "Charlie",
+     "subtensorModule.unstakeAll",
+     "@Charlie_hk"
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Dave",
+     "lending.openBuyLong",
+     2,
+     12000000000,
+     30000000000,
+     "@Dave_hk",
+     0
+    ],
+    [
+     "wait",
+     8
+    ],
+    [
+     "Ferdie",
+     "subtensorModule.addStake",
+     "@Eve_hk",
+     2,
+     400000000000
+    ],
+    [
+     "Charlie",
+     "crowdloan.updateEnd",
+     55,
+     0
+    ],
+    [
+     "wait",
+     7
+    ],
+    [
+     "Eve_hk",
+     "subtensorModule.setWeights",
+     2,
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      65535
+     ],
+     0
+    ],
+    [
+     "wait",
+     16
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "Dave",
+     "subtensorModule.removeStake",
+     "@Dave_hk",
+     2,
+     70000000000
+    ],
+    [
+     "Eve",
+     "subtensorModule.addCollateral",
+     2,
+     "@Eve_hk",
+     3000000000,
+     1
+    ],
+    [
+     "Eve",
+     "subtensorModule.setMinCollateral",
+     2,
+     "@Eve_hk",
+     1000000000
+    ],
+    [
+     "Dave",
+     "subtensorModule.moveLock",
+     "@Eve_hk",
+     2
+    ],
+    [
+     "wait",
+     12
+    ],
+    [
+     "Bob",
+     "subtensorModule.unstakeAllAlpha",
+     "@Bob_hk"
+    ],
+    [
+     "wait",
+     3
+    ],
+    [
+     "Dave",
+     "subtensorModule.addStakeAndLock",
+     "@Dave_hk",
+     3,
+     "7710",
+     "1028",
+     false
+    ],
+    [
+     "wait",
+     2
+    ],
+    [
+     "wait",
+     7
+    ]
+   ],
+   "by": "miner 5DRoYp, round 19582",
+   "outcome": "neither",
+   "why": "there is no action called subtensorModule.addStakeAndLock",
+   "changes": [],
+   "answers": [],
+   "books": [],
+   "accepted": [
+    0,
+    0
+   ],
+   "refused": []
   }
  ],
  "idle": {
@@ -25984,7 +33986,7 @@
  },
  "found": [
   {
-   "name": "miners 162",
+   "name": "miners 154",
    "by": "miner 5Gscvu, round 19573",
    "shortest": [
     [
@@ -26011,10 +34013,11 @@
     "what": "coins",
     "before": "996396847031087",
     "after": "996396846972381"
-   }
+   },
+   "also": []
   },
   {
-   "name": "miners 168",
+   "name": "miners 160",
    "by": "miner 5DRoYp, round 19573",
    "shortest": [
     [
@@ -26031,15 +34034,25 @@
     "what": "coins",
     "before": "995098930845983",
     "after": "995098930839733"
-   }
+   },
+   "also": []
   },
   {
-   "name": "miners 88",
-   "by": "miner 5HEBHz, round 19570",
+   "name": "miners 178",
+   "by": "miner 5HEBHz, round 19575",
    "shortest": [
     [
-     "wait",
-     7
+     "Charlie",
+     "subtensorModule.unstakeAll",
+     "@Charlie_hk"
+    ],
+    [
+     "Alice",
+     "subtensorModule.addStakeBurn",
+     "@Alice_hk",
+     2,
+     "3924000000000",
+     "557200000006"
     ],
     [
      "Alice",
@@ -26050,7 +34063,7 @@
     ],
     [
      "wait",
-     6
+     1
     ],
     [
      "Charlie",
@@ -26063,9 +34076,10 @@
    "change": {
     "who": "Charlie",
     "what": "coins",
-    "before": "1101338941111850",
-    "after": "1101338941112120"
-   }
+    "before": "1013746132717933",
+    "after": "1013746132719699"
+   },
+   "also": []
   }
  ],
  "added": [

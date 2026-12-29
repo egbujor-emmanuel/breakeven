@@ -10,7 +10,7 @@ npm run releases
 npm test
 npm run evidence
 npm run compare -- runtimes/v507.wasm runtimes/v508.wasm
-npm run replay -- evidence/testnet/rounds/19571.json
+npm run replay -- evidence/testnet/rounds/19579.json
 ```
 
 | Step | You should see |

@@ -1,0 +1,30 @@
+{
+ "round": 19566,
+ "closed": 1798459764,
+ "drand": {
+  "round": 35218800,
+  "randomness": "8a68f8d847f14b7e1c9d6cb5c67251f2c091129df0607c278863449137bf6f21",
+  "signature": "abea789c2a8239618c47f1548a5dde8ce0603fa4dab87f3c7da10dea8e0bada5b21e83945d509bf176e742ea266a409f"
+ },
+ "code": "6f870070346129cdcd5718a4b55d46e3cccf2039fb1db9a7f463a371177487ee",
+ "collection": "f2992500de2d962e8e5305e94d3f4c220351b6e29e6b6ba16cfaf6534a941567",
+ "hidden": 0,
+ "places": 9859,
+ "entries": [],
+ "void": [],
+ "alarms": 0,
+ "paid": [],
+ "missed": [],
+ "already": [],
+ "release": null,
+ "vote": {
+  "uids": [
+   0
+  ],
+  "values": [
+   65535
+  ],
+  "opens": 8759945,
+  "answer": "not accepted: 1010: Invalid Transaction: Custom error: 6"
+ }
+}

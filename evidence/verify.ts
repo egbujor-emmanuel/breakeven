@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 const root = new URL('../', import.meta.url),
   read = (f: string): string => fs.readFileSync(new URL(f, root), 'utf8')
 const BLOCK_SECONDS = 12,
-  FIRST_ROUND = 19571,
+  FIRST_ROUND = 19574,
   REPLACED = 'v500' // v501 replaced v500 before it was signed
 const CHECKS: Record<string, (text: string) => void> = {
   fixed: (t) => {

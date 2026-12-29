@@ -43,8 +43,8 @@ npm run check -- --from-start
 **Replay.** No key needed. Works a finished round out again from its public record and compares.
 
 ```
-npm run replay -- evidence/testnet/rounds/19571.json
-npm run replay -- evidence/testnet/rounds/19571.json --chain
+npm run replay -- evidence/testnet/rounds/19579.json
+npm run replay -- evidence/testnet/rounds/19579.json --chain
 ```
 
 `--chain` also reads the entries again from the chain itself, so the record cannot have been made up.

@@ -33,9 +33,9 @@
     "missing": ["30.174929065", "CoverageNotMet"]
   },
   {
-    "claim": "Playing all 189 lists took under five minutes on the small laptop that runs the subnet",
+    "claim": "Playing all 220 lists took under five minutes on the small laptop that runs the subnet",
     "file": "evidence/releases/v602-v603.txt",
-    "contains": ["Played 189 lists", "in 248 seconds"]
+    "contains": ["Played 220 lists", "in 286 seconds"]
   },
   { "claim": "601 to 602: nobody's money changes", "file": "evidence/releases/v601-v602.json", "check": "same" },
   { "claim": "602 to 603: nobody's money changes", "file": "evidence/releases/v602-v603.json", "check": "same" },
@@ -63,12 +63,12 @@
     ]
   },
   {
-    "claim": "Of 153 mistakes caught, the 20 lists we began with catch 100; 2,708 of 9,859 places reached, up from 2,023",
+    "claim": "Of 120 mistakes caught, the 20 lists we began with catch 77; 2,735 of 9,859 places reached, up from 2,023",
     "file": "evidence/added/result.txt",
     "check": "added"
   },
   {
-    "claim": "What the README says about the rounds since 19571 is the sum of every record since then",
+    "claim": "What the README says about the rounds since 19574 is the sum of every record since then",
     "file": "README.md",
     "check": "rounds"
   },

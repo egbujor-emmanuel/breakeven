@@ -1,8 +1,8 @@
 v507 -> v508
 Books balance. Some people end up with a different amount.
 
-Played 105 lists of money actions on both releases, from the same starting point, in 175 seconds.
-The new release accepted 558 of the 944 actions; a refused action is part of the test too.
+Played 109 lists of money actions on both releases, from the same starting point, in 216 seconds.
+The new release accepted 625 of the 1073 actions; a refused action is part of the test too.
 
 Do the books balance on the new release?
   Yes, on every list.
@@ -17,14 +17,15 @@ Whose money changes?
     3. Eve pays back the coins borrowed on subnet 2
   Alice ends with 6250 of the smallest units less: TAO in the wallet, 995,098.930845983 -> 995,098.930839733. Found by miner 5DRoYp, round 19573. Shortest way to see it:
     1. Alice swaps the key Alice_hk for Ferdie on every subnet, leaving the stake where it is
-  Charlie ends with 270 of the smallest units more: TAO in the wallet, 1,101,338.94111185 -> 1,101,338.94111212. Found by miner 5HEBHz, round 19570. Shortest way to see it:
-    1. wait 7 blocks
-    2. Alice stakes 93,860.000000002 TAO on subnet 2 with Charlie
-    3. wait 6 blocks
-    4. Charlie takes everything out of subnet 2 from Charlie
+  Charlie ends with 1766 of the smallest units more: TAO in the wallet, 1,013,746.132717933 -> 1,013,746.132719699. Found by miner 5HEBHz, round 19575. Shortest way to see it:
+    1. Charlie takes everything out from Charlie, on every subnet
+    2. Alice buys subnet 2's coins with 3,924 TAO and burns them, with Alice
+    3. Alice stakes 93,860.000000002 TAO on subnet 2 with Charlie
+    4. wait 1 block
+    5. Charlie takes everything out of subnet 2 from Charlie
 
 New actions: adminUtils.sudoSetPoolLiquidityTaxBps, adminUtils.sudoSetStakerYieldHalfLifeBlocks, adminUtils.sudoSetTaoRemovalMode, lending.openShortWithRootStake
-29 more lists use an action the old release does not have. Played on the new release only, books checked.
+33 more lists use an action the old release does not have. Played on the new release only, books checked.
 
 v507  version 507  sha256 329b463401629846646ac47506accbecc792bf771fdc933d8fa0e7f3f0c66ff2
 v508  version 508  sha256 65dfea2628cdae53f95919a3d31a1a5e7a72befc6332e22455d41b2c1bb2fcff

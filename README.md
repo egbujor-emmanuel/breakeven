@@ -19,7 +19,7 @@ Dave borrows 12 TAO, puts down 30 coins, and pays it back. With one wrong compar
 | **[Run a miner](subnet/README.md)** | One command, no server, no open port |
 | **[Public check](https://github.com/egbujor-emmanuel/breakeven/blob/record/rounds.jsonl)** | GitHub's computers work our rounds out again from what is on the chain, starting from the lists the subnet began with, and write down whether our vote was right |
 | **[Pitch deck](deck/breakeven.pdf)** | Nine slides |
-| **[Round records](evidence/testnet/rounds)** | Rounds of subnet 809 since 19571, each ready to be worked out again |
+| **[Round records](evidence/testnet/rounds)** | Rounds of subnet 809, each ready to be worked out again |
 
 [![Demo film, 2 minutes 49 seconds](docs/images/film.png)](https://github.com/egbujor-emmanuel/breakeven/releases/download/film/breakeven.mp4)
 
@@ -44,7 +44,7 @@ npm run check
 | `npm run releases` | Seven official releases, each checked against the Bittensor team's published fingerprint |
 | `npm run check` | Our last finished round: entries and vote read from the chain, scored again on your machine, and compared. It starts from the copy of the collection that ships with this code; `npm run check -- --from-start` rebuilds that from the chain too, and takes longer |
 | `npm run compare -- runtimes/v600.wasm runtimes/v601.wasm` | The one page: whose money changes, by how much, the shortest list of actions that shows it, and whether the books balance |
-| `npm run replay -- evidence/testnet/rounds/19571.json` | One round scored again from its public record |
+| `npm run replay -- evidence/testnet/rounds/19579.json` | One round scored again from its public record |
 | `npm test` | Every test, including a whole round played on Bittensor's own code |
 | `npm run evidence` | `ok` beside every number on this page |
 
@@ -54,11 +54,11 @@ npm run check
 
 | What | Result | Where it comes from |
 |---|---|---|
-| Hidden mistakes in rounds 19571 to 19581 | 400 hidden. Miners were paid for 25, and the public collection already caught 128 more | [Every record](evidence/testnet/rounds). Nobody sent lists in 19581, so it hid nothing |
-| What miners added to the lists we began with | Of 153 mistakes caught, our first 20 lists catch 100. The other 53 were caught only because miners kept sending lists | [evidence/added](evidence/added/result.txt), `node lab/added.ts` |
-| Places where a mistake can be hidden | 9,859 in release 603. All lists together have reached 2,708, up from 2,023 | Same file |
+| Hidden mistakes in rounds 19574 to 19582 | 320 hidden. Miners were paid for 16, and the public collection already caught 104 more | [Every record](evidence/testnet/rounds). Round 19574 is the first under all of today's pay rules. Nobody sent lists in 19581, so it hid nothing |
+| What miners added to the lists we began with | Of 120 mistakes caught, our first 20 lists catch 77. The other 43 were caught only because miners kept sending lists | [evidence/added](evidence/added/result.txt), `node lab/added.ts` |
+| Places where a mistake can be hidden | 9,859 in release 603. All lists together have reached 2,735, up from 2,023 | Same file |
 | Specialists against one general tool, same search budget | 71 against 49, of 240 hidden mistakes | [evidence/contest-2](evidence/contest-2) |
-| Playing 189 lists on two releases | 248 seconds on a small laptop that was also running the subnet | [v602-v603.txt](evidence/releases/v602-v603.txt) |
+| Playing 220 lists on two releases | 286 seconds on a small laptop that was also running the subnet | [v602-v603.txt](evidence/releases/v602-v603.txt) |
 | Each extra miner | About 35 seconds more for a validator in a 90-minute round. This 2013 laptop has room for about 80 | [evidence/scale](evidence/scale/README.md) |
 | Browser and Node | The same list ends in the same state, to the last bit | [same-answer.txt](evidence/browser/same-answer.txt) |
 | Time a release waits before it goes live | 22 minutes in the middle, over 11 releases. A twelfth, v500, was replaced before it was signed and is not counted | [signing-window.txt](evidence/releases/signing-window.txt) |
@@ -114,9 +114,9 @@ flowchart LR
 6. **A new release pays more.** In the round a release goes live, the first lists to show more trouble in it than the collection does share up to half the pay.
 7. **A list that breaks today's code is never sent open.** The miner locks in its fingerprint instead. Nothing is paid until an official release fixes the mistake, so the way to earn is to tell the Bittensor team in private. The first release that fixes it pays the miner half a round, once.
 
-![Ten rounds of 40 hidden mistakes, 19571 to 19580. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
+![Eight rounds of 40 hidden mistakes between 19574 and 19582. Solid squares were caught by a miner, hatched ones were already caught by the collection](docs/images/rounds.png)
 
-*Rounds 19571 to 19580. Solid squares were caught by a miner first, hatched ones by the public collection. Times are UTC.*
+*Rounds 19574 to 19582, without 19581, which had no entries. Solid squares were caught by a miner first, hatched ones by the public collection. Times are UTC.*
 
 ## Every part of Bittensor it uses
 

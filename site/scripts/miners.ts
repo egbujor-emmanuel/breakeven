@@ -1,7 +1,7 @@
 /** What each miner sent and caught, from the round records, and what it holds, from the chain: node site/scripts/miners.ts 809 */
 import fs from 'node:fs'
 import { live } from '../../subnet/src/net.ts'
-const net = Number(process.argv[2]), FIRST = 19571, URL_ = 'wss://test.finney.opentensor.ai:443'
+const net = Number(process.argv[2]), FIRST = 19574, URL_ = 'wss://test.finney.opentensor.ai:443'
 /** Each of our miners searches one corner of the chain. */
 const KNOWS: Record<number, string> = { 5: 'staking and locks', 6: 'loans', 7: 'rewards and votes', 8: 'subnets, keys and crowdloans' }
 const dir = new URL('../../evidence/testnet/rounds/', import.meta.url), text = fs.readFileSync(new URL('../../evidence/added/result.txt', import.meta.url), 'utf8')
