@@ -58,8 +58,9 @@ export async function replay(r: ReturnType<typeof publicRecord>, seconds: number
     return done
   }
   const live = release(r.code.file),
-    next = r.waiting && release(r.waiting.file)
-  if (!check('the release it was played on is here (if not: npm run releases)', !!live && (!r.waiting || !!next)))
+    next = r.waiting && release(r.waiting.file),
+    before = r.before && release(r.before.file)
+  if (!check('the release it was played on is here (if not: npm run releases)', !!live && (!r.waiting || !!next) && (!r.before || !!before)))
     return done
   const finder = r.found && r.entries.find((e) => e.hotkey === r.found!.by)
   const a = await playRound(
@@ -71,7 +72,7 @@ export async function replay(r: ReturnType<typeof publicRecord>, seconds: number
         known: known.map((k) => ('list' in k ? k.list : k)),
         dropped: r.dropped ?? [],
         entries: r.entries.map((e) => ({ miner: e.uid, block: e.block, index: e.index, lists: e.lists })),
-        release: next ? { old: live!, new: next } : null,
+        release: before ? { old: before, new: live! } : next ? { old: live!, new: next } : null,
         found: finder ? { miner: finder.uid } : null,
       },
       seconds,

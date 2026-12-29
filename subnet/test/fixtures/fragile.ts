@@ -10,6 +10,7 @@ for await (const line of createInterface({ input: process.stdin })) {
   )
     process.exit(9)
   if ((q.lists ?? []).some((l: any) => dies(l, 'takes a while'))) await new Promise((r) => setTimeout(r, 700))
+  if (q.do === 'level' && dies(q.list, 'slow on the release')) await new Promise((r) => setTimeout(r, 250))
   const a = {
     open: { places: 4 },
     entry: q.lists?.map((list: any) => ({ list, felt: [0, 1, 2, 3] })),

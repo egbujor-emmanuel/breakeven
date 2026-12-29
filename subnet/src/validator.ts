@@ -102,6 +102,7 @@ export function publicRecord(
   vote: { uids: number[]; values: number[]; answer: string },
   waiting: Played | null = null,
   found: Fixed | null = null,
+  before: Played | null = null,
 ) {
   // A list that was never played to the end may break the real code too, so only lists found to be sound are repeated.
   const unsound = new Set([...a.alarms, ...a.void].map((x) => `${x.miner}/${x.list}`)),
@@ -113,6 +114,8 @@ export function publicRecord(
     closed: closeTime(round),
     drand: { round: closes(round), randomness: g.number, signature: g.signature },
     code,
+    /** The release that ran when the round opened, if a new one went live during it. */
+    before,
     waiting,
     collection,
     /** Lists the collection no longer holds, as far as they are like one sent this round. */

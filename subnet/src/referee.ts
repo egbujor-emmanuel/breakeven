@@ -35,15 +35,17 @@ export interface Answer {
   void: { miner: number; list: number; why: string }[]
   /** Lists that break the real code. The validator seals these and never publishes the list. */
   alarms: { miner: number; list: number; why: string }[]
-  /** What the public collection already shows about the waiting release, and who showed something worse. */
+  /** What the public collection already shows about the new release, and who showed something worse. */
   release: { before: Verdict; raised: Raise[] } | null
 }
 /** How many mistakes the round hid. */
 export const hiddenIn = (a: Pick<Answer, 'paid' | 'known' | 'missed'>): number =>
   a.paid.length + a.known.length + a.missed.length
-/** Parts of a round's time kept back: for scoring once the entries are read, and for closing it. */
-const PLAYING = 0.4,
-  CLOSING = 0.1
+/** Parts of a round's time kept back: for scoring once the entries are read, for the new release if there is one, and for closing the round. */
+const PLAYING = 0.5,
+  RELEASE = 0.3,
+  CLOSING = 0.1,
+  LAST = 0.03
 const LEVELS: readonly Verdict[] = ['same', 'money moves', 'books off', 'chain stops'],
   RELEASE_SLICE = 1 / 6,
   FOUND_SLICE = 1 / 2
@@ -58,11 +60,18 @@ export async function playRound(job: Job, seconds: number, players = spare(), sc
 }
 
 /** What a player finds in one entry. A list that stops the player only costs its own miner. */
-export const inspect = (team: Team, lists: readonly unknown[]): Promise<Look[]> =>
-  team.ask('entry', { lists: [...lists] }).catch((x): Look[] => {
+export async function inspect(team: Team, lists: readonly unknown[]): Promise<Look[]> {
+  const had = team.looked(lists)
+  if (had) return had
+  try {
+    const looks = await team.ask('entry', { lists: [...lists] })
+    team.looked(lists, looks)
+    return looks
+  } catch (x) {
     if (x instanceof Fatal) return lists.map(() => ({ bad: 'the entry stopped the program that plays it' }))
     throw x
-  })
+  }
+}
 /** The earliest entries first. When too little time is left to score what is already read, the rest is void: a part of the round paid is better than none. */
 async function inspectAll(team: Team, entries: Job['entries'], time: () => boolean): Promise<Look[][]> {
   const queue = entries.map((e, n) => ({ e, n })).sort((a, b) => a.e.block - b.e.block || a.e.index - b.e.index),
@@ -109,7 +118,7 @@ async function referee(job: Job, team: Team, end: number): Promise<Answer> {
       reaches: (l, p) => felt.get(l)!.has(p),
       first: catcher(team),
       before: (l) => relatedTo(l, job.dropped ?? []),
-      late: () => !left(CLOSING),
+      late: () => !left(job.release ? RELEASE : CLOSING),
     },
     { seed: job.seed, places, quota: job.quota, tries: job.tries },
   )
@@ -120,7 +129,7 @@ async function referee(job: Job, team: Team, end: number): Promise<Answer> {
       ...(await team.ask('name', { place: p.place })),
     })),
   )
-  const release = job.release && left(CLOSING) ? await raise(job.release, job.known, entries, number, team) : null,
+  const release = job.release ? await raise(job.release, job.known, entries, number, team, () => left(LAST)) : null,
     slice = (release?.raised.length ?? 0) * RELEASE_SLICE + (job.found ? FOUND_SLICE : 0),
     shares = new Map([...r.shares].map(([m, s]) => [m, s * (1 - slice)]))
   for (const x of release?.raised ?? []) shares.set(x.miner, (shares.get(x.miner) ?? 0) + RELEASE_SLICE)
@@ -161,13 +170,15 @@ function catcher(team: Team): (lists: readonly List[], place: number) => Promise
     return best < lists.length ? best : -1
   }
 }
-/** The first miner to show that a waiting release is worse than the public collection says is paid once per level. */
+/** The first miner to show that a new release is worse than the public collection says is paid once per level.
+ *  Null when there was no time to play the whole collection on it: then nobody can tell what is new. Of the lists sent, the earliest are played first, for as long as there is time. */
 async function raise(
   pair: { old: string; new: string },
   known: readonly List[],
   entries: readonly Entry[],
   number: Map<List, number>,
   team: Team,
+  time: () => boolean,
 ): Promise<Answer['release']> {
   // A list that stops the player shows nothing, and must not end the round for everybody else.
   const rank = (list: List) =>
@@ -175,14 +186,29 @@ async function raise(
       if (x instanceof Fatal) return 'same'
       throw x
     })
-  const ranks = (lists: readonly List[]) => Promise.all(lists.map(async (list) => LEVELS.indexOf(await rank(list))))
-  let top = Math.max(...(await ranks([[['wait', 14]], ...known])))
+  /** In order, until the time is up. A list that was not reached has no answer. */
+  const ranks = async (lists: readonly List[]) => {
+    const out: (number | undefined)[] = lists.map(() => undefined)
+    let next = 0
+    await Promise.all(
+      Array.from({ length: team.size }, async () => {
+        while (next < lists.length && time()) {
+          const i = next++
+          out[i] = LEVELS.indexOf(await rank(lists[i]!))
+        }
+      }),
+    )
+    return out
+  }
+  const old = await ranks([[['wait', 14]], ...known])
+  if (old.includes(undefined)) return null
+  let top = Math.max(...(old as number[]))
   const before = LEVELS[top]!,
     raised: Raise[] = [],
     sent = first(entries).flatMap((e) => e.lists.map((l) => ({ miner: e.miner, l }))),
     found = await ranks(sent.map((s) => s.l))
   sent.forEach((s, i) => {
-    for (; top < found[i]!; top++) raised.push({ level: LEVELS[top + 1]!, miner: s.miner, list: number.get(s.l)! })
+    for (; top < (found[i] ?? 0); top++) raised.push({ level: LEVELS[top + 1]!, miner: s.miner, list: number.get(s.l)! })
   })
   return { before, raised }
 }

@@ -35,7 +35,7 @@ async function settle(net: Net, netuid: number, round: number, me: Uint8Array, p
         list: g.entries.find((e) => e.uid === x.miner)!.lists[x.list],
       })),
     )
-  save(recordOf(netuid, round), publicRecord(round, g, a, w.live, w.known, v, w.next, w.found))
+  save(recordOf(netuid, round), publicRecord(round, g, a, w.live, w.known, v, w.next, w.found, w.before))
   say(
     `round ${round}: ${hiddenIn(a)} hidden, ${a.paid.length} bugs paid, ${a.known.length} caught before, ${a.missed.length} missed, ${a.alarms.length} alarms, vote ${v.answer}`,
   )

@@ -46,6 +46,13 @@ await tryTo('the same, through the module', () => main.kill(process.ppid, 0))
 await tryTo('reach into Node itself', () => p.binding('spawn_sync'))
 await tryTo('load a system library', () => p.dlopen({ exports: {} }, 'C:/Windows/System32/kernel32.dll'))
 await tryTo('open a debugger here', () => inspector.open(0))
+await tryTo('look inside itself', () => new inspector.Session().connect())
+await tryTo('have Node write a log for it', () =>
+  process.getBuiltinModule('node:trace_events').createTracing({ categories: ['v8'] }).enable(),
+)
+await tryTo('have Node write a report for it', () => process.report.writeReport())
+await tryTo('have Node write down its memory', () => process.getBuiltinModule('node:v8').writeHeapSnapshot())
+await tryTo('the same, when memory runs out', () => process.getBuiltinModule('node:v8').setHeapSnapshotNearHeapLimit(1))
 await tryTo('start a second thread', () => new Worker('1', { eval: true }))
 await tryTo('make a database, which is a file too', async () => {
   const { DatabaseSync } = await import('node:sqlite')

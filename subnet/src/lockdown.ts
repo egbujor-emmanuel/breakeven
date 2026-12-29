@@ -3,9 +3,11 @@
  *  or send what it read to somebody over the network. A player needs none of them. */
 import dgram from 'node:dgram'
 import dns from 'node:dns'
+import inspector from 'node:inspector'
 import { syncBuiltinESMExports } from 'node:module'
 import net from 'node:net'
 import os from 'node:os'
+import trace from 'node:trace_events'
 import v8 from 'node:v8'
 
 function shut(at: object, name: string): void {
@@ -18,6 +20,7 @@ function shut(at: object, name: string): void {
   })
 }
 const REACH = ['_debugProcess', '_debugEnd', '_kill', 'kill', 'abort', 'binding', '_linkedBinding', 'dlopen'] as const
+Object.defineProperty(process, 'report', { value: undefined, writable: false, configurable: false })
 for (const name of REACH)
   for (let at = process as object | null; at && at !== Object.prototype; at = Object.getPrototypeOf(at))
     if (at === process || Object.hasOwn(at, name)) shut(at, name)
@@ -29,7 +32,10 @@ for (const [at, names] of [
   [net, ['_createServerHandle']],
   [dgram, ['createSocket', 'Socket', '_createSocketHandle']],
   [os, ['setPriority', 'userInfo']],
-  [v8, ['setFlagsFromString']],
+  [inspector, ['open', 'Session']],
+  // These have Node itself write a file, past its own lock.
+  [trace, ['createTracing']],
+  [v8, ['setFlagsFromString', 'writeHeapSnapshot', 'setHeapSnapshotNearHeapLimit', 'startCpuProfile']],
 ] as const)
   for (const name of names) shut(at, name)
 for (const at of [dns, dns.promises])

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { spawn } from 'node:child_process'
 import { setTimeout as rest } from 'node:timers/promises'
 import { Player } from '../src/player.ts'
-import { playRound, type Job } from '../src/referee.ts'
+import { inspect, playRound, type Job } from '../src/referee.ts'
 import { alone, start, Team } from '../src/sandbox.ts'
 const at = (p: string) => fileURLToPath(new URL(p, import.meta.url)),
   code = at('../../runtimes/v603.wasm')
@@ -231,7 +231,8 @@ test("an entry gets a fixed amount of a validator's time: lists past the budget 
   )
   assert.deepEqual(a.void, [{ miner: 7, list: 3, why: 'the entry is longer than 240 blocks' }])
 })
-const waiting = (known: any[], ...lists: any[][]) =>
+const waiting = (known: any[], ...lists: any[][]) => released(known, 60, ...lists),
+  released = (known: any[], seconds: number, ...lists: any[][]) =>
   playRound(
     {
       seed: 'release',
@@ -242,7 +243,7 @@ const waiting = (known: any[], ...lists: any[][]) =>
       entries: lists.map((l, i) => ({ miner: i + 1, block: i + 1, index: 0, lists: l })),
       release: { old: 'old', new: 'new' },
     },
-    60,
+    seconds,
     1,
     at('./fixtures/fragile.ts'),
   )
@@ -269,6 +270,35 @@ test('a list that stops the player on the waiting release costs nobody the round
     a.release!.raised.map((r) => r.miner),
     [2, 2],
   )
+})
+test('a new release that takes too long to play costs nobody the round', async () => {
+  const slow = Array.from({ length: 50 }, (_, i) => [['slow on the release', i]]),
+    known = await released(slow, 10, [[['worse']]])
+  assert.deepEqual([known.release, known.paid.length], [null, 2], 'nobody can tell what is new, and the mistakes are still paid')
+  const sent = await released([], 10, [[['worse']]], slow)
+  assert.deepEqual(sent.release!.raised.map((r) => r.miner), [1, 1], 'the earliest are played first')
+})
+test('every round of a long catch-up gets its own time, however full it is', async () => {
+  const team = new Team(1, code, 1.5, at('./fixtures/fragile.ts')),
+    read = () => team.ask('entry', { lists: [[['takes a while']]] })
+  await team.open()
+  team.again(60)
+  for (let i = 0; i < 4; i++) assert.equal((await read()).length, 1)
+  team.stop()
+  const short = new Team(1, code, 1, at('./fixtures/fragile.ts'))
+  await assert.rejects(async () => {
+    for (let i = 0; i < 4; i++) await short.ask('entry', { lists: [[['takes a while']]] })
+  }, /took longer than 1 seconds/)
+})
+test('an entry that was read for the score is not played again for the collection', async () => {
+  const list = [['Dave', 'subtensorModule.removeStake', '@Dave_hk', 2, 70000000000]],
+    team = new Team(1, code, 120),
+    looks = await inspect(team, [list])
+  team.stop()
+  const other = new Team(1, code, 120)
+  assert.deepEqual(await inspect(other, [list]), looks, 'a team that has not even started knows the answer')
+  assert.equal(other.places, 0)
+  other.stop()
 })
 test('when time runs short the earliest entries are still paid, and only the ones not reached are void', async () => {
   const slow = [['takes a while']],

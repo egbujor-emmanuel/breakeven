@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { List } from '../../engine/src/list.ts'
-import type { Do, Questions } from './player.ts'
+import type { Do, Look, Questions } from './player.ts'
 import { keptReach } from './reach.ts'
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url))),
   MAX_ANSWER = 8 << 20,
@@ -104,6 +104,9 @@ export const spare = (): number => Math.max(1, Math.min(os.availableParallelism(
 /** Several players sharing one queue of questions. The answers do not depend on how many there are.
  *  A player that dies is replaced and the question is asked once more. If that one dies too, the question is to blame: `Fatal`. */
 export class Fatal extends Error {}
+/** What the last entries turned out to be. A round's entries are read twice, once to score them and once for the collection, and the second time the answer is known. */
+const LOOKED = new Map<string, Look[]>(),
+  KEPT_LOOKS = 1_000
 export class Team {
   private idle: Process[] = []
   private all: Process[] = []
@@ -119,7 +122,15 @@ export class Team {
     this.size = size
     this.code = code
     this.script = script
-    this.stopper = setTimeout(() => this.stop(`the players took longer than ${seconds} seconds`), seconds * 1000)
+    this.stopper = this.timer(seconds)
+  }
+  private timer(seconds: number): NodeJS.Timeout {
+    return setTimeout(() => this.stop(`the players took longer than ${seconds} seconds`), seconds * 1000)
+  }
+  /** Starts the clock again, for a new piece of work. */
+  again(seconds: number): void {
+    clearTimeout(this.stopper)
+    this.stopper = this.timer(seconds)
   }
   async ask<K extends Do>(what: K, ask: Questions[K]['ask']): Promise<Questions[K]['answer']> {
     try {
@@ -142,19 +153,30 @@ export class Team {
       }
     }
   }
+  /** Hands over what an entry turned out to be on this code, or remembers it. */
+  looked(lists: readonly unknown[], looks?: Look[]): Look[] | undefined {
+    if (this.script !== PLAYER) return undefined
+    const key = `${this.code}\n${JSON.stringify(lists)}`
+    if (looks) {
+      LOOKED.set(key, looks)
+      if (LOOKED.size > KEPT_LOOKS) LOOKED.delete(LOOKED.keys().next().value!)
+    }
+    return LOOKED.get(key)
+  }
   /** Where each of these lists goes in the code. That never changes for the same code, so it is worked out once and kept. A list that stops the player goes nowhere. */
   async reach(lists: readonly List[]): Promise<number[][]> {
     const ask = (list: List) =>
-      this.ask('felt', { list }).catch((x): number[] => {
-        if (x instanceof Fatal) return []
+      this.ask('felt', { list }).catch((x): null => {
+        if (x instanceof Fatal) return null
         throw x
       })
-    if (this.script !== PLAYER) return Promise.all(lists.map(ask))
+    if (this.script !== PLAYER) return (await Promise.all(lists.map(ask))).map((f) => f ?? [])
     const kept = keptReach(this.code),
       texts = lists.map((l) => JSON.stringify(l)),
       all = await Promise.all(lists.map(async (l, i) => kept.get(texts[i]!) ?? ask(l)))
-    kept.keep(new Map(texts.map((t, i) => [t, all[i]!])))
-    return all
+    // A player may have died of something on this computer, so that is not kept as an answer.
+    kept.keep(new Map(texts.flatMap((t, i) => (all[i] ? [[t, all[i]]] : []))))
+    return all.map((f) => f ?? [])
   }
   async open(): Promise<number> {
     this.idle.push(await this.take())

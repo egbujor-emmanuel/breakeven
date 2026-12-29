@@ -29,6 +29,8 @@ export interface Collection {
 }
 /** Replaying the collection must stay far shorter than a round. */
 export const MOST = 200
+/** Seconds. Every entry has a limit on the work it may cause, and no computer here needs this long for one. */
+const PER_ENTRY = 180
 /** Dropped lists that are remembered. */
 const REMEMBERED = 5_000
 
@@ -169,6 +171,7 @@ export interface CatchUp {
   to: number
   code: CodeOf
   releases: Releases
+  /** For each round, with more for each entry in it: a full round must never be too long to take in. */
   seconds: number
   players?: number
   /** Called after every round, so a stop half way loses nothing. */
@@ -191,6 +194,7 @@ export async function catchUp(from: Collection, o: CatchUp): Promise<Collection>
           playing = file
           await team.open()
         }
+        team.again(o.seconds + g.entries.length * PER_ENTRY)
         now = await grow(
           team,
           now,

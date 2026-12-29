@@ -1,13 +1,18 @@
-/** Two lists are related when one has all the actions of the other in the same order, whoever does them and whatever the amounts.
- *  Somebody who sends an old list again with other numbers, or with a step added or left out, sends a related one. */
+/** Two lists are related when one has all the actions of the other, in any order, whoever does them and whatever the amounts.
+ *  Somebody who sends an old list again with other numbers, two steps swapped, or a step added or left out, sends a related one.
+ *  These lists come straight from the chain: some are not lists at all. */
 import type { List } from '../../engine/src/list.ts'
 
 const actions = (l: unknown): string[] =>
-  Array.isArray(l) ? l.flatMap((s) => (Array.isArray(s) && s[0] !== 'wait' ? [String(s[1])] : [])) : []
+  Array.isArray(l) ? l.flatMap((s) => (Array.isArray(s) && typeof s[1] === 'string' ? [s[1]] : [])) : []
 function holds(long: readonly string[], short: readonly string[]): boolean {
-  let at = 0
-  for (const a of long) if (a === short[at]) at++
-  return at === short.length
+  const left = new Map<string, number>()
+  for (const a of long) left.set(a, (left.get(a) ?? 0) + 1)
+  return short.every((a) => {
+    const n = left.get(a) ?? 0
+    left.set(a, n - 1)
+    return n > 0
+  })
 }
 /** The most old lists worth playing against one new one. The closest in length come first, then the newest. */
 export const CLOSEST = 40

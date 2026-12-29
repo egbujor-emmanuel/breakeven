@@ -10,6 +10,7 @@ import { gather } from '../src/gather.ts'
 import type { Net } from '../src/net.ts'
 import { related, relatedTo } from '../src/related.ts'
 import { replay } from '../src/replay.ts'
+import { newSince } from '../src/scoring.ts'
 import { publicRecord } from '../src/validator.ts'
 import { fromFeed } from '../src/watch.ts'
 import type { List } from '../../engine/src/list.ts'
@@ -96,10 +97,40 @@ test('a round our validator never voted on is written down as missed, and the lo
 test('an old list is recognised with other people, other amounts, or a step added or left out', () => {
   const l = (...actions: string[]): List => actions.flatMap((a, i): List => [['Eve', a, i], ['wait', 1]]),
     old = [l('a.x', 'a.y'), l('a.y', 'a.x'), l('a.x', 'a.y', 'a.z'), l('b.b')]
-  assert.deepEqual(relatedTo(l('a.x', 'a.n', 'a.y'), old), [old[0]])
-  assert.deepEqual(relatedTo([['Dave', 'a.x', 99], ['Dave', 'a.y', 98]], old), [old[0], old[2]])
-  assert.deepEqual(related([l('b.b', 'a.x', 'a.y'), 'junk' as any], old), [old[0], old[3]])
+  assert.deepEqual(relatedTo(l('a.x', 'a.n', 'a.y'), old), [old[1], old[0]], 'also with its steps swapped')
+  assert.deepEqual(relatedTo([['Dave', 'a.x', 99], ['Dave', 'a.y', 98]], old), [old[1], old[0], old[2]])
+  assert.deepEqual(relatedTo(l('a.x', 'a.x'), old), [], 'one step does not stand for two')
+  assert.deepEqual(related([l('b.b', 'a.x', 'a.y'), 'junk' as any], old), [old[0], old[1], old[3]])
   assert.deepEqual(relatedTo([['wait', 1]], old), [])
+})
+test('an entry full of nonsense does not stop the record of the round', () => {
+  const odd: unknown[] = [[['Alice', { toString: null }]], [[]], [null], null, 7, 'x', [['Alice', ['a.x']]], { found: 1 }],
+    a = { quota: 8, tries: 40, places: 1, paid: [], known: [], missed: [], shares: [] as [number, number][], alarms: [], release: null },
+    g = {
+      entries: [{ uid: 1, hotkey: 'ann', block: 1, index: 0, lists: odd }],
+      void: [],
+      number: '',
+      signature: '',
+      owner: 0,
+      hotkeys: new Map([[1, 'ann']]),
+    } as unknown as Parameters<typeof publicRecord>[1],
+    dropped = [{ list, by: 'bob', round: 1 }],
+    record = (bad: number[]) =>
+      publicRecord(
+        round,
+        g,
+        { ...a, void: bad.map((n) => ({ miner: 1, list: n, why: 'not a list' })) },
+        { name: 'v603', sha256: '', file: '' },
+        { ...start, dropped },
+        { uids: [0], values: [65535], answer: 'ok' },
+      )
+  assert.deepEqual(record([]).dropped, [])
+  assert.ok(record(odd.map((_, i) => i)).entries[0]!.lists.every((l) => typeof (l as any).sealed === 'string'))
+})
+test('a release counts in the round it goes live, and only then', () => {
+  const code = (version: number) => ({ name: `v${version}`, version, sha256: '', file: '', built: null })
+  assert.equal(newSince(code(602), code(603))!.version, 602)
+  assert.equal(newSince(code(603), code(603)), null)
 })
 test("the team's public feed of releases is read when GitHub's list does not answer", () => {
   const entry = (name: string, at: string) =>
